@@ -7,10 +7,15 @@ import type {
   RaidCommand,
 } from '@wow-rl/shared';
 
-const BASE_PREFIX = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
+const ART_BASE_OVERRIDE = (
+  (import.meta.env.VITE_ART_BASE_URL as string | undefined) ?? ''
+).trim();
+const BASE_PREFIX = (
+  ART_BASE_OVERRIDE || (import.meta.env.BASE_URL ?? '/')
+).replace(/\/?$/, '/');
 
 /**
- * 兼容根目录本地开发 (/) 与 GitHub Pages 子路径 (/wow-forever-raid-leader/) 的静态资源路径解析器
+ * 兼容根目录本地开发 (/)、GitHub Pages 子路径 (/wow-forever-raid-leader/) 及自定义图床 (VITE_ART_BASE_URL) 的静态资源路径解析器
  */
 export function resolveArtUrl(rawPath: string): string {
   if (!rawPath) return rawPath;
