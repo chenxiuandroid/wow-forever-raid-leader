@@ -299,33 +299,33 @@ export function RaidPosterModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/86 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/86 p-2 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/80 shadow-[0_0_65px_rgba(245,158,11,0.35)]">
-        <div className="flex items-center justify-between border-b border-amber-500/35 bg-black/70 px-5 py-3">
-          <div className="flex items-center gap-2">
-            <Camera className="h-5 w-5 text-amber-300" />
-            <div>
-              <h2 className="text-base font-black text-amber-200">
-                📸 狗团高光战报纪念海报（1200×675 高清 PNG）
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/80 shadow-[0_0_65px_rgba(245,158,11,0.35)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/35 bg-black/70 px-3.5 py-2.5 sm:px-5 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Camera className="h-5 w-5 shrink-0 text-amber-300" />
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-black text-amber-200 sm:text-base">
+                📸 狗团高光战报海报（1200×675 PNG）
               </h2>
-              <p className="text-[11px] text-stone-400">
+              <p className="hidden text-[11px] text-stone-400 sm:block">
                 自动合成首领油画、战友专属立绘、公会战旗、秒伤榜一与 NGA 头条——永久珍藏！
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={handleDownload}
-              className="wow-gold-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-black"
+              className="wow-gold-btn inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black sm:px-4"
             >
               <Download className="h-3.5 w-3.5" />
-              {downloaded ? '已保存高清 PNG ✓' : '一键保存高清海报 PNG'}
+              {downloaded ? '已保存 PNG ✓' : '保存海报 PNG'}
             </button>
             <button
               type="button"

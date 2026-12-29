@@ -52,7 +52,7 @@ export function WeekSummaryView({
             alt="首杀庆典结局"
             className="absolute inset-0 h-full w-full object-cover opacity-40"
           />
-          <div className="relative z-10 bg-gradient-to-r from-[#1a1308]/92 via-[#1a1308]/80 to-[#110e0a]/65 p-6">
+          <div className="relative z-10 bg-gradient-to-r from-[#1a1308]/92 via-[#1a1308]/80 to-[#110e0a]/65 p-4 sm:p-6">
             <div className="flex items-center gap-2 text-amber-300">
               <Award className="h-6 w-6" />
               <span className="text-xs font-black uppercase tracking-wider">

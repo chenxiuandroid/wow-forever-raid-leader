@@ -85,7 +85,7 @@ export function LootPhaseView({
 
       <section className="wow-panel overflow-hidden rounded-xl border-2 border-amber-400/55">
         {/* 首领击杀史诗横幅 */}
-        <div className="relative flex flex-wrap items-center justify-between gap-2 overflow-hidden border-b border-amber-500/35 px-5 py-4">
+        <div className="relative flex flex-wrap items-center justify-between gap-2 overflow-hidden border-b border-amber-500/35 px-3.5 py-3.5 sm:px-5 sm:py-4">
           <img
             src={bossArt}
             alt={ledger.bossName}
@@ -130,7 +130,7 @@ export function LootPhaseView({
           </div>
         </div>
 
-        <div className="p-5">
+        <div className="p-3 sm:p-5">
           {/* 🏆 本场 MVP 三甲领奖台 + S/A/B 狗团评级勋章 */}
           {mvp && (
             <div className="mb-4 grid grid-cols-1 gap-2.5 rounded-xl border border-amber-500/35 bg-gradient-to-r from-[#17120a] via-[#12141c] to-[#17120a] p-3 sm:grid-cols-4">
@@ -216,7 +216,7 @@ export function LootPhaseView({
                 <img
                   src={ART_BACKDROPS.lootChest}
                   alt="首领史诗宝箱"
-                  className="h-72 w-[480px] max-w-[88vw] object-cover transition duration-500 group-hover:brightness-110"
+                  className="h-52 w-full max-w-[480px] object-cover transition duration-500 group-hover:brightness-110 sm:h-72 sm:w-[480px]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-purple-500/15" />
                 <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-1.5 px-4">

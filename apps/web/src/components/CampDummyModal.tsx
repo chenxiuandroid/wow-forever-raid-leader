@@ -62,12 +62,12 @@ export function CampDummyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-2 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/75 shadow-[0_0_60px_rgba(245,158,11,0.3)]">
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/75 shadow-[0_0_60px_rgba(245,158,11,0.3)]">
         {/* 顶部铁炉堡/营地木桩场景画幅 */}
         <div className="relative shrink-0 overflow-hidden border-b border-amber-500/35">
           <img

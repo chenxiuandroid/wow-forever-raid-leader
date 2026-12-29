@@ -164,35 +164,35 @@ export function RaidCombatView({
   }, [activeCast]);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5 sm:gap-3">
       {/* 顶部 Boss 头像血条 + DBM 倒计时 + 变速与狗团嗓子 */}
-      <section className="wow-panel rounded-lg p-3">
+      <section className="wow-panel rounded-lg p-2.5 sm:p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
             <img
               src={getBossArtUrl(encounter.bossId)}
               alt={encounter.bossName}
-              className="h-10 w-10 rounded-full border-2 border-rose-400/80 object-cover shadow-[0_0_12px_rgba(244,63,94,0.45)]"
+              className="h-9 w-9 shrink-0 rounded-full border-2 border-rose-400/80 object-cover shadow-[0_0_12px_rgba(244,63,94,0.45)] sm:h-10 sm:w-10"
             />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="rounded bg-rose-950/85 px-2 py-0.5 text-[10px] font-bold text-rose-200">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="shrink-0 rounded bg-rose-950/85 px-1.5 py-0.5 text-[10px] font-bold text-rose-200 sm:px-2">
                   {encounter.raidName}
                 </span>
-                <h2 className="text-base font-black text-amber-200">{encounter.bossName}</h2>
+                <h2 className="truncate text-sm font-black text-amber-200 sm:text-base">{encounter.bossName}</h2>
               </div>
-              <span className="font-mono text-[11px] text-stone-300">
+              <span className="font-mono text-[10.5px] text-stone-300 sm:text-[11px]">
                 存活 {aliveCount}/{encounter.members.length} · 战斗 {formatClock(encounter.elapsedSec)} /{' '}
                 {formatClock(encounter.enrageSec)} 狂暴
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded border border-amber-500/40 bg-black/45 px-2.5 py-1 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 rounded border border-amber-500/40 bg-black/45 px-2 py-1 text-[11px] sm:px-2.5 sm:text-xs">
               <Volume2 className="h-3.5 w-3.5 text-amber-300" />
-              <span className="text-stone-300">狗团嗓子</span>
-              <div className="h-2 w-16 overflow-hidden rounded-full bg-stone-800">
+              <span className="text-stone-300">嗓子</span>
+              <div className="h-2 w-12 overflow-hidden rounded-full bg-stone-800 sm:w-16">
                 <div
                   className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all"
                   style={{ width: `${encounter.leaderVoice}%` }}
@@ -207,50 +207,51 @@ export function RaidCombatView({
               type="button"
               onClick={onToggleCoachMode}
               title="开启后，打新副本首次触发每个关键技能机制时自动战术暂停，详解机制原理、坦/奶/DPS分工与野团坑点"
-              className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-bold transition sm:px-2.5 sm:text-xs ${
                 encounter.coachModeEnabled
                   ? 'border-emerald-400 bg-emerald-600/30 text-emerald-100 shadow-[0_0_12px_rgba(16,185,129,0.35)]'
                   : 'border-stone-700 bg-black/50 text-stone-300 hover:border-emerald-400/60 hover:text-emerald-100'
               }`}
             >
               <GraduationCap className="h-3.5 w-3.5 text-emerald-300" />
-              {encounter.coachModeEnabled ? '机制教学:开' : '机制教学:关'}
+              {encounter.coachModeEnabled ? '教学:开' : '教学:关'}
             </button>
 
             <button
               type="button"
               onClick={onToggleAutoAssist}
               title="开启后由皇冠副团「安霍尔」协助盯 DBM 自动喊 1–5 宏（手动指挥响应更快且更易拿 S 级！）"
-              className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-bold transition ${
+              className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-bold transition sm:px-2.5 sm:text-xs ${
                 autoAssist
                   ? 'border-sky-300 bg-sky-600/35 text-sky-100 shadow-[0_0_12px_rgba(56,189,248,0.4)]'
                   : 'border-stone-700 bg-black/50 text-stone-300 hover:border-sky-400/60 hover:text-sky-100'
               }`}
             >
               <Crown className="h-3.5 w-3.5 text-yellow-300" />
-              {autoAssist ? '副团代喊:开' : '副团代喊:关'}
+              {autoAssist ? '代喊:开' : '代喊:关'}
             </button>
 
             <button
               type="button"
               onClick={onTogglePause}
-              className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-bold ${
+              className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[11px] font-bold sm:px-2.5 sm:text-xs ${
                 paused
                   ? 'border-emerald-400 bg-emerald-600/30 text-emerald-100'
                   : 'border-amber-400 bg-amber-500/20 text-amber-100'
               }`}
             >
               {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-              {paused ? '继续 (Space)' : '暂停 (Space)'}
+              <span>{paused ? '继续' : '暂停'}</span>
+              <span className="hidden sm:inline">(Space)</span>
             </button>
 
-            <div className="flex rounded border border-stone-700 bg-black/50 p-0.5 text-xs">
+            <div className="flex rounded border border-stone-700 bg-black/50 p-0.5 text-[11px] sm:text-xs">
               {([0.5, 1, 2, 3] as const).map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => onSetSpeed(s)}
-                  className={`rounded px-2 py-0.5 font-mono font-bold ${
+                  className={`rounded px-1.5 py-0.5 font-mono font-bold sm:px-2 ${
                     speed === s ? 'bg-amber-500/30 text-amber-200' : 'text-stone-400 hover:text-white'
                   }`}
                 >
@@ -274,14 +275,17 @@ export function RaidCombatView({
               style={{ left: `${encounter.victoryHpPct}%` }}
             />
           )}
-          <div className="wow-text-outline absolute inset-0 flex items-center justify-between px-3 font-mono text-xs font-extrabold text-white">
-            <span>
+          <div className="wow-text-outline absolute inset-0 flex items-center justify-between gap-2 px-2.5 font-mono text-[10.5px] font-extrabold text-white sm:px-3 sm:text-xs">
+            <span className="truncate">
               {encounter.bossName}
               {encounter.victoryHpPct > 0 ? `（${encounter.victoryHpPct}%清醒即胜）` : ''}
             </span>
-            <span>
-              {Math.round(encounter.bossHp).toLocaleString()} /{' '}
-              {encounter.bossMaxHp.toLocaleString()} ({bossPct.toFixed(1)}%)
+            <span className="shrink-0">
+              <span className="hidden sm:inline">
+                {Math.round(encounter.bossHp).toLocaleString()} /{' '}
+                {encounter.bossMaxHp.toLocaleString()}{' '}
+              </span>
+              ({bossPct.toFixed(1)}%)
             </span>
           </div>
         </div>
@@ -338,10 +342,10 @@ export function RaidCombatView({
         )}
       </section>
 
-      {/* 主三列战斗区：左 3 团队框架 / 中 6 主舞台手绘 60FPS 战场+暴雪技能栏 / 右 3 Details+YY */}
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-        {/* 左列：实时 10/20 人拟真职业色团队血条框架（点击可点名圣疗救场！） */}
-        <section className="wow-panel rounded-lg p-2.5 lg:col-span-3">
+      {/* 主三列战斗区：手机端优先把 60FPS 战场 + 拇指技能动作条放最上方，团框架与 Details 顺排下方 */}
+      <div className="flex flex-col gap-3 lg:grid lg:grid-cols-12">
+        {/* 左列（手机端第 2 位）：实时 5/10/20 人拟真职业色团队血条框架（点击可点名圣疗救场！） */}
+        <section className="wow-panel order-2 rounded-lg p-2.5 lg:order-1 lg:col-span-3">
           <div className="mb-2 flex items-center justify-between text-xs">
             <h3 className="font-bold text-amber-300">实时团队框架</h3>
             <span
@@ -359,7 +363,9 @@ export function RaidCombatView({
 
           <div
             className={`grid gap-1 ${
-              encounter.members.length > 12 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'
+              encounter.members.length > 12
+                ? 'grid-cols-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4'
+                : 'grid-cols-2 sm:grid-cols-5 lg:grid-cols-2'
             }`}
           >
             {encounter.members.map((u) => {
@@ -435,8 +441,8 @@ export function RaidCombatView({
           </div>
         </section>
 
-        {/* 中列：16:9 手绘俯视 60FPS 战场 + 暴雪风 6 格手绘技能动作条 */}
-        <section className="wow-panel flex flex-col justify-between gap-3 rounded-lg p-3 lg:col-span-6">
+        {/* 中列（手机端第 1 位！）：16:9 手绘俯视 60FPS 战场 + 暴雪风 6 格手绘技能动作条 */}
+        <section className="wow-panel order-1 flex flex-col justify-between gap-2.5 rounded-lg p-2 sm:gap-3 sm:p-3 lg:order-2 lg:col-span-6">
           <RaidArenaCanvas
             encounter={encounter}
             onDropBeacon={onDropBeacon}
@@ -444,12 +450,12 @@ export function RaidCombatView({
             onRescueUnit={onRescueUnit}
           />
 
-          {/* 暴雪魔兽 6 格动作条：5 大常驻喊话宏 + [6] 嗜血终极大招 */}
-          <div className="rounded-lg border border-amber-500/35 bg-[#0b0e14]/90 p-2.5 shadow-inner">
-            <div className="mb-2 flex items-center justify-between text-[11px]">
+          {/* 暴雪魔兽 6 格动作条：手机端 3×2 大触控格，平板/PC 端 6 格一字排开 */}
+          <div className="rounded-lg border border-amber-500/35 bg-[#0b0e14]/90 p-2 shadow-inner sm:p-2.5">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1 text-[11px]">
               <span className="flex items-center gap-1.5 font-extrabold text-amber-300">
                 <Megaphone className="h-3.5 w-3.5" />
-                狗团技能动作条（快捷键 1–6）
+                狗团技能栏<span className="hidden sm:inline">（快捷键 1–6）</span>
               </span>
               {encounter.bloodlustSec > 0 ? (
                 <span className="animate-pulse rounded bg-orange-600/85 px-2 py-0.5 font-mono text-[10px] font-black text-yellow-100">
@@ -457,11 +463,13 @@ export function RaidCombatView({
                   {Math.round((encounter.bloodlustDpsMult - 1) * 100)}% DPS!)
                 </span>
               ) : (
-                <span className="text-stone-400">发光高亮 = 当前机制最优解 · [6] 每场 1 次</span>
+                <span className="text-[10.5px] text-stone-400">
+                  发光高亮 = 最优解<span className="hidden sm:inline"> · [6] 每场 1 次</span>
+                </span>
               )}
             </div>
 
-            <div className="grid grid-cols-6 gap-1.5">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-1.5">
               {COMMAND_ORDER.map((cmd) => {
                 const spec = RAID_COMMAND_SPECS[cmd];
                 const isUlt = cmd === 'CALL_BLOODLUST';
@@ -486,7 +494,7 @@ export function RaidCombatView({
                           )}%！`
                         : `消耗嗓子 ${spec.voiceCost}，冷却 ${spec.cooldownSec}s`
                     }`}
-                    className={`group flex flex-col items-center gap-1 rounded-lg border-2 p-1 transition ${
+                    className={`group flex flex-col items-center gap-1 rounded-lg border-2 p-1.5 transition active:scale-95 sm:p-1 ${
                       isUlt && encounter.bloodlustSec > 0
                         ? 'animate-pulse border-orange-400 bg-orange-600/40 shadow-[0_0_22px_rgba(249,115,22,0.75)]'
                         : isUlt && !encounter.bloodlustUsed
@@ -496,7 +504,7 @@ export function RaidCombatView({
                             : 'border-stone-700/90 bg-black/55 hover:border-amber-400/80 hover:bg-amber-950/35'
                     } disabled:cursor-not-allowed disabled:opacity-45`}
                   >
-                    <div className="relative aspect-square w-full max-w-[66px] overflow-hidden rounded-md border-2 border-amber-400/70 bg-black shadow-md">
+                    <div className="relative aspect-square w-12 overflow-hidden rounded-md border-2 border-amber-400/70 bg-black shadow-md sm:w-full sm:max-w-[66px]">
                       <img
                         src={iconUrl}
                         alt={spec.shortLabel}
@@ -539,8 +547,8 @@ export function RaidCombatView({
           </div>
         </section>
 
-        {/* 右列：实时 Details! 造成伤害 + 实时 YY/DBM 战报弹幕 */}
-        <div className="flex flex-col gap-3 lg:col-span-3">
+        {/* 右列（手机端第 3 位）：实时 Details! 造成伤害 + 实时 YY/DBM 战报弹幕 */}
+        <div className="order-3 flex flex-col gap-3 lg:col-span-3">
           <DamageMeterPanel
             rows={liveMeterRows}
             gold={gold}
@@ -578,41 +586,41 @@ export function RaidCombatView({
         const cmdSpec = RAID_COMMAND_SPECS[tut.recommendedCommand];
         const cmdIcon = COMMAND_ICON_BY_CMD[tut.recommendedCommand];
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-xs">
-            <div className="wow-panel flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border-2 border-sky-400/90 shadow-[0_0_55px_rgba(56,189,248,0.4)]">
-              {/* 顶部 Boss 立绘横幅（absolute inset-0 保证按钮永不被遮挡） */}
-              <div className="relative h-32 shrink-0 overflow-hidden border-b border-sky-400/40">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-2 backdrop-blur-xs sm:p-3">
+            <div className="wow-panel flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border-2 border-sky-400/90 shadow-[0_0_55px_rgba(56,189,248,0.4)]">
+              {/* 顶部 Boss 立绘横幅（自适应高度，手机端纵向排布永不裁切） */}
+              <div className="relative shrink-0 overflow-hidden border-b border-sky-400/40">
                 <img
                   src={getBossArtUrl(tut.bossId)}
                   alt={tut.bossName}
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/95 via-[#090d16]/75 to-[#090d16]/45" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/95 via-[#090d16]/80 to-[#090d16]/55" />
 
-                <div className="relative z-10 flex h-full items-center justify-between gap-4 px-5">
+                <div className="relative z-10 flex flex-col items-start justify-between gap-2.5 px-3.5 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3.5">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/80 bg-emerald-950/90 px-2.5 py-0.5 text-[11px] font-black text-emerald-200">
-                        <GraduationCap className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/80 bg-emerald-950/90 px-2 py-0.5 text-[10.5px] font-black text-emerald-200 sm:px-2.5 sm:text-[11px]">
+                        <GraduationCap className="h-3.5 w-3.5 shrink-0" />
                         {tut.isManualReview
-                          ? '狗团战术黑板 · 技能机制复习'
-                          : '新副本首次遭遇 · 实战教学暂停'}
+                          ? '狗团战术黑板 · 技能复习'
+                          : '新本首次遭遇 · 实战教学暂停'}
                       </span>
-                      <span className="rounded bg-rose-950/90 px-2 py-0.5 text-[10.5px] font-bold text-rose-200">
+                      <span className="rounded bg-rose-950/90 px-2 py-0.5 text-[10px] font-bold text-rose-200 sm:text-[10.5px]">
                         {tut.raidName} · {tut.bossName}
                       </span>
                     </div>
-                    <h3 className="wow-text-outline mt-1.5 truncate text-xl font-black text-amber-200">
+                    <h3 className="wow-text-outline mt-1.5 text-lg font-black leading-snug text-amber-200 sm:text-xl">
                       关键技能：【{tut.name}】
                     </h3>
-                    <p className="mt-0.5 truncate text-xs text-sky-200/95">
+                    <p className="mt-0.5 line-clamp-2 text-[11.5px] text-sky-200/95 sm:text-xs">
                       {tut.warnText}
                     </p>
                   </div>
 
                   {/* 右侧推荐指挥技能手绘大图标 */}
-                  <div className="flex shrink-0 items-center gap-2.5 rounded-lg border-2 border-amber-400/85 bg-black/75 px-3 py-2 shadow-[0_0_24px_rgba(245,158,11,0.4)]">
-                    <div className="relative h-12 w-12 overflow-hidden rounded-md border-2 border-amber-300">
+                  <div className="flex w-full shrink-0 items-center gap-2.5 rounded-lg border-2 border-amber-400/85 bg-black/75 px-3 py-2 shadow-[0_0_24px_rgba(245,158,11,0.4)] sm:w-auto">
+                    <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md border-2 border-amber-300 sm:h-12 sm:w-12">
                       <img
                         src={cmdIcon}
                         alt={cmdSpec.shortLabel}
@@ -622,21 +630,21 @@ export function RaidCombatView({
                         {cmdSpec.keyHint}
                       </span>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-[10px] font-bold text-amber-300/90">
                         狗团最优解法
                       </div>
-                      <div className="font-mono text-sm font-black text-yellow-200">
+                      <div className="font-mono text-xs font-black text-yellow-200 sm:text-sm">
                         按 [{cmdSpec.keyHint}] {cmdSpec.shortLabel}
                       </div>
-                      <div className="text-[10px] text-stone-300">{cmdSpec.label}</div>
+                      <div className="truncate text-[10px] text-stone-300">{cmdSpec.label}</div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* 主体教学黑板：机制原理 + 坦/奶/DPS 三栏分工 + 无限服野团翻车坑点 */}
-              <div className="space-y-3 overflow-y-auto bg-[#0b0f18] p-4">
+              <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto bg-[#0b0f18] p-3 sm:space-y-3 sm:p-4">
                 <div className="rounded-lg border border-rose-500/50 bg-rose-950/35 p-3">
                   <div className="flex items-center gap-1.5 text-xs font-black text-rose-300">
                     <AlertOctagon className="h-4 w-4 shrink-0" />
@@ -691,38 +699,42 @@ export function RaidCombatView({
               </div>
 
               {/* 底部肌肉记忆一键演练按钮 */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-800 bg-[#080b12] px-4 py-3">
-                <span className="text-[11px] text-stone-400">
+              <div className="flex flex-col gap-2 border-t border-stone-800 bg-[#080b12] px-3.5 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4 sm:py-3">
+                <span className="hidden text-[11px] text-stone-400 sm:inline">
                   {tut.isManualReview
                     ? '提示：战斗中随时可点击上方 DBM 任意机制胶囊再次打开此黑板。'
                     : '提示：本技能学会后将永久记入存档，后续重复施放不再自动暂停；可在战前重置重听！'}
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                   {tut.castActive ? (
                     <>
                       <button
                         type="button"
-                        onClick={() => onAcknowledgeTutorial(false)}
-                        className="rounded-lg border border-stone-600 bg-stone-900/90 px-3 py-2 text-xs font-bold text-stone-200 transition hover:border-stone-400 hover:bg-stone-800"
+                        onClick={() => onAcknowledgeTutorial(true)}
+                        className="order-1 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border-2 border-yellow-300 bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-500 px-3.5 py-2.5 text-xs font-black text-stone-950 shadow-[0_0_20px_rgba(250,204,21,0.5)] transition hover:brightness-110 sm:order-2 sm:w-auto sm:px-4 sm:py-2"
                       >
-                        我记住了，亲自按 [{cmdSpec.keyHint}] (Esc)
+                        <Zap className="h-4 w-4 shrink-0 fill-current" />
+                        <span>
+                          懂了！立刻按 [{cmdSpec.keyHint}] {cmdSpec.shortLabel} 并继续！
+                          <span className="hidden sm:inline">(Enter)</span>
+                        </span>
                       </button>
                       <button
                         type="button"
-                        onClick={() => onAcknowledgeTutorial(true)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border-2 border-yellow-300 bg-gradient-to-r from-amber-600 via-yellow-500 to-amber-500 px-4 py-2 text-xs font-black text-stone-950 shadow-[0_0_20px_rgba(250,204,21,0.5)] transition hover:brightness-110"
+                        onClick={() => onAcknowledgeTutorial(false)}
+                        className="order-2 w-full rounded-lg border border-stone-600 bg-stone-900/90 px-3 py-2 text-xs font-bold text-stone-200 transition hover:border-stone-400 hover:bg-stone-800 sm:order-1 sm:w-auto"
                       >
-                        <Zap className="h-4 w-4 fill-current" />
-                        懂了！立刻按 [{cmdSpec.keyHint}] {cmdSpec.shortLabel} 并继续战斗！(Enter)
+                        我记住了，亲自按 [{cmdSpec.keyHint}]
+                        <span className="hidden sm:inline"> (Esc)</span>
                       </button>
                     </>
                   ) : (
                     <button
                       type="button"
                       onClick={() => onAcknowledgeTutorial(false)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-sky-300 bg-sky-600/35 px-4 py-2 text-xs font-black text-sky-100 transition hover:bg-sky-600/50"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-sky-300 bg-sky-600/35 px-4 py-2.5 text-xs font-black text-sky-100 transition hover:bg-sky-600/50 sm:w-auto sm:py-2"
                     >
-                      ✅ 复习完毕，继续指挥战斗！(Enter)
+                      ✅ 复习完毕，继续指挥战斗！<span className="hidden sm:inline">(Enter)</span>
                     </button>
                   )}
                 </div>
@@ -734,9 +746,9 @@ export function RaidCombatView({
 
       {/* 战中突发事故：绘卷级剧情 CG 战术暂停卡 */}
       {encounter.status === 'paused_event' && encounter.pendingMidEvent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
-          <div className="wow-panel w-full max-w-xl overflow-hidden rounded-xl border-2 border-amber-400/85 shadow-[0_0_45px_rgba(245,158,11,0.35)]">
-            <div className="relative h-44 w-full overflow-hidden border-b border-amber-500/35">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2.5 backdrop-blur-xs sm:p-4">
+          <div className="wow-panel flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/85 shadow-[0_0_45px_rgba(245,158,11,0.35)]">
+            <div className="relative h-36 w-full shrink-0 overflow-hidden border-b border-amber-500/35 sm:h-44">
               <img
                 src={getEventArtworkUrl(encounter.pendingMidEvent)}
                 alt={encounter.pendingMidEvent.title}
@@ -746,12 +758,12 @@ export function RaidCombatView({
               <span className="absolute left-3 top-3 rounded-full border border-rose-400/70 bg-rose-950/90 px-2.5 py-0.5 text-[11px] font-black text-rose-100">
                 ⏸ 战斗突发名场面 · 战术暂停
               </span>
-              <h3 className="wow-text-outline absolute bottom-3 left-4 right-4 text-lg font-black text-amber-200">
+              <h3 className="wow-text-outline absolute bottom-3 left-4 right-4 text-base font-black text-amber-200 sm:text-lg">
                 {encounter.pendingMidEvent.title}
               </h3>
             </div>
 
-            <div className="p-4">
+            <div className="min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-4">
               <p className="text-xs leading-relaxed text-stone-200">
                 {encounter.pendingMidEvent.description}
               </p>

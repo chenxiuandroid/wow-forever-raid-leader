@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   GACHA_BANNERS,
   RARITY_META,
@@ -52,6 +52,12 @@ export function TavernGachaModal({
   const [bannerId, setBannerId] = useState<GachaBannerId>(
     save.campaign.storyAct === 1 ? 'love_rookie' : 'steady_friends',
   );
+  const resultsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open || lastResults.length === 0) return;
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [open, lastResults]);
 
   useEffect(() => {
     if (!open) return;
@@ -85,47 +91,56 @@ export function TavernGachaModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-2 backdrop-blur-xs sm:p-3"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400/80 shadow-[0_0_65px_rgba(245,158,11,0.35)]">
-        {/* 顶部酒馆与世界频道横幅 */}
-        <div className="relative h-32 shrink-0 overflow-hidden border-b border-amber-500/35">
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400/80 shadow-[0_0_65px_rgba(245,158,11,0.35)]">
+        {/* 顶部酒馆与世界频道横幅（自适应高度，手机端清晰不裁切） */}
+        <div className="relative shrink-0 overflow-hidden border-b border-amber-500/35">
           <img
             src={STORY_CG.meetingStone}
             alt="酒馆世界频道抽卡招募"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/95 via-[#090d16]/80 to-[#090d16]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/95 via-[#090d16]/85 to-[#090d16]/60" />
 
-          <div className="relative z-10 flex h-full items-center justify-between gap-4 px-5">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/80 bg-amber-950/90 px-2.5 py-0.5 text-[11px] font-black text-amber-200">
-                  <Megaphone className="h-3.5 w-3.5" />
-                  魔兽世界频道喊话 · 酒馆抽卡招募
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="关闭酒馆抽卡"
+            className="absolute right-3 top-3 z-20 rounded-full border border-stone-600 bg-black/80 p-1.5 text-stone-200 hover:bg-stone-800 hover:text-white sm:hidden"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          <div className="relative z-10 flex flex-col justify-between gap-2.5 px-3.5 py-3 pr-12 sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-3.5 sm:pr-5">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/80 bg-amber-950/90 px-2 py-0.5 text-[10.5px] font-black text-amber-200 sm:px-2.5 sm:text-[11px]">
+                  <Megaphone className="h-3.5 w-3.5 shrink-0" />
+                  酒馆世界频道抽卡
                 </span>
-                <span className="rounded-full border border-emerald-400/60 bg-emerald-950/85 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-emerald-200">
-                  已结交 {ownedCount} / {recruitableTotal + 1} 人
+                <span className="rounded-full border border-emerald-400/60 bg-emerald-950/85 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-200 sm:px-2.5 sm:text-[10.5px]">
+                  已结交 {ownedCount}/{recruitableTotal + 1}
                 </span>
-                <span className="rounded-full border border-orange-400/60 bg-orange-950/85 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-orange-200">
-                  SSR 保底 {pityCur}/{pityMax}
+                <span className="rounded-full border border-orange-400/60 bg-orange-950/85 px-2 py-0.5 font-mono text-[10px] font-bold text-orange-200 sm:px-2.5 sm:text-[10.5px]">
+                  SSR保底 {pityCur}/{pityMax}
                 </span>
               </div>
-              <h2 className="wow-text-outline mt-1.5 text-xl font-black text-amber-200">
+              <h2 className="wow-text-outline mt-1 text-base font-black leading-snug text-amber-200 sm:mt-1.5 sm:text-xl">
                 喊话招新朋友建团（纯游戏内号角/金币 · 绝无氪金）
               </h2>
-              <p className="mt-0.5 text-xs text-stone-300">
+              <p className="mt-0.5 hidden text-xs text-stone-300 sm:block">
                 不同世界频道喊话风格影响出卡概率；重复抽到老友自动升星（★1→★5 永久加装等与战力），绿卡萌新也可手把手特训逆袭！
               </p>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <div className="flex flex-col gap-1 rounded-lg border border-amber-500/45 bg-black/75 px-3 py-1.5 font-mono text-xs">
+            <div className="flex items-center gap-2 sm:shrink-0 sm:gap-2.5">
+              <div className="flex flex-row items-center gap-3 rounded-lg border border-amber-500/45 bg-black/75 px-3 py-1.5 font-mono text-xs sm:flex-col sm:items-start sm:gap-1">
                 <div className="flex items-center gap-1.5 text-amber-200">
-                  <span>📯 集结号角</span>
+                  <span>📯 号角</span>
                   <strong className="text-sm text-yellow-300">×{horns}</strong>
                 </div>
                 <div className="flex items-center gap-1.5 text-stone-200">
@@ -137,7 +152,7 @@ export function TavernGachaModal({
                 type="button"
                 onClick={onClose}
                 aria-label="关闭酒馆抽卡"
-                className="rounded-full border border-stone-600 bg-black/75 p-2 text-stone-200 hover:bg-stone-800 hover:text-white"
+                className="hidden rounded-full border border-stone-600 bg-black/75 p-2 text-stone-200 hover:bg-stone-800 hover:text-white sm:inline-flex"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -146,7 +161,7 @@ export function TavernGachaModal({
         </div>
 
         {/* 主体区：三大世界频道卡池选择 + 翻牌揭晓台 */}
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-[#0b0f18] p-4">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#0b0f18] p-3 sm:space-y-4 sm:p-4">
           {/* 三大喊话风格切换 */}
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3">
             {BANNER_ORDER.map((id) => {
@@ -243,7 +258,7 @@ export function TavernGachaModal({
           </div>
 
           {/* 抽卡结果暴雪品质翻牌展示台 */}
-          <div className="rounded-xl border border-stone-700/80 bg-black/50 p-4">
+          <div ref={resultsRef} className="rounded-xl border border-stone-700/80 bg-black/50 p-3.5 sm:p-4">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="flex items-center gap-1.5 text-xs font-black text-amber-300">
                 <Sparkles className="h-4 w-4" />
@@ -347,18 +362,18 @@ export function TavernGachaModal({
           </div>
         </div>
 
-        {/* 底部操作条：号角 / 金币 单抽与五连抽 */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-stone-800 bg-[#080b12] px-4 py-3">
-          <div className="text-xs text-stone-400">
+        {/* 底部操作条：号角 / 金币 单抽与五连抽（手机端 2×2 整齐排布） */}
+        <div className="flex flex-col gap-2 border-t border-stone-800 bg-[#080b12] px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5 sm:px-4 sm:py-3">
+          <div className="text-[11px] text-stone-400 sm:text-xs">
             当前卡池：<strong style={{ color: banner.accentHex }}>{banner.name}</strong>（5 连必出{' '}
             <strong className="text-amber-200">{banner.fiveGuaranteeMin}+</strong>）
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
             <button
               type="button"
               disabled={horns < banner.singleHorns}
               onClick={() => onPull(bannerId, 1, 'horn')}
-              className="rounded-lg border border-amber-400/75 bg-amber-950/70 px-3 py-2 text-xs font-black text-amber-100 transition hover:bg-amber-900/80 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-amber-400/75 bg-amber-950/70 px-2.5 py-2 text-[11.5px] font-black text-amber-100 transition hover:bg-amber-900/80 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs"
             >
               📯 号角单抽 (-{banner.singleHorns})
             </button>
@@ -366,15 +381,15 @@ export function TavernGachaModal({
               type="button"
               disabled={horns < banner.fiveHorns}
               onClick={() => onPull(bannerId, 5, 'horn')}
-              className="wow-gold-btn rounded-lg px-4 py-2 text-xs font-black shadow-[0_0_20px_rgba(245,158,11,0.45)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+              className="wow-gold-btn rounded-lg px-2.5 py-2 text-[11.5px] font-black shadow-[0_0_20px_rgba(245,158,11,0.45)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4 sm:text-xs"
             >
-              📯 号角 5 连招募 (-{banner.fiveHorns})
+              📯 号角 5 连 (-{banner.fiveHorns})
             </button>
             <button
               type="button"
               disabled={gold < banner.singleGold}
               onClick={() => onPull(bannerId, 1, 'gold')}
-              className="rounded-lg border border-sky-400/65 bg-sky-950/60 px-3 py-2 text-xs font-bold text-sky-100 transition hover:bg-sky-900/75 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-sky-400/65 bg-sky-950/60 px-2.5 py-2 text-[11.5px] font-bold text-sky-100 transition hover:bg-sky-900/75 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3 sm:text-xs"
             >
               🪙 金币单抽 (-{banner.singleGold}G)
             </button>
@@ -382,9 +397,9 @@ export function TavernGachaModal({
               type="button"
               disabled={gold < banner.fiveGold}
               onClick={() => onPull(bannerId, 5, 'gold')}
-              className="rounded-lg border border-purple-400/75 bg-purple-950/70 px-3.5 py-2 text-xs font-black text-purple-100 transition hover:bg-purple-900/80 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-purple-400/75 bg-purple-950/70 px-2.5 py-2 text-[11.5px] font-black text-purple-100 transition hover:bg-purple-900/80 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3.5 sm:text-xs"
             >
-              🪙 金币 5 连抽 (-{banner.fiveGold}G)
+              🪙 金币 5 连 (-{banner.fiveGold}G)
             </button>
           </div>
         </div>

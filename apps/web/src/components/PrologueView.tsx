@@ -27,7 +27,7 @@ const SCENES = [
     speakerColor: '#38bdf8',
     body: '你在集合石找了个标榜“纯均分效率”的野团。陪团里灭了两个多小时、药水合剂自己掏钱磕满、打断杂活样样抢着干——尾王终于轰然倒地！箱子一开，那件你朝思暮想的极品毕业装赫然亮起紫光！',
     quote: '“太好了！这波出价拿下，今晚总算没白熬夜！”',
-    cta: '打开分装界面，准备出价 →',
+    cta: '打开分装界面，准备出价',
   },
   {
     actLabel: '序章 · 第二幕 · 黑心团长「毛霸天」撕破伪装',
@@ -38,7 +38,7 @@ const SCENES = [
     speakerColor: '#f43f5e',
     body: '还没等你打完出价数字，YY 里突然一片死寂。只听「毛霸天」冷笑一声，直接把那件极品装备分配进自己背包：“这件我们内部消化，刚才打得最拼那个野人别叫唤了，嫌黑别来我团！”你刚开麦理论两句——\n\n【系统提示】：你已被移出团队。\n【YY 语音】：你已被管理员踢出频道。\n紧接着，他在世界频道倒打一耙，刷屏骂你是“贪婪闹事的排骨野人”！',
     quote: '“国服环境就是这样，黑心团长横行，散人连讲理的地方都没有……”',
-    cta: '咽不下这口气！走出副本传送门 →',
+    cta: '咽不下这口气！走出副本传送门',
   },
   {
     actLabel: '序章 · 第三幕 · 寒风中的酒馆立誓',
@@ -71,7 +71,7 @@ export function PrologueView({
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-4 py-6">
+    <div className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-6">
       {/* 全屏背景 */}
       <div
         className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat"
@@ -109,7 +109,7 @@ export function PrologueView({
       {/* 主剧场叙事卡片 */}
       <article className="wow-panel relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl border-2 border-amber-400/75 shadow-[0_0_70px_rgba(245,158,11,0.28)]">
         {/* 16:9 剧场大画幅 CG */}
-        <div className="relative h-64 w-full overflow-hidden border-b border-amber-500/35 sm:h-80">
+        <div className="relative h-52 w-full overflow-hidden border-b border-amber-500/35 sm:h-80">
           <img
             src={scene.image}
             alt={scene.title}
@@ -118,16 +118,16 @@ export function PrologueView({
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e15] via-[#0b0e15]/45 to-black/35" />
 
           {/* 进度点 */}
-          <div className="relative z-10 flex items-center justify-between p-4">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-black backdrop-blur-xs ${scene.badgeColor}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-black backdrop-blur-xs sm:px-3 sm:text-xs ${scene.badgeColor}`}
             >
               {sceneIdx === 1 ? (
-                <ShieldAlert className="h-3.5 w-3.5" />
+                <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
               ) : sceneIdx === 2 ? (
-                <Megaphone className="h-3.5 w-3.5" />
+                <Megaphone className="h-3.5 w-3.5 shrink-0" />
               ) : (
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
               )}
               {scene.actLabel}
             </span>
@@ -151,39 +151,39 @@ export function PrologueView({
             </div>
           </div>
 
-          <div className="absolute bottom-4 left-6 right-6 z-10">
-            <div className="text-xs font-extrabold" style={{ color: scene.speakerColor }}>
+          <div className="absolute bottom-3 left-4 right-4 z-10 sm:bottom-4 sm:left-6 sm:right-6">
+            <div className="text-[11px] font-extrabold sm:text-xs" style={{ color: scene.speakerColor }}>
               {scene.speaker}
             </div>
-            <h1 className="wow-text-outline mt-1 text-xl font-black text-amber-100 sm:text-2xl">
+            <h1 className="wow-text-outline mt-1 text-lg font-black leading-snug text-amber-100 sm:text-2xl">
               {scene.title}
             </h1>
           </div>
         </div>
 
         {/* 叙事正文与互动按钮 */}
-        <div className="bg-[#0b0e15] p-6">
-          <p className="whitespace-pre-line text-sm leading-relaxed text-stone-200">
+        <div className="bg-[#0b0e15] p-4 sm:p-6">
+          <p className="whitespace-pre-line text-xs leading-relaxed text-stone-200 sm:text-sm">
             {scene.body}
           </p>
 
-          <div className="mt-4 rounded-xl border border-amber-500/35 bg-amber-950/25 px-4 py-3 text-xs italic text-amber-200">
+          <div className="mt-3.5 rounded-xl border border-amber-500/35 bg-amber-950/25 px-3.5 py-2.5 text-xs italic text-amber-200 sm:mt-4 sm:px-4 sm:py-3">
             {scene.quote}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-stone-800 pt-4">
-            <div className="flex items-center gap-2 text-xs text-stone-400">
-              <Swords className="h-4 w-4 text-amber-400" />
+          <div className="mt-4 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:mt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2 text-[11px] text-stone-400 sm:text-xs">
+              <Swords className="h-4 w-4 shrink-0 text-amber-400" />
               <span>成长路线：1 人起步 → 5 人经典小本 → 10 人深穴 → 三选一路线 → 20/25 人大团</span>
             </div>
 
             <button
               type="button"
               onClick={handleNext}
-              className="wow-gold-btn inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-black shadow-[0_0_25px_rgba(245,158,11,0.45)] transition hover:scale-[1.02]"
+              className="wow-gold-btn inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black shadow-[0_0_25px_rgba(245,158,11,0.45)] transition hover:scale-[1.02] sm:w-auto sm:px-6"
             >
               <span>{scene.cta}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
           </div>
         </div>

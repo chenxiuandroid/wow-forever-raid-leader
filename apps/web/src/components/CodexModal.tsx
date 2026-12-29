@@ -36,33 +36,33 @@ export function CodexModal({ open, entries, unlockedIds, onClose }: CodexModalPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/60">
-        <div className="flex items-center justify-between border-b border-amber-500/30 bg-black/55 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-amber-300" />
-            <h2 className="text-base font-black text-amber-200">
-              《无限服百态回忆录》手绘画册图鉴
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/60">
+        <div className="flex items-center justify-between gap-2 border-b border-amber-500/30 bg-black/55 px-3 py-2.5 sm:px-4 sm:py-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+            <BookOpen className="h-4 w-4 shrink-0 text-amber-300 sm:h-5 sm:w-5" />
+            <h2 className="truncate text-sm font-black text-amber-200 sm:text-base">
+              《无限服百态回忆录》手绘画册
             </h2>
-            <span className="rounded-full border border-amber-400/50 bg-amber-500/20 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-100">
-              已点亮 {unlockedIds.length} / {entries.length}
+            <span className="shrink-0 rounded-full border border-amber-400/50 bg-amber-500/20 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-100 sm:px-2.5 sm:text-xs">
+              {unlockedIds.length}/{entries.length}
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded border border-stone-700 bg-stone-900 px-2 py-1 text-xs font-bold text-stone-200 hover:bg-stone-800 hover:text-white"
+            className="shrink-0 rounded border border-stone-700 bg-stone-900 px-2 py-1 text-xs font-bold text-stone-200 hover:bg-stone-800 hover:text-white"
             aria-label="关闭图鉴"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 border-b border-stone-800 bg-black/30 px-4 py-2.5">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto border-b border-stone-800 bg-black/30 px-3 py-2 sm:flex-wrap sm:overflow-visible sm:px-4 sm:py-2.5">
           {VOLUME_TABS.map((t) => {
             const volEntries = entries.filter((e) => e.volume === t.key);
             const volUnlocked = volEntries.filter((e) => unlockedSet.has(e.id)).length;
@@ -71,7 +71,7 @@ export function CodexModal({ open, entries, unlockedIds, onClose }: CodexModalPr
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+                className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-bold transition sm:px-3 ${
                   tab === t.key
                     ? 'border-amber-400 bg-amber-500/25 text-amber-100 shadow-[0_0_12px_rgba(245,158,11,0.25)]'
                     : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'

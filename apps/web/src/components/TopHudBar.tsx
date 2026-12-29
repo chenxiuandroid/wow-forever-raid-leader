@@ -68,34 +68,57 @@ export function TopHudBar({
         : 'Act2·10人深穴';
 
   return (
-    <header className="wow-panel flex flex-col gap-1.5 rounded-lg px-3 py-2">
+    <header className="wow-panel flex flex-col gap-1.5 rounded-lg px-2.5 py-2 sm:px-3">
       <div className="flex flex-wrap items-center justify-between gap-2 xl:flex-nowrap">
-        {/* 团长头像 + 标题与周次 */}
-        <div className="flex min-w-0 items-center gap-2">
-          <div
-            title={`${origin.name} · ${origin.passiveTitle}：${origin.passiveDesc}`}
-            className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 shadow-[0_0_12px_rgba(245,158,11,0.35)]"
-            style={{ borderColor: origin.accentColor }}
+        {/* 团长头像 + 标题与周次（手机端右侧顺手放状态徽章，避免下方按钮栏多出一整行） */}
+        <div className="flex w-full min-w-0 items-center justify-between gap-2 xl:w-auto xl:justify-start">
+          <div className="flex min-w-0 items-center gap-2">
+            <div
+              title={`${origin.name} · ${origin.passiveTitle}：${origin.passiveDesc}`}
+              className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 shadow-[0_0_12px_rgba(245,158,11,0.35)]"
+              style={{ borderColor: origin.accentColor }}
+            >
+              <img
+                src={originImg}
+                alt={origin.name}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex min-w-0 flex-wrap items-center gap-1 sm:flex-nowrap sm:gap-1.5">
+              <h1 className="truncate text-xs font-extrabold tracking-wide text-amber-300 sm:text-sm">
+                无限服团长模拟器
+              </h1>
+              <span className="shrink-0 whitespace-nowrap rounded border border-amber-400/50 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
+                {campaign.commanderTitle}
+                <span className="hidden sm:inline"> · {origin.classLabel}</span>
+              </span>
+              <span className="shrink-0 whitespace-nowrap rounded border border-stone-600 bg-stone-800/80 px-1.5 py-0.5 font-mono text-[10px] text-stone-200">
+                {campaign.endlessMode
+                  ? `无尽W${campaign.week}`
+                  : `W${campaign.week}/${campaign.maxSeasonWeeks}`}
+              </span>
+            </div>
+          </div>
+
+          <span
+            title={
+              serverOnline
+                ? `Hono 本地服务在线 (${serverHealth?.narrativeProvider ?? 'template'})`
+                : '纯浏览器本地存档模式（无需启动服务端，刷新自动保留进度）'
+            }
+            className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold sm:hidden ${
+              serverOnline
+                ? 'border-emerald-400/40 bg-emerald-950/70 text-emerald-200'
+                : 'border-sky-400/45 bg-sky-950/70 text-sky-200'
+            }`}
           >
-            <img
-              src={originImg}
-              alt={origin.name}
-              className="h-full w-full object-cover"
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                serverOnline ? 'bg-emerald-400' : 'bg-sky-400'
+              }`}
             />
-          </div>
-          <div className="flex min-w-0 items-center gap-1.5">
-            <h1 className="truncate text-sm font-extrabold tracking-wide text-amber-300">
-              无限服团长模拟器
-            </h1>
-            <span className="shrink-0 whitespace-nowrap rounded border border-amber-400/50 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200">
-              {campaign.commanderTitle} · {origin.classLabel}
-            </span>
-            <span className="shrink-0 whitespace-nowrap rounded border border-stone-600 bg-stone-800/80 px-1.5 py-0.5 font-mono text-[10px] text-stone-200">
-              {campaign.endlessMode
-                ? `无尽W${campaign.week}`
-                : `W${campaign.week}/${campaign.maxSeasonWeeks}`}
-            </span>
-          </div>
+            {serverOnline ? '在线' : '本地存档'}
+          </span>
         </div>
 
         {/* 四大核心资源 */}
@@ -148,8 +171,8 @@ export function TopHudBar({
           </div>
         </div>
 
-        {/* 天赋树、荣誉殿堂、图鉴、BGM/音效、存档与在线状态（紧凑单行） */}
-        <div className="flex shrink-0 items-center gap-1">
+        {/* 天赋树、荣誉殿堂、图鉴、BGM/音效、存档与在线状态（手机端自动换行，PC 端紧凑单行） */}
+        <div className="flex flex-wrap items-center gap-1 sm:shrink-0 sm:flex-nowrap">
           <button
             type="button"
             onClick={onOpenTalents}
@@ -229,7 +252,7 @@ export function TopHudBar({
                 ? `Hono 本地服务在线 (${serverHealth?.narrativeProvider ?? 'template'})`
                 : '纯浏览器本地存档模式（无需启动服务端，刷新自动保留进度）'
             }
-            className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+            className={`hidden items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold sm:inline-flex ${
               serverOnline
                 ? 'border-emerald-400/40 bg-emerald-950/70 text-emerald-200'
                 : 'border-sky-400/45 bg-sky-950/70 text-sky-200'
@@ -245,10 +268,10 @@ export function TopHudBar({
         </div>
       </div>
 
-      {/* 周 CD 阶段条 + 幕次与路线徽章（留足横向呼吸空间，确保 1280/1440 顶栏永不拥挤） */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-800/90 pt-1.5 text-[11px]">
-        <div className="flex flex-wrap items-center gap-1">
-          <span className="rounded border border-cyan-400/50 bg-cyan-950/60 px-2 py-0.5 font-mono text-[10.5px] font-bold text-cyan-200">
+      {/* 周 CD 阶段条 + 幕次与路线徽章（手机端单行横向滑动不占纵深，PC 端完整舒展） */}
+      <div className="flex items-center justify-between gap-2 border-t border-stone-800/90 pt-1.5 text-[11px]">
+        <div className="no-scrollbar flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          <span className="shrink-0 whitespace-nowrap rounded border border-cyan-400/50 bg-cyan-950/60 px-2 py-0.5 font-mono text-[10.5px] font-bold text-cyan-200">
             {actLabel}
           </span>
           {routeSpec ? (
@@ -256,7 +279,7 @@ export function TopHudBar({
               type="button"
               onClick={onOpenRouteChoice}
               title={`${routeSpec.name}：${routeSpec.tagline}`}
-              className="rounded border border-amber-400/55 bg-black/60 px-2 py-0.5 text-[10.5px] font-bold text-amber-100 hover:border-amber-300"
+              className="shrink-0 whitespace-nowrap rounded border border-amber-400/55 bg-black/60 px-2 py-0.5 text-[10.5px] font-bold text-amber-100 hover:border-amber-300"
             >
               {routeSpec.name}
             </button>
@@ -264,7 +287,7 @@ export function TopHudBar({
             <button
               type="button"
               onClick={onOpenRouteChoice}
-              className="animate-pulse rounded border border-fuchsia-400 bg-fuchsia-950/80 px-2 py-0.5 text-[10.5px] font-black text-fuchsia-100"
+              className="shrink-0 animate-pulse whitespace-nowrap rounded border border-fuchsia-400 bg-fuchsia-950/80 px-2 py-0.5 text-[10.5px] font-black text-fuchsia-100"
             >
               🧭 选路线!
             </button>
@@ -274,7 +297,7 @@ export function TopHudBar({
             return (
               <span
                 key={step.label}
-                className={`rounded px-2 py-0.5 font-semibold transition ${
+                className={`shrink-0 whitespace-nowrap rounded px-2 py-0.5 font-semibold transition ${
                   active
                     ? 'border border-amber-400/60 bg-amber-500/25 text-amber-100 shadow-[0_0_10px_rgba(245,158,11,0.2)]'
                     : 'bg-black/35 text-stone-500'
@@ -285,7 +308,7 @@ export function TopHudBar({
             );
           })}
         </div>
-        <div className="font-mono text-[10px] text-stone-400">
+        <div className="hidden shrink-0 font-mono text-[10px] text-stone-400 md:block">
           {campaign.guildName} · 首杀 {profile.totalBossKills} 次 · 灭团 {profile.totalWipes} 次 · 槽位 {save.slotId}
         </div>
       </div>

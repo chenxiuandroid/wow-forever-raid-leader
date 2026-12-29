@@ -515,7 +515,7 @@ export function BriefingPhaseView({
           </div>
 
           {/* 终极开怪按钮 */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone-800 pt-3">
+          <div className="flex flex-col gap-2.5 border-t border-stone-800 pt-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
             <div className="text-xs text-stone-300">
               团队增益：DPS +{(squadEval.totalDpsBonus * 100).toFixed(0)}% · 治疗 +
               {(squadEval.totalHpsBonus * 100).toFixed(0)}% · 减伤 +
@@ -524,9 +524,9 @@ export function BriefingPhaseView({
             <button
               type="button"
               onClick={onLaunchCombat}
-              className="inline-flex items-center gap-2 rounded-md border border-rose-300/80 bg-gradient-to-r from-rose-700 via-red-600 to-amber-600 px-6 py-2.5 text-sm font-extrabold text-white shadow-[0_0_24px_rgba(239,68,68,0.45)] transition hover:brightness-110"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-rose-300/80 bg-gradient-to-r from-rose-700 via-red-600 to-amber-600 px-5 py-3 text-sm font-extrabold text-white shadow-[0_0_24px_rgba(239,68,68,0.45)] transition hover:brightness-110 sm:w-auto sm:px-6 sm:py-2.5"
             >
-              <Play className="h-4 w-4 fill-current" />
+              <Play className="h-4 w-4 shrink-0 fill-current" />
               /dbm pull 3 — 倒数开怪，迎战 {boss.name}！
             </button>
           </div>

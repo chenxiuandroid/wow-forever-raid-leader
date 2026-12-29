@@ -48,12 +48,12 @@ export function SaveModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2.5 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel w-full max-w-xl rounded-lg p-4">
+      <div className="wow-panel max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-lg p-3.5 sm:p-4">
         <div className="flex items-center justify-between border-b border-amber-500/30 pb-2.5">
           <h2 className="text-base font-extrabold text-amber-300">
             存档槽位与导入导出（Schema v{save.schemaVersion}）

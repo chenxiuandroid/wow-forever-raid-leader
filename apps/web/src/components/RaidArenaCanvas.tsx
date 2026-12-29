@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { RAID_COMMAND_SPECS, type RaidEncounterState } from '@wow-rl/core';
 import {
   getArenaMapUrl,
@@ -90,6 +90,7 @@ export function RaidArenaCanvas({
 }: RaidArenaCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const encRef = useRef<RaidEncounterState>(encounter);
+  const [tapTool, setTapTool] = useState<'smart' | 'beacon' | 'skull'>('smart');
   encRef.current = encounter;
 
   useEffect(() => {
@@ -1139,6 +1140,15 @@ export function RaidArenaCanvas({
     const y = ((e.clientY - rect.top) / rect.height) * ENGINE_H;
     const enc = encRef.current;
 
+    if (tapTool === 'beacon') {
+      onDropBeacon(x, y);
+      return;
+    }
+    if (tapTool === 'skull') {
+      onMarkSkull(x, y);
+      return;
+    }
+
     // 1. 若点击在危急召唤物（火图腾/水牢/小怪）或正在读条的集火目标附近 -> 挂 💀 骷髅集火标！
     const activeCast = enc.mechanics.find((m) => m.castingRemainingSec > 0 && !m.countered);
     const focusHotspots: Array<{ x: number; y: number }> = [];
@@ -1149,7 +1159,7 @@ export function RaidArenaCanvas({
     } else if (activeCast?.recommendedCommand === 'CALL_INTERRUPT_FOCUS') {
       focusHotspots.push({ x: 240, y: 108 }, { x: 312, y: 108 });
     }
-    if (focusHotspots.some((pt) => Math.hypot(pt.x - x, pt.y - y) <= 34)) {
+    if (focusHotspots.some((pt) => Math.hypot(pt.x - x, pt.y - y) <= 38)) {
       onMarkSkull(x, y);
       return;
     }
@@ -1160,7 +1170,7 @@ export function RaidArenaCanvas({
         if (!u.alive) return false;
         const ux = u.isTargetTank ? 240 : u.posX;
         const uy = u.isTargetTank ? 64 : u.posY;
-        return Math.hypot(ux - x, uy - y) <= 18 && (u.hp / u.maxHp < 0.92 || u.tilt >= 35);
+        return Math.hypot(ux - x, uy - y) <= 24 && (u.hp / u.maxHp < 0.92 || u.tilt >= 35);
       });
       if (clickedAlly) {
         onRescueUnit(clickedAlly.memberId);
@@ -1174,19 +1184,43 @@ export function RaidArenaCanvas({
 
   return (
     <div className="overflow-hidden rounded-lg border border-amber-500/50 bg-[#070b12] shadow-[0_0_28px_rgba(0,0,0,0.6)]">
-      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-amber-500/20 bg-black/65 px-3 py-1.5 text-[11px]">
-        <span className="font-bold text-amber-300">
-          ⚔️ 60FPS 手绘副本沙盘 · {encounter.raidName}
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-amber-500/20 bg-black/65 px-2.5 py-1.5 text-[10.5px] sm:px-3 sm:text-[11px]">
+        <span className="truncate font-bold text-amber-300">
+          ⚔️ 60FPS 战场 · {encounter.raidName}
         </span>
-        <span className="text-amber-200/85">
-          点空地插 ★光柱 · 点图腾/小怪挂 💀骷髅 · 点队友 ✨救场
-        </span>
+        <div className="flex items-center gap-1">
+          <span className="hidden text-amber-200/80 xl:inline">
+            点空地★光柱 · 点怪💀骷髅 · 点队友✨救场
+          </span>
+          <div className="flex rounded border border-amber-500/35 bg-black/75 p-0.5 text-[10px]">
+            {(
+              [
+                ['smart', '⚡智能'],
+                ['beacon', '★光柱'],
+                ['skull', '💀骷髅'],
+              ] as const
+            ).map(([mode, label]) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setTapTool(mode)}
+                className={`rounded px-1.5 py-0.5 font-bold transition ${
+                  tapTool === mode
+                    ? 'bg-amber-500/35 text-amber-100'
+                    : 'text-stone-400 hover:text-stone-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
       <canvas
         ref={canvasRef}
         onClick={handleCanvasClick}
-        className="block aspect-[16/9] w-full cursor-crosshair select-none"
-        title="点击战场任意位置插世界光柱（★）引导远程组走位分散！"
+        className="block aspect-[16/9] w-full cursor-crosshair touch-none select-none"
+        title="点击战场插世界光柱（★）、挂骷髅标（💀）或点队友圣疗救场！"
       />
     </div>
   );

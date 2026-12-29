@@ -65,12 +65,12 @@ export function LegendaryForgeModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/84 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/84 p-2 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-orange-400/80 shadow-[0_0_65px_rgba(251,146,60,0.35)]">
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-orange-400/80 shadow-[0_0_65px_rgba(251,146,60,0.35)]">
         {/* 顶部传说橙杖世界树横幅 */}
         <div className="relative shrink-0 overflow-hidden border-b border-orange-400/40">
           <img

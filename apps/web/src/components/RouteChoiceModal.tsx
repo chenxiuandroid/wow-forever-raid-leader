@@ -34,14 +34,14 @@ export function RouteChoiceModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-2 backdrop-blur-xs sm:p-3"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400/85 shadow-[0_0_65px_rgba(245,158,11,0.35)]">
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border-2 border-amber-400/85 shadow-[0_0_65px_rgba(245,158,11,0.35)]">
         {/* 顶栏横幅 */}
-        <div className="relative h-36 shrink-0 overflow-hidden border-b border-amber-500/35">
+        <div className="relative shrink-0 overflow-hidden border-b border-amber-500/35">
           <img
             src={STORY_CG.ngaTavern}
             alt="国服团长十字路口"
@@ -49,16 +49,16 @@ export function RouteChoiceModal({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#090d16]/95 via-[#090d16]/85 to-[#090d16]/55" />
 
-          <div className="relative z-10 flex h-full items-center justify-between gap-4 px-5">
-            <div>
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/75 bg-amber-950/90 px-2.5 py-0.5 text-[11px] font-black text-amber-200">
-                <Compass className="h-3.5 w-3.5" />
+          <div className="relative z-10 flex items-start justify-between gap-3 px-3.5 py-3.5 sm:items-center sm:gap-4 sm:px-5 sm:py-4">
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/75 bg-amber-950/90 px-2.5 py-0.5 text-[10.5px] font-black text-amber-200 sm:text-[11px]">
+                <Compass className="h-3.5 w-3.5 shrink-0" />
                 国服团长命运十字路口 · 三选一分岔剧情线
               </span>
-              <h2 className="wow-text-outline mt-1.5 text-xl font-black text-amber-100">
+              <h2 className="wow-text-outline mt-1.5 text-base font-black leading-snug text-amber-100 sm:text-xl">
                 「{guildName}」进入大型团本时代：初心，还是向现实妥协？
               </h2>
-              <p className="mt-1 max-w-2xl text-xs text-stone-300">
+              <p className="mt-1 max-w-2xl text-[11px] text-stone-300 sm:text-xs">
                 从 5 人小本一路拼到 10 人深穴后，现实终于露出獠牙：菜鸟老友拖进度、合剂修理费见底、外面黑心团长疯狂挖人……选定一条路线，它将改变公会的规则、专属两难事件与最终命运结局！
               </p>
             </div>
@@ -66,7 +66,7 @@ export function RouteChoiceModal({
               type="button"
               onClick={onClose}
               aria-label="暂缓抉择"
-              className="rounded-full border border-stone-600 bg-black/75 p-2 text-stone-200 hover:bg-stone-800 hover:text-white"
+              className="shrink-0 rounded-full border border-stone-600 bg-black/75 p-2 text-stone-200 hover:bg-stone-800 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -74,7 +74,7 @@ export function RouteChoiceModal({
         </div>
 
         {/* 三条路线卡片 */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3.5 overflow-y-auto bg-[#0a0e17] p-4 md:grid-cols-3">
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto bg-[#0a0e17] p-3 sm:gap-3.5 sm:p-4 md:grid-cols-3">
           {ROUTE_ORDER.map((id) => {
             const spec = GUILD_ROUTES[id];
             const isCurrent = currentRoute === id;

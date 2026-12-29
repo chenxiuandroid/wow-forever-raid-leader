@@ -128,7 +128,7 @@ export function CharacterCreateView({
   const latestSlot = availableSlots[0];
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden">
+    <div className="relative min-h-[100dvh] w-full overflow-x-hidden pb-[max(1rem,env(safe-area-inset-bottom))]">
       {/* 全屏魔兽史诗背景画 */}
       <div
         className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat"
@@ -136,9 +136,9 @@ export function CharacterCreateView({
       />
       <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#070a10]/80 via-[#080b12]/72 to-[#06080c]/95" />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-[1440px] flex-col gap-4 px-4 py-4 md:px-6">
+      <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col gap-3 px-2.5 py-3 sm:gap-4 sm:px-4 sm:py-4 md:px-6">
         {/* 顶栏：史诗标题 + 步进标签 + 继续旧档 */}
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/35 bg-[#0d1119]/80 px-5 py-3 backdrop-blur-md">
+        <header className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-amber-500/35 bg-[#0d1119]/80 px-3.5 py-2.5 backdrop-blur-md sm:gap-3 sm:px-5 sm:py-3">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-amber-400/80 bg-gradient-to-b from-amber-500/30 to-amber-950/80 shadow-[0_0_20px_rgba(245,158,11,0.35)]">
               <Crown className="h-6 w-6 text-amber-300" />
@@ -287,26 +287,26 @@ export function CharacterCreateView({
             </div>
 
             {/* 底部团长自定义名称栏 + 进入选人画廊 */}
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-500/40 bg-[#0d1119]/90 px-5 py-4 backdrop-blur-md">
-              <div className="flex flex-wrap items-center gap-4">
-                <label className="flex flex-col gap-1 text-xs font-bold text-amber-200">
+            <div className="flex flex-col gap-3 rounded-xl border border-amber-500/40 bg-[#0d1119]/90 px-3.5 py-3.5 backdrop-blur-md sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-4">
+              <div className="grid w-full grid-cols-1 gap-3 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-4">
+                <label className="flex w-full flex-col gap-1 text-xs font-bold text-amber-200 sm:w-auto">
                   团长尊称（团员将这样喊你）
                   <input
                     type="text"
                     value={commanderTitle}
                     maxLength={12}
                     onChange={(e) => setCommanderTitle(e.target.value)}
-                    className="w-40 rounded-md border border-amber-500/40 bg-black/60 px-3 py-1.5 text-sm font-bold text-white focus:border-amber-300 focus:outline-none"
+                    className="w-full rounded-md border border-amber-500/40 bg-black/60 px-3 py-2 text-sm font-bold text-white focus:border-amber-300 focus:outline-none sm:w-40 sm:py-1.5"
                   />
                 </label>
-                <label className="flex flex-col gap-1 text-xs font-bold text-amber-200">
+                <label className="flex w-full flex-col gap-1 text-xs font-bold text-amber-200 sm:w-auto">
                   公会 / 固定团名号
                   <input
                     type="text"
                     value={guildName}
                     maxLength={20}
                     onChange={(e) => setGuildName(e.target.value)}
-                    className="w-56 rounded-md border border-amber-500/40 bg-black/60 px-3 py-1.5 text-sm font-bold text-white focus:border-amber-300 focus:outline-none"
+                    className="w-full rounded-md border border-amber-500/40 bg-black/60 px-3 py-2 text-sm font-bold text-white focus:border-amber-300 focus:outline-none sm:w-56 sm:py-1.5"
                   />
                 </label>
                 <div className="hidden text-xs text-stone-300 xl:block">
@@ -317,14 +317,7 @@ export function CharacterCreateView({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setStep('draft')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-500/80 bg-black/65 px-4 py-3 text-xs font-bold text-stone-200 transition hover:border-amber-400 hover:text-amber-100"
-                >
-                  ⚡ 跳过前期 · 直接酒馆选 10 人直通深穴
-                </button>
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -334,10 +327,17 @@ export function CharacterCreateView({
                       originId,
                     })
                   }
-                  className="wow-gold-btn inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-black shadow-[0_0_25px_rgba(245,158,11,0.45)] transition hover:scale-[1.01]"
+                  className="wow-gold-btn order-1 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-xs font-black shadow-[0_0_25px_rgba(245,158,11,0.45)] transition hover:scale-[1.01] sm:order-2 sm:w-auto sm:px-6 sm:text-sm"
                 >
-                  🔥 独自 1 人启程（领 6 枚号角去酒馆抽卡组 5 人小队！）
-                  <ArrowRight className="h-4 w-4" />
+                  🔥 独自 1 人启程（领 6 号角酒馆抽卡组 5 人队！）
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep('draft')}
+                  className="order-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-stone-500/80 bg-black/65 px-4 py-2.5 text-xs font-bold text-stone-200 transition hover:border-amber-400 hover:text-amber-100 sm:order-1 sm:w-auto sm:py-3"
+                >
+                  ⚡ 跳过前期 · 直接酒馆选 10 人直通深穴
                 </button>
               </div>
             </div>
@@ -444,8 +444,8 @@ export function CharacterCreateView({
             </div>
 
             {/* 筛选标签栏 + 发车按钮 */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 text-xs font-bold sm:flex-wrap sm:overflow-visible sm:pb-0">
                 {(
                   [
                     ['all', `🌟 全部英雄 (${pack.members.length})`],
@@ -467,7 +467,7 @@ export function CharacterCreateView({
                     key={key}
                     type="button"
                     onClick={() => setFilter(key)}
-                    className={`rounded-lg border px-3 py-1.5 transition ${
+                    className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 transition ${
                       filter === key
                         ? 'border-amber-400 bg-amber-500/30 text-amber-100'
                         : 'border-stone-700 bg-[#0d1119]/85 text-stone-300 hover:border-stone-500'
@@ -489,7 +489,7 @@ export function CharacterCreateView({
                     starterRosterIds: draftIds,
                   })
                 }
-                className="wow-gold-btn inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-black transition disabled:cursor-not-allowed disabled:opacity-40"
+                className="wow-gold-btn inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-black transition disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
               >
                 <Swords className="h-4 w-4" />
                 组建完毕 · 踏入无限服营地！
@@ -497,7 +497,7 @@ export function CharacterCreateView({
             </div>
 
             {/* 酒馆角色大画幅立绘卡片网 */}
-            <div className="grid max-h-[58vh] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="grid grid-cols-2 gap-2.5 pr-0.5 sm:max-h-[58vh] sm:grid-cols-2 sm:gap-3 sm:overflow-y-auto sm:pr-1 lg:grid-cols-4 xl:grid-cols-5">
               {filteredMembers.map((m) => {
                 const cls = classById.get(m.classId);
                 const picked = draftIds.includes(m.id);

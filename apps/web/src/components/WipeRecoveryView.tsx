@@ -25,7 +25,7 @@ export function WipeRecoveryView({
     <div className="mx-auto flex max-w-5xl flex-col gap-3">
       <section className="wow-panel overflow-hidden rounded-xl border-2 border-rose-500/55">
         {/* 灵魂医者墓地跑尸全画幅史诗 CG 横幅 */}
-        <div className="relative h-56 w-full overflow-hidden border-b border-rose-500/35">
+        <div className="relative h-52 w-full overflow-hidden border-b border-rose-500/35 sm:h-56">
           <img
             src={STORY_CG.spiritHealer}
             alt="墓地灵魂医者跑尸"
@@ -44,14 +44,14 @@ export function WipeRecoveryView({
             </span>
           </div>
 
-          <div className="absolute bottom-4 left-5 right-5">
+          <div className="absolute bottom-3 left-3.5 right-3.5 sm:bottom-4 sm:left-5 sm:right-5">
             <div className="flex flex-wrap items-end justify-between gap-2">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-cyan-300/70 bg-cyan-950/80 shadow-[0_0_20px_rgba(34,211,238,0.4)]">
-                  <Skull className="h-6 w-6 text-cyan-200" />
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-cyan-300/70 bg-cyan-950/80 shadow-[0_0_20px_rgba(34,211,238,0.4)] sm:h-11 sm:w-11">
+                  <Skull className="h-5 w-5 text-cyan-200 sm:h-6 sm:w-6" />
                 </div>
                 <div>
-                  <h2 className="wow-text-outline text-2xl font-black text-rose-100">
+                  <h2 className="wow-text-outline text-lg font-black text-rose-100 sm:text-2xl">
                     全体跑尸！灵魂医者冲你微笑了……
                   </h2>
                   <p className="text-xs text-stone-200">
@@ -74,7 +74,7 @@ export function WipeRecoveryView({
           </div>
         </div>
 
-        <div className="p-5">
+        <div className="p-3.5 sm:p-5">
           {encounter.metrics.deathLog.length > 0 && (
             <div className="mb-4">
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-400">

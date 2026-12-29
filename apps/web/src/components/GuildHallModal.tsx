@@ -90,38 +90,38 @@ export function GuildHallModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-2 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/70 shadow-[0_0_55px_rgba(245,158,11,0.28)]">
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/70 shadow-[0_0_55px_rgba(245,158,11,0.28)]">
         {/* 顶栏 */}
-        <div className="flex items-center justify-between border-b border-amber-500/30 bg-black/60 px-5 py-3">
-          <div className="flex items-center gap-2.5">
-            <Trophy className="h-5 w-5 text-amber-300" />
-            <div>
-              <h2 className="text-base font-black text-amber-200">
-                {save.campaign.guildName} · 公会荣誉殿堂与装备英雄榜
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 bg-black/60 px-3.5 py-2.5 sm:px-5 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <Trophy className="h-5 w-5 shrink-0 text-amber-300" />
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-black text-amber-200 sm:text-base">
+                {save.campaign.guildName} · 公会荣誉殿堂
               </h2>
-              <p className="text-[11px] text-stone-400">
-                已首杀 {defeatedSet.size}/{pack.bosses.length} 位首领 · 已穿戴史诗/传说装备{' '}
-                {Object.values(save.campaign.memberGear).reduce((s, a) => s + a.length, 0)} 件 · 圣光净化{' '}
-                {Object.values(save.campaign.purifiedGear).reduce((s, a) => s + a.length, 0)} 件
+              <p className="truncate text-[10.5px] text-stone-400 sm:text-[11px]">
+                首杀 {defeatedSet.size}/{pack.bosses.length} · 紫/橙装{' '}
+                {Object.values(save.campaign.memberGear).reduce((s, a) => s + a.length, 0)} · 净化{' '}
+                {Object.values(save.campaign.purifiedGear).reduce((s, a) => s + a.length, 0)}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onOpenPoster();
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/70 bg-sky-950/70 px-3 py-1.5 text-xs font-black text-sky-100 hover:bg-sky-900/75"
+              className="inline-flex items-center gap-1 rounded-lg border border-sky-400/70 bg-sky-950/70 px-2.5 py-1.5 text-[11px] font-black text-sky-100 hover:bg-sky-900/75 sm:gap-1.5 sm:px-3 sm:text-xs"
             >
               <Camera className="h-3.5 w-3.5 text-sky-300" />
-              📸 生成战报海报 PNG
+              <span>战报海报</span>
             </button>
             <button
               type="button"
@@ -135,54 +135,54 @@ export function GuildHallModal({
         </div>
 
         {/* 选项卡 */}
-        <div className="flex flex-wrap gap-2 border-b border-stone-800 bg-black/30 px-5 py-2.5">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto border-b border-stone-800 bg-black/30 px-3 py-2 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-5 sm:py-2.5">
           <button
             type="button"
             onClick={() => setTab('dashboard')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-bold transition sm:px-3 ${
               tab === 'dashboard'
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                 : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'
             }`}
           >
             <BarChart3 className="h-3.5 w-3.5" />
-            赛季大满贯总览
+            赛季总览
           </button>
           <button
             type="button"
             onClick={() => setTab('armory')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-bold transition sm:px-3 ${
               tab === 'armory'
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                 : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'
             }`}
           >
             <Crown className="h-3.5 w-3.5" />
-            英雄装等战力榜 ({rankedHeroes.length})
+            装等战力榜 ({rankedHeroes.length})
           </button>
           <button
             type="button"
             onClick={() => setTab('trophies')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-bold transition sm:px-3 ${
               tab === 'trophies'
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                 : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'
             }`}
           >
             <Medal className="h-3.5 w-3.5" />
-            {pack.bosses.length} 大首领首杀纪念碑 ({defeatedSet.size}/{pack.bosses.length})
+            首杀纪念碑 ({defeatedSet.size}/{pack.bosses.length})
           </button>
           <button
             type="button"
             onClick={() => setTab('history')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-bold transition sm:px-3 ${
               tab === 'history'
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                 : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'
             }`}
           >
             <History className="h-3.5 w-3.5" />
-            赛季周历编年史 ({save.campaign.weekHistory.length})
+            周历编年史 ({save.campaign.weekHistory.length})
           </button>
         </div>
 

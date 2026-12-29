@@ -103,14 +103,14 @@ export function WorldMapModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-2 backdrop-blur-xs sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="wow-panel flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/70 shadow-[0_0_60px_rgba(245,158,11,0.28)]">
+      <div className="wow-panel flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/70 shadow-[0_0_60px_rgba(245,158,11,0.28)]">
         {/* 顶部地图横幅 */}
-        <div className="relative flex items-center justify-between overflow-hidden border-b border-amber-500/35 px-5 py-3.5">
+        <div className="relative flex items-center justify-between gap-2 overflow-hidden border-b border-amber-500/35 px-3.5 py-3 sm:px-5 sm:py-3.5">
           <img
             src={ART_BACKDROPS.title}
             alt="艾泽拉斯团本大地图"
@@ -118,14 +118,14 @@ export function WorldMapModal({
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0e121a]/95 via-[#0e121a]/80 to-amber-950/50" />
 
-          <div className="relative z-10 flex items-center gap-2.5">
-            <MapIcon className="h-5 w-5 text-amber-300" />
-            <div>
-              <h2 className="text-base font-black text-amber-200">
-                艾泽拉斯无限服 · 三大团本 {pack.bosses.length} 大首领作战沙盘
+          <div className="relative z-10 flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <MapIcon className="h-5 w-5 shrink-0 text-amber-300" />
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-black text-amber-200 sm:text-base">
+                艾泽拉斯无限服 · {pack.bosses.length} 大首领作战沙盘
               </h2>
-              <p className="text-[11px] text-stone-300">
-                已首杀 {defeatedSet.size} / {pack.bosses.length} 位首领 · 点击任意首领卡片直接锁定本周开荒目标并预览掉落紫/橙装
+              <p className="truncate text-[10.5px] text-stone-300 sm:text-[11px]">
+                已首杀 {defeatedSet.size} / {pack.bosses.length} 位首领 · 点击任意首领直接锁定开荒目标
               </p>
             </div>
           </div>
@@ -133,7 +133,7 @@ export function WorldMapModal({
           <button
             type="button"
             onClick={onClose}
-            className="relative z-10 rounded-full border border-stone-600 bg-black/75 p-1.5 text-stone-200 hover:bg-stone-800 hover:text-white"
+            className="relative z-10 shrink-0 rounded-full border border-stone-600 bg-black/75 p-1.5 text-stone-200 hover:bg-stone-800 hover:text-white"
             aria-label="关闭副本大地图"
           >
             <X className="h-4 w-4" />
@@ -141,24 +141,24 @@ export function WorldMapModal({
         </div>
 
         {/* 副本翼快捷切换标签栏 */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-stone-800 bg-black/45 px-5 py-2">
+        <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto border-b border-stone-800 bg-black/45 px-3 py-2 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-5">
           <button
             type="button"
             onClick={() => setWingFilter('all')}
-            className={`rounded-lg border px-3 py-1 text-xs font-black transition ${
+            className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-black transition sm:px-3 ${
               wingFilter === 'all'
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                 : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'
             }`}
           >
-            🌍 全部 {pack.bosses.length} 大首领（5人本 + 23大满贯）
+            🌍 全部 ({pack.bosses.length})
           </button>
           {RAID_WINGS.map((w) => (
             <button
               key={w.id}
               type="button"
               onClick={() => setWingFilter(w.id)}
-              className={`rounded-lg border px-3 py-1 text-xs font-black transition ${
+              className={`shrink-0 whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-black transition sm:px-3 ${
                 wingFilter === w.id
                   ? 'border-amber-400 bg-amber-500/25 text-amber-100'
                   : 'border-stone-700 bg-stone-900/70 text-stone-400 hover:text-stone-200'

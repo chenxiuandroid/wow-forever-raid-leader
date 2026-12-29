@@ -241,33 +241,33 @@ export function PrepPhaseView({
         </div>
       </div>
 
-      {/* 1. 全景交互式艾泽拉斯营地篝火大厅 */}
+      {/* 1. 全景交互式艾泽拉斯营地篝火大厅（PC 端悬浮热区，手机端清爽全景 + 拇指快捷面板零重叠） */}
       <section className="relative overflow-hidden rounded-xl border border-amber-500/45 bg-black shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
         <div
-          className="relative h-[330px] w-full bg-cover bg-center sm:h-[360px]"
+          className="relative h-[225px] w-full bg-cover bg-center sm:h-[270px] md:h-[360px]"
           style={{ backgroundImage: `url(${ART_BACKDROPS.camp})` }}
         >
           {/* 氛围暗角与底部过渡 */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b11] via-[#080b11]/20 to-[#080b11]/45" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b11] via-[#080b11]/25 to-[#080b11]/55" />
 
           {/* 左上角营地告示牌 & 公会已装备坐骑/战旗徽章 */}
-          <div className="absolute left-3 top-3 z-20 flex max-w-xs flex-col gap-1.5">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-amber-400/50 bg-[#0d1119]/85 px-3 py-1 text-xs font-extrabold text-amber-200 backdrop-blur-md">
-              <Flame className="h-3.5 w-3.5 text-orange-400" />
-              <span>{campaign.guildName} · 营地篝火大厅</span>
-              <span className="rounded bg-amber-500/25 px-1.5 py-0.2 font-mono text-[10px] text-amber-100">
+          <div className="absolute left-2.5 top-2.5 z-20 flex max-w-[calc(100%-1.25rem)] flex-col gap-1 sm:left-3 sm:top-3 sm:max-w-xs sm:gap-1.5">
+            <div className="inline-flex w-fit max-w-full items-center gap-1.5 rounded-full border border-amber-400/50 bg-[#0d1119]/88 px-2.5 py-1 text-[11px] font-extrabold text-amber-200 backdrop-blur-md sm:gap-2 sm:px-3 sm:text-xs">
+              <Flame className="h-3.5 w-3.5 shrink-0 text-orange-400" />
+              <span className="truncate">{campaign.guildName} · 营地</span>
+              <span className="shrink-0 rounded bg-amber-500/25 px-1.5 py-0.2 font-mono text-[10px] text-amber-100">
                 行动点 {campaign.prepActionsLeft}
               </span>
             </div>
             {(cosmeticBonus.equippedMount || cosmeticBonus.equippedBanner) && (
               <div className="flex flex-wrap gap-1">
                 {cosmeticBonus.equippedMount && (
-                  <span className="rounded-full border border-sky-400/55 bg-[#0a1622]/90 px-2.5 py-0.5 text-[10px] font-bold text-sky-200 backdrop-blur-md">
+                  <span className="rounded-full border border-sky-400/55 bg-[#0a1622]/90 px-2 py-0.5 text-[10px] font-bold text-sky-200 backdrop-blur-md sm:px-2.5">
                     🐴 {cosmeticBonus.equippedMount.shortLabel}
                   </span>
                 )}
                 {cosmeticBonus.equippedBanner && (
-                  <span className="rounded-full border border-amber-400/65 bg-[#1b1206]/90 px-2.5 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-md">
+                  <span className="rounded-full border border-amber-400/65 bg-[#1b1206]/90 px-2 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-md sm:px-2.5">
                     🚩 {cosmeticBonus.equippedBanner.shortLabel}
                   </span>
                 )}
@@ -275,13 +275,26 @@ export function PrepPhaseView({
             )}
           </div>
 
-          {/* 4 个直接锚定在原画地标上的交互热区 */}
+          {/* 手机端专属：居中的清爽主开团传送门 CTA，无其余悬浮胶囊互撞 */}
+          <button
+            type="button"
+            disabled={!squadEval.canLaunch}
+            onClick={onEnterBriefing}
+            className="absolute left-1/2 top-[40%] z-20 flex max-w-[90%] -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full border-2 border-amber-300/90 bg-[#121622]/92 px-3.5 py-2 text-xs font-black text-amber-100 shadow-[0_0_24px_rgba(245,158,11,0.5)] backdrop-blur-md transition active:scale-95 disabled:opacity-50 md:hidden"
+          >
+            <Swords className="h-4 w-4 shrink-0 text-amber-300" />
+            <span className="truncate">
+              踏入传送门 · {squadEval.boss.name} ({squadEval.total}/{squadEval.required})
+            </span>
+          </button>
+
+          {/* 桌面端（md+）5 个直接锚定在原画地标上的交互热区 */}
           {/* 热区 A：副本冰门 -> 直接开团 */}
           <button
             type="button"
             disabled={!squadEval.canLaunch}
             onClick={onEnterBriefing}
-            className="group absolute left-1/2 top-[15%] z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border-2 border-amber-300/90 bg-[#121622]/90 px-4 py-2 text-xs font-black text-amber-100 shadow-[0_0_25px_rgba(245,158,11,0.5)] backdrop-blur-md transition hover:scale-105 hover:bg-amber-500 hover:text-stone-950 disabled:opacity-50"
+            className="group absolute left-1/2 top-[15%] z-20 hidden -translate-x-1/2 items-center gap-2 rounded-full border-2 border-amber-300/90 bg-[#121622]/90 px-4 py-2 text-xs font-black text-amber-100 shadow-[0_0_25px_rgba(245,158,11,0.5)] backdrop-blur-md transition hover:scale-105 hover:bg-amber-500 hover:text-stone-950 disabled:opacity-50 md:flex"
           >
             <Swords className="h-4 w-4 text-amber-300 group-hover:text-stone-950" />
             <span>
@@ -298,7 +311,7 @@ export function PrepPhaseView({
               }
               setDrawer('event');
             }}
-            className={`absolute left-[38%] top-[46%] z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border-2 px-3.5 py-1.5 text-xs font-black backdrop-blur-md transition hover:scale-105 ${
+            className={`absolute left-[38%] top-[46%] z-20 hidden -translate-x-1/2 items-center gap-1.5 rounded-full border-2 px-3.5 py-1.5 text-xs font-black backdrop-blur-md transition hover:scale-105 md:flex ${
               activePrepEvent
                 ? 'animate-quest-ring border-yellow-300 bg-amber-500/90 text-stone-950'
                 : 'border-amber-400/60 bg-[#121622]/85 text-amber-200 hover:border-amber-300'
@@ -316,7 +329,7 @@ export function PrepPhaseView({
           <button
             type="button"
             onClick={onOpenGacha}
-            className="absolute right-[20%] top-[32%] z-20 flex items-center gap-1.5 rounded-full border-2 border-amber-300/90 bg-[#1d1407]/92 px-3.5 py-1.5 text-xs font-black text-amber-100 shadow-[0_0_22px_rgba(245,158,11,0.5)] backdrop-blur-md transition hover:scale-105 hover:bg-amber-500/35"
+            className="absolute right-[20%] top-[32%] z-20 hidden items-center gap-1.5 rounded-full border-2 border-amber-300/90 bg-[#1d1407]/92 px-3.5 py-1.5 text-xs font-black text-amber-100 shadow-[0_0_22px_rgba(245,158,11,0.5)] backdrop-blur-md transition hover:scale-105 hover:bg-amber-500/35 md:flex"
           >
             <Sparkles className="h-3.5 w-3.5 text-yellow-300" />
             <span>🎴 酒馆抽卡招募（📯×{campaign.recruitHorns ?? 0}）</span>
@@ -326,7 +339,7 @@ export function PrepPhaseView({
           <button
             type="button"
             onClick={() => setDrawer('supplies')}
-            className="absolute right-[8%] top-[54%] z-20 flex items-center gap-1.5 rounded-full border-2 border-emerald-400/75 bg-[#0f1f18]/90 px-3.5 py-1.5 text-xs font-extrabold text-emerald-100 shadow-[0_0_18px_rgba(16,185,129,0.35)] backdrop-blur-md transition hover:scale-105 hover:bg-emerald-500/30"
+            className="absolute right-[8%] top-[54%] z-20 hidden items-center gap-1.5 rounded-full border-2 border-emerald-400/75 bg-[#0f1f18]/90 px-3.5 py-1.5 text-xs font-extrabold text-emerald-100 shadow-[0_0_18px_rgba(16,185,129,0.35)] backdrop-blur-md transition hover:scale-105 hover:bg-emerald-500/30 md:flex"
           >
             <ShoppingBag className="h-3.5 w-3.5 text-emerald-300" />
             <span>地精补给车 ({boughtCount}/4)</span>
@@ -336,15 +349,15 @@ export function PrepPhaseView({
           <button
             type="button"
             onClick={onOpenDummyParse}
-            className="absolute left-[10%] top-[54%] z-20 flex items-center gap-1.5 rounded-full border-2 border-orange-400/80 bg-[#1f130a]/90 px-3.5 py-1.5 text-xs font-extrabold text-orange-100 shadow-[0_0_18px_rgba(249,115,22,0.4)] backdrop-blur-md transition hover:scale-105 hover:bg-orange-500/35"
+            className="absolute left-[10%] top-[54%] z-20 hidden items-center gap-1.5 rounded-full border-2 border-orange-400/80 bg-[#1f130a]/90 px-3.5 py-1.5 text-xs font-extrabold text-orange-100 shadow-[0_0_18px_rgba(249,115,22,0.4)] backdrop-blur-md transition hover:scale-105 hover:bg-orange-500/35 md:flex"
           >
             <Target className="h-3.5 w-3.5 text-orange-300" />
             <span>🪵 营地木桩打榜</span>
           </button>
 
-          {/* 营地前景：围炉主力团员手绘头像 + 实时冒泡吐槽气泡 */}
-          <div className="absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-end justify-between gap-2">
-            <div className="flex flex-wrap items-end gap-2">
+          {/* 营地前景：围炉主力团员手绘头像（手机端单行横向滑动，PC 端与冒泡吐槽同台） */}
+          <div className="absolute inset-x-2.5 bottom-2.5 z-20 flex items-end justify-between gap-2 md:inset-x-3 md:bottom-3 md:flex-wrap">
+            <div className="no-scrollbar flex w-full flex-nowrap items-end gap-2 overflow-x-auto pt-12 md:w-auto md:flex-wrap md:overflow-visible md:pt-0">
               {activeMembers.slice(0, 10).map((m, mIdx) => {
                 const cls = classById.get(m.classId);
                 const isSpeaking = bubbleMember?.id === m.id;
@@ -353,10 +366,10 @@ export function PrepPhaseView({
                 const isLegHolder =
                   campaign.legendaryStage === 4 && campaign.legendaryHolderId === m.id;
                 return (
-                  <div key={m.id} className="relative flex flex-col items-center">
+                  <div key={m.id} className="relative flex shrink-0 flex-col items-center">
                     {isSpeaking && bubbleQuote && (
                       <div
-                        className={`animate-float-slow pointer-events-none absolute -top-11 z-30 w-52 rounded-lg border border-amber-400/75 bg-[#12151e]/95 px-2.5 py-1 text-center text-[10.5px] font-bold text-amber-100 shadow-xl ${
+                        className={`animate-float-slow pointer-events-none absolute -top-11 z-30 hidden w-52 rounded-lg border border-amber-400/75 bg-[#12151e]/95 px-2.5 py-1 text-center text-[10.5px] font-bold text-amber-100 shadow-xl md:block ${
                           mIdx === 0 ? 'left-0' : 'left-1/2 -translate-x-1/2'
                         }`}
                       >
@@ -367,7 +380,7 @@ export function PrepPhaseView({
                       type="button"
                       onClick={() => onInspectMember(m.id)}
                       title={`${m.name}（点击打开暴雪英雄检视纸娃娃 & 5人本净化 / 请喝麦酒）`}
-                      className={`relative h-12 w-12 overflow-hidden rounded-full border-2 bg-black shadow-lg transition hover:scale-110 ${
+                      className={`relative h-11 w-11 overflow-hidden rounded-full border-2 bg-black shadow-lg transition hover:scale-110 md:h-12 md:w-12 ${
                         isLegHolder
                           ? 'ring-2 ring-orange-400 shadow-[0_0_18px_rgba(251,146,60,0.85)]'
                           : isSpeaking
@@ -405,7 +418,7 @@ export function PrepPhaseView({
                       )}
                     </button>
                     <span
-                      className="wow-text-outline mt-0.5 max-w-[60px] truncate text-[10px] font-extrabold"
+                      className="wow-text-outline mt-0.5 max-w-[56px] truncate text-[10px] font-extrabold md:max-w-[60px]"
                       style={{ color: cls?.colorHex ?? '#fff' }}
                     >
                       {m.name.split(' ')[0]}
@@ -417,14 +430,14 @@ export function PrepPhaseView({
                 <button
                   type="button"
                   onClick={() => setDrawer('roster')}
-                  className="flex h-12 items-center rounded-full border border-amber-400/50 bg-black/75 px-3 text-xs font-bold text-amber-200 hover:bg-amber-500/20"
+                  className="flex h-11 shrink-0 items-center rounded-full border border-amber-400/50 bg-black/75 px-3 text-xs font-bold text-amber-200 hover:bg-amber-500/20 md:h-12"
                 >
                   +{activeMembers.length - 10} 人
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="hidden items-center gap-1.5 md:flex">
               <button
                 type="button"
                 onClick={onAutoFillSquad}
@@ -442,6 +455,75 @@ export function PrepPhaseView({
               </button>
             </div>
           </div>
+        </div>
+
+        {/* 手机端专属营地快捷控制台（零重叠、大触控热区，完整覆盖 4 地标 + 编队） */}
+        <div className="grid grid-cols-2 gap-1.5 border-t border-amber-500/30 bg-[#0b0f18] p-2.5 md:hidden">
+          <button
+            type="button"
+            onClick={onOpenGacha}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-amber-400/85 bg-amber-950/70 px-2.5 py-2 text-xs font-black text-amber-100 active:scale-95"
+          >
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-yellow-300" />
+            <span className="truncate">酒馆抽卡 (📯{campaign.recruitHorns ?? 0})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (!activePrepEvent && campaign.prepActionsLeft > 0) {
+                onTriggerEvent();
+              }
+              setDrawer('event');
+            }}
+            className={`flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-black active:scale-95 ${
+              activePrepEvent
+                ? 'border-yellow-300 bg-amber-500/30 text-yellow-100'
+                : 'border-amber-400/50 bg-[#131826] text-amber-200'
+            }`}
+          >
+            <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-yellow-300 font-mono text-[10px] font-black text-stone-950">
+              !
+            </span>
+            <span className="truncate">
+              {activePrepEvent ? '营地突发事件' : '篝火趣事 / 群聊'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setDrawer('supplies')}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-emerald-400/65 bg-emerald-950/55 px-2.5 py-2 text-xs font-bold text-emerald-100 active:scale-95"
+          >
+            <ShoppingBag className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
+            <span className="truncate">地精补给 ({boughtCount}/4)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenDummyParse}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-orange-400/65 bg-orange-950/55 px-2.5 py-2 text-xs font-bold text-orange-100 active:scale-95"
+          >
+            <Target className="h-3.5 w-3.5 shrink-0 text-orange-300" />
+            <span className="truncate">木桩打榜实测</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onAutoFillSquad}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-amber-400/50 bg-black/70 px-2.5 py-2 text-xs font-bold text-amber-200 active:scale-95"
+          >
+            <Users className="h-3.5 w-3.5 shrink-0" />
+            <span>一键标准编队</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setDrawer('roster')}
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-stone-600 bg-black/70 px-2.5 py-2 text-xs font-bold text-stone-100 active:scale-95"
+          >
+            <span>替补与换人 ({benchMembers.length})</span>
+          </button>
         </div>
       </section>
 
@@ -474,58 +556,60 @@ export function PrepPhaseView({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2">
             <button
               type="button"
               onClick={onOpenGacha}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-yellow-400/85 bg-amber-950/80 px-3 py-1.5 text-xs font-black text-yellow-100 shadow-[0_0_14px_rgba(245,158,11,0.3)] transition hover:bg-amber-900/85"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-yellow-400/85 bg-amber-950/80 px-2.5 py-2 text-[11px] font-black text-yellow-100 shadow-[0_0_14px_rgba(245,158,11,0.3)] transition hover:bg-amber-900/85 sm:px-3 sm:py-1.5 sm:text-xs"
             >
               🎴 酒馆抽卡 (📯{campaign.recruitHorns ?? 0})
             </button>
             <button
               type="button"
               onClick={onOpenStable}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/70 bg-emerald-950/65 px-3 py-1.5 text-xs font-black text-emerald-100 transition hover:bg-emerald-900/75"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-emerald-400/70 bg-emerald-950/65 px-2.5 py-2 text-[11px] font-black text-emerald-100 transition hover:bg-emerald-900/75 sm:px-3 sm:py-1.5 sm:text-xs"
             >
               🐴 马厩战旗 ({campaign.unlockedCosmeticIds.length}/8)
             </button>
             <button
               type="button"
               onClick={onOpenLegendaryForge}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-black transition ${
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2.5 py-2 text-[11px] font-black transition sm:px-3 sm:py-1.5 sm:text-xs ${
                 campaign.legendaryStage === 4
                   ? 'border-orange-300 bg-orange-600/35 text-orange-100 shadow-[0_0_16px_rgba(251,146,60,0.45)]'
                   : 'border-orange-400/70 bg-orange-950/65 text-orange-100 hover:bg-orange-900/75'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-orange-300" />
-              {campaign.legendaryStage === 4
-                ? '🌟 橙杖《塔德拉米尔》已铸成'
-                : `🌟 橙杖祭坛 (${campaign.legendaryStage}/4)`}
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-orange-300" />
+              <span className="truncate">
+                {campaign.legendaryStage === 4
+                  ? '🌟 橙杖已铸成'
+                  : `🌟 橙杖 (${campaign.legendaryStage}/4)`}
+              </span>
             </button>
             <button
               type="button"
               onClick={onOpenDummyParse}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/70 bg-amber-950/65 px-3 py-1.5 text-xs font-black text-amber-100 transition hover:bg-amber-900/75"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-amber-400/70 bg-amber-950/65 px-2.5 py-2 text-[11px] font-black text-amber-100 transition hover:bg-amber-900/75 sm:px-3 sm:py-1.5 sm:text-xs"
             >
-              <Target className="h-3.5 w-3.5 text-amber-300" />
+              <Target className="h-3.5 w-3.5 shrink-0 text-amber-300" />
               木桩打榜
             </button>
             <button
               type="button"
               onClick={onOpenWorldMap}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/70 bg-sky-950/65 px-3 py-1.5 text-xs font-black text-sky-100 transition hover:bg-sky-900/75"
+              className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-sky-400/70 bg-sky-950/65 px-3 py-2 text-xs font-black text-sky-100 transition hover:bg-sky-900/75 sm:col-span-1 sm:py-1.5"
             >
-              <MapIcon className="h-3.5 w-3.5 text-sky-300" />
+              <MapIcon className="h-3.5 w-3.5 shrink-0 text-sky-300" />
               艾泽拉斯大地图 ({pack.bosses.length}大首领)
             </button>
             <button
               type="button"
               disabled={!squadEval.canLaunch}
               onClick={onEnterBriefing}
-              className="wow-gold-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-black transition disabled:opacity-40"
+              className="wow-gold-btn col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-black transition disabled:opacity-40 sm:col-span-1 sm:py-1.5"
             >
-              <Swords className="h-3.5 w-3.5" />
+              <Swords className="h-3.5 w-3.5 shrink-0" />
               前往战前布阵 ({squadEval.boss.name}) →
             </button>
           </div>
@@ -670,16 +754,16 @@ export function PrepPhaseView({
       {/* 弹窗 1：绘卷级全画幅剧情 CG + 角色立绘对话事件卡 */}
       {drawer === 'event' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 backdrop-blur-xs sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDrawer('none');
           }}
         >
-          <div className="wow-panel w-full max-w-2xl overflow-hidden rounded-xl border-2 border-amber-400/80 shadow-[0_0_50px_rgba(245,158,11,0.3)]">
+          <div className="wow-panel flex max-h-[92dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/80 shadow-[0_0_50px_rgba(245,158,11,0.3)]">
             {activePrepEvent ? (
               <>
                 {/* 16:9 专属手绘剧情 CG 横幅 + 发言角色立绘徽章 */}
-                <div className="relative h-52 w-full overflow-hidden border-b border-amber-500/35">
+                <div className="relative h-44 w-full shrink-0 overflow-hidden border-b border-amber-500/35 sm:h-52">
                   <img
                     src={getEventArtworkUrl(activePrepEvent)}
                     alt={activePrepEvent.title}
@@ -732,7 +816,7 @@ export function PrepPhaseView({
                   </div>
                 </div>
 
-                <div className="p-4">
+                <div className="min-h-0 flex-1 overflow-y-auto p-3.5 sm:p-4">
                   <p className="whitespace-pre-line text-xs leading-relaxed text-stone-200">
                     {activePrepEvent.description}
                   </p>
@@ -815,12 +899,12 @@ export function PrepPhaseView({
       {/* 弹窗 2：禁 WCL 集合石盲盒大厅（配集合石手绘 CG 横幅） */}
       {drawer === 'lfg' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 backdrop-blur-xs sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDrawer('none');
           }}
         >
-          <div className="wow-panel flex max-h-[86vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border-2 border-cyan-400/65">
+          <div className="wow-panel flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border-2 border-cyan-400/65">
             <div className="relative h-36 w-full shrink-0 overflow-hidden border-b border-cyan-500/35">
               <img
                 src={STORY_CG.meetingStone}
@@ -932,13 +1016,13 @@ export function PrepPhaseView({
       {/* 弹窗 3：地精补给车（配地精炼金补给车手绘 CG 横幅） */}
       {drawer === 'supplies' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 backdrop-blur-xs sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDrawer('none');
           }}
         >
-          <div className="wow-panel w-full max-w-xl overflow-hidden rounded-xl border-2 border-emerald-400/65">
-            <div className="relative h-40 w-full overflow-hidden border-b border-emerald-500/35">
+          <div className="wow-panel flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-xl border-2 border-emerald-400/65">
+            <div className="relative h-36 w-full shrink-0 overflow-hidden border-b border-emerald-500/35 sm:h-40">
               <img
                 src={STORY_CG.goblinSupplies}
                 alt="地精战前补给车"
@@ -957,7 +1041,7 @@ export function PrepPhaseView({
                 地精战前补给车（当前金库：{campaign.resources.gold}G）
               </h3>
             </div>
-            <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2">
+            <div className="grid min-h-0 flex-1 grid-cols-1 gap-2.5 overflow-y-auto p-3.5 sm:grid-cols-2 sm:p-4">
               {PREP_SUPPLIES.map((s) => {
                 const tb = computeTalentBonuses(save);
                 const finalCost = Math.round(s.costGold * (1 - tb.supplyDiscountRate));
@@ -1000,16 +1084,16 @@ export function PrepPhaseView({
       {/* 弹窗 4：主力与替补换人画廊 */}
       {drawer === 'roster' && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-2 backdrop-blur-xs sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setDrawer('none');
           }}
         >
-          <div className="wow-panel flex max-h-[86vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/65">
-            <div className="flex items-center justify-between border-b border-stone-800 bg-black/50 px-4 py-3">
-              <div className="flex items-center gap-2 text-sm font-black text-amber-300">
-                <Users className="h-4 w-4" />
-                出战阵容与替补画廊（{squadEval.total}/{squadEval.required} 人 · 点击头像上下场）
+          <div className="wow-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border-2 border-amber-400/65">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 bg-black/50 px-3 py-2.5 sm:px-4 sm:py-3">
+              <div className="flex items-center gap-2 text-xs font-black text-amber-300 sm:text-sm">
+                <Users className="h-4 w-4 shrink-0" />
+                出战阵容与替补（{squadEval.total}/{squadEval.required}人）
               </div>
               <div className="flex items-center gap-2">
                 <button

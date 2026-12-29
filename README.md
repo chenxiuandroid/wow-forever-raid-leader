@@ -6,10 +6,10 @@
 
 以《魔兽世界：无限》（永久 60 级、天裔、深穴 10 人本、海加尔峰 20/25 人本与当代国服生态）为背景的**单机 Web 版团长模拟经营 + 半即时团本指挥 + 实战机制教学 + 百态图鉴收集游戏**。全员统一尊称你为**「狗团」**！
 
-> ### 🎮 免安装在线试玩（GitHub Pages）
+> ### 🎮 免安装在线试玩（GitHub Pages · 支持 PC 端与手机竖屏触控）
 > **👉 点击即玩：[https://chenxiuandroid.github.io/wow-forever-raid-leader/](https://chenxiuandroid.github.io/wow-forever-raid-leader/)**
 >
-> *（纯浏览器运行、自动保存在本地 `localStorage`，零氪金无内购；如需本地原子 JSON 文件存档或接入本地 Ollama 风味叙事，按下方命令行本地运行即可。）*
+> *（纯浏览器运行、自动保存在本地 `localStorage`，零氪金无内购；支持手机竖屏自适应、营地快捷控制台、60FPS 战场触控光柱/骷髅切换与 3×2 拇指技能栏；如需本地原子 JSON 文件存档或接入本地 Ollama 风味叙事，按下方命令行本地运行即可。）*
 
 ---
 
