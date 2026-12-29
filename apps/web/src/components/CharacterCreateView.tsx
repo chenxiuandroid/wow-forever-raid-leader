@@ -128,15 +128,15 @@ export function CharacterCreateView({
   const latestSlot = availableSlots[0];
 
   return (
-    <div className="relative min-h-[100dvh] w-full overflow-x-hidden pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="relative min-h-screen min-h-[100dvh] w-full overflow-x-clip pb-[max(1rem,env(safe-area-inset-bottom))]">
       {/* 全屏魔兽史诗背景画 */}
       <div
-        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${ART_BACKDROPS.title})` }}
       />
-      <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#070a10]/80 via-[#080b12]/72 to-[#06080c]/95" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#070a10]/80 via-[#080b12]/72 to-[#06080c]/95" />
 
-      <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1440px] flex-col gap-3 px-2.5 py-3 sm:gap-4 sm:px-4 sm:py-4 md:px-6">
+      <div className="relative z-10 mx-auto flex min-h-screen min-h-[100dvh] max-w-[1440px] flex-col gap-3 px-2.5 py-3 sm:gap-4 sm:px-4 sm:py-4 md:px-6">
         {/* 顶栏：史诗标题 + 步进标签 + 继续旧档 */}
         <header className="flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-amber-500/35 bg-[#0d1119]/80 px-3.5 py-2.5 backdrop-blur-md sm:gap-3 sm:px-5 sm:py-3">
           <div className="flex items-center gap-3">

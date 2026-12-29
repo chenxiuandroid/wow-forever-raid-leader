@@ -18,23 +18,14 @@ export default defineConfig({
     },
   },
   build: {
+    target: ['es2019', 'chrome80', 'safari13.1'],
+    cssTarget: 'chrome80',
+    modulePreload: false,
+    chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
-            return 'vendor-react';
-          }
-          if (id.includes('node_modules/lucide-react') || id.includes('node_modules/zustand')) {
-            return 'vendor-ui';
-          }
-          if (id.includes('node_modules/zod')) {
-            return 'vendor-zod';
-          }
-          if (id.includes('/data/') || id.includes('\\data\\')) {
-            return 'game-data';
-          }
-          return undefined;
-        },
+        // 合并首屏同步依赖为单一入口包，大幅降低手机弱网访问 GitHub Pages 时多分包丢包导致白屏卡死的概率
+        inlineDynamicImports: true,
       },
     },
   },

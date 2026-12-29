@@ -309,7 +309,7 @@ export function parseAndMigrateSave(rawInput: string | unknown): SaveEnvelope {
     throw new Error('存档格式非法：根对象不是有效 JSON 对象');
   }
 
-  const draft = structuredClone(rawObj) as Record<string, unknown>;
+  const draft = JSON.parse(JSON.stringify(rawObj)) as Record<string, unknown>;
   let version =
     typeof draft.schemaVersion === 'number' ? draft.schemaVersion : 0;
 

@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
 @layer base {
-  html,
-  body {
-    overflow-x: hidden;
+  html {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    background-color: #07090d;
   }
 
   body {
+    overflow-x: clip;
+    max-width: 100%;
     font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
     background-color: #07090d;
     background-image:
       radial-gradient(circle at 20% 0%, rgba(196, 146, 52, 0.16), transparent 40%),
       radial-gradient(circle at 82% 10%, rgba(45, 118, 225, 0.13), transparent 42%),
       linear-gradient(180deg, #0b0e14 0%, #06080c 100%);
+    min-height: 100vh;
     min-height: 100dvh;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  #root {
+    overflow-x: clip;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   ::-webkit-scrollbar {

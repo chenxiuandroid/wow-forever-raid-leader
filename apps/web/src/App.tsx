@@ -77,7 +77,7 @@ export function App() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[100dvh] max-w-[1460px] flex-col gap-2.5 px-2 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-3 sm:py-3 md:px-5">
+    <div className="mx-auto flex min-h-screen min-h-[100dvh] max-w-[1460px] flex-col gap-2.5 px-2 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:gap-3 sm:px-3 sm:py-3 md:px-5">
       <TopHudBar
         save={save}
         totalCodexCount={pack.codex.length}

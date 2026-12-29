@@ -71,13 +71,13 @@ export function PrologueView({
   };
 
   return (
-    <div className="relative flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden px-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-6">
+    <div className="relative flex min-h-screen min-h-[100dvh] w-full flex-col items-center justify-center overflow-x-clip px-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-4 sm:py-6">
       {/* 全屏背景 */}
       <div
-        className="pointer-events-none fixed inset-0 bg-cover bg-center bg-no-repeat"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${ART_BACKDROPS.title})` }}
       />
-      <div className="pointer-events-none fixed inset-0 bg-gradient-to-b from-[#060910]/85 via-[#070a12]/80 to-[#04060b]/96" />
+      <div className="pointer-events-none fixed inset-0 z-0 bg-gradient-to-b from-[#060910]/85 via-[#070a12]/80 to-[#04060b]/96" />
 
       {/* 顶部快捷栏：跳过序章 / 继续旧档 */}
       <div className="relative z-10 mb-4 flex w-full max-w-4xl flex-wrap items-center justify-between gap-2">

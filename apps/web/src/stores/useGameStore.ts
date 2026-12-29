@@ -78,6 +78,77 @@ import { raidSfx } from '../audio/sfx';
 import { getBundledContentPack } from '../data/content';
 
 const LOCAL_FALLBACK_PREFIX = 'wow_rl_v5_save_';
+const LOCAL_SLOT_IDS = ['slot-1', 'slot-2', 'slot-3'] as const;
+
+function safeStorageGet(key: string): string | null {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string): boolean {
+  try {
+    if (typeof window === 'undefined') return false;
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isLocalApiHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    host.startsWith('192.168.') ||
+    host.startsWith('10.')
+  );
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init?: RequestInit,
+  timeoutMs = 1800,
+): Promise<Response> {
+  if (typeof AbortController === 'undefined') {
+    return fetch(url, init);
+  }
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: ctrl.signal });
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function listLocalFallbackSlots(): SaveSlotMeta[] {
+  const found: SaveSlotMeta[] = [];
+  for (const slotId of LOCAL_SLOT_IDS) {
+    const raw = safeStorageGet(`${LOCAL_FALLBACK_PREFIX}${slotId}`);
+    if (!raw) continue;
+    try {
+      const parsed = parseAndMigrateSave(raw);
+      found.push({
+        slotId,
+        savedAt: parsed.savedAt,
+        guildName: parsed.campaign.guildName,
+        week: parsed.campaign.week,
+        phase: parsed.campaign.phase,
+        codexCount: parsed.profile.unlockedCodexIds.length,
+        hasBackup: false,
+      });
+    } catch {
+      // 忽略损坏的旧本地槽位
+    }
+  }
+  return found.sort((a, b) => b.savedAt.localeCompare(a.savedAt));
+}
 
 export interface ChatterLine {
   id: string;
@@ -580,27 +651,43 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   },
 
   bootstrap: async () => {
+    if (!isLocalApiHost()) {
+      set({
+        serverOnline: false,
+        serverHealth: null,
+        availableSlots: listLocalFallbackSlots(),
+      });
+      return;
+    }
     try {
-      const res = await fetch('/api/health');
+      const res = await fetchWithTimeout('/api/health');
       if (!res.ok) throw new Error('health failed');
       const health = (await res.json()) as HealthResponse;
       set({ serverOnline: true, serverHealth: health });
       await get().refreshSlots();
     } catch {
-      set({ serverOnline: false, serverHealth: null });
+      set({
+        serverOnline: false,
+        serverHealth: null,
+        availableSlots: listLocalFallbackSlots(),
+      });
     }
   },
 
   refreshSlots: async () => {
+    if (!isLocalApiHost()) {
+      set({ availableSlots: listLocalFallbackSlots(), serverOnline: false });
+      return;
+    }
     try {
-      const res = await fetch('/api/saves');
-      if (!res.ok) return;
+      const res = await fetchWithTimeout('/api/saves');
+      if (!res.ok) throw new Error('saves failed');
       const data = (await res.json()) as { ok: boolean; slots: SaveSlotMeta[] };
       if (data.ok) {
         set({ availableSlots: data.slots, serverOnline: true });
       }
     } catch {
-      // ignore offline
+      set({ availableSlots: listLocalFallbackSlots(), serverOnline: false });
     }
   },
 
@@ -634,9 +721,24 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       slotId: targetSlot,
       savedAt: new Date().toISOString(),
     };
+    if (!isLocalApiHost()) {
+      const savedOk = safeStorageSet(
+        `${LOCAL_FALLBACK_PREFIX}${targetSlot}`,
+        serializeSave(nextSave),
+      );
+      set({
+        save: nextSave,
+        serverOnline: false,
+        availableSlots: listLocalFallbackSlots(),
+        saveNotice: savedOk
+          ? `已自动保存至浏览器本地槽位 ${targetSlot}（刷新不丢进度）`
+          : `当前浏览器禁止本地存储，本次进度暂存于内存`,
+      });
+      return;
+    }
     if (!silent) set({ busy: true });
     try {
-      const res = await fetch(`/api/saves/${targetSlot}`, {
+      const res = await fetchWithTimeout(`/api/saves/${targetSlot}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(nextSave),
@@ -647,7 +749,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
         save: SaveEnvelope;
         hasBackup: boolean;
       };
-      localStorage.setItem(
+      safeStorageSet(
         `${LOCAL_FALLBACK_PREFIX}${targetSlot}`,
         serializeSave(data.save),
       );
@@ -658,13 +760,14 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       });
       await get().refreshSlots();
     } catch {
-      localStorage.setItem(
+      safeStorageSet(
         `${LOCAL_FALLBACK_PREFIX}${targetSlot}`,
         serializeSave(nextSave),
       );
       set({
         save: nextSave,
         serverOnline: false,
+        availableSlots: listLocalFallbackSlots(),
         saveNotice: `服务端离线，已自动写入浏览器本地槽位 ${targetSlot}`,
       });
     } finally {
@@ -675,7 +778,10 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
   loadFromSlot: async (slotId) => {
     set({ busy: true });
     try {
-      const res = await fetch(`/api/saves/${slotId}`);
+      if (!isLocalApiHost()) {
+        throw new Error('static host');
+      }
+      const res = await fetchWithTimeout(`/api/saves/${slotId}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = (await res.json()) as { ok: boolean; save: SaveEnvelope };
       const migrated = parseAndMigrateSave(data.save);
@@ -708,11 +814,12 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
         saveNotice: `已读取 saves/${slotId}.json（第 ${hydrated.campaign.week} 周 · v${hydrated.schemaVersion}）`,
       });
     } catch {
-      const localRaw = localStorage.getItem(`${LOCAL_FALLBACK_PREFIX}${slotId}`);
+      const localRaw = safeStorageGet(`${LOCAL_FALLBACK_PREFIX}${slotId}`);
       if (localRaw) {
         const migrated = parseAndMigrateSave(localRaw);
         const safePhase =
           migrated.campaign.phase === 'RAID_COMBAT' ||
+          migrated.campaign.phase === 'RAID_WIPE_RECOVERY' ||
           migrated.campaign.phase === 'POST_RAID_LOOT'
             ? 'RAID_BRIEFING'
             : migrated.campaign.phase;
@@ -722,7 +829,7 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
           readyCheckReport: null,
           lootLedger: null,
           saveModalOpen: false,
-          saveNotice: `已从浏览器兜底槽位 ${slotId} 恢复第 ${migrated.campaign.week} 周存档`,
+          saveNotice: `已从浏览器本地槽位 ${slotId} 恢复第 ${migrated.campaign.week} 周存档`,
         });
       } else {
         set({ saveNotice: `槽位 ${slotId} 尚无存档` });
@@ -792,7 +899,10 @@ export const useGameStore = create<GameStoreState>((set, get) => ({
       pack.bosses.find((b) => b.id === get().save.campaign.selectedBossId) ??
       pack.bosses[0]!;
     try {
-      const res = await fetch('/api/narrative/generate', {
+      if (!isLocalApiHost()) {
+        throw new Error('static host');
+      }
+      const res = await fetchWithTimeout('/api/narrative/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
