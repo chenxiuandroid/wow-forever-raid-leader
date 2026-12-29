@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    background-color: #07090d;
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(196, 146, 52, 0.16), transparent 40%),
+      radial-gradient(circle at 82% 10%, rgba(45, 118, 225, 0.13), transparent 42%),
+      linear-gradient(180deg, #0b0e14 0%, #06080c 100%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(8, 10, 14, 0.8);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(200, 155, 60, 0.42);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(235, 185, 76, 0.72);
+  }
+}
+
+.wow-panel {
+  background: linear-gradient(180deg, rgba(22, 26, 36, 0.92) 0%, rgba(11, 14, 21, 0.96) 100%);
+  border: 1px solid rgba(205, 158, 62, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 160, 0.11),
+    0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.wow-gold-btn {
+  background: linear-gradient(180deg, #f5c351 0%, #d4942a 55%, #a86b15 100%);
+  border: 1px solid #fde68a;
+  color: #191206;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 22px rgba(245, 158, 11, 0.35);
+}
+.wow-gold-btn:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 30px rgba(245, 158, 11, 0.55);
+}
+
+.wow-text-outline {
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0px  1px 3px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(250, 204, 21, 0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-quest-ring {
+  animation: pulseRing 2s ease-in-out infinite;
+}

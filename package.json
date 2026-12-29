@@ -1,0 +1,26 @@
+{
+  "name": "wow-forever-raid-leader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.4.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "check:ai": "node scripts/ai/check-workspace.mjs",
+    "validate:data": "pnpm --filter @wow-rl/shared validate:data",
+    "typecheck": "pnpm --filter @wow-rl/shared build && pnpm --filter @wow-rl/core build && pnpm -r typecheck",
+    "test": "vitest run",
+    "build": "pnpm -r build",
+    "dev:server": "pnpm --filter @wow-rl/server dev",
+    "dev:web": "pnpm --filter @wow-rl/web dev",
+    "dev": "node scripts/dev.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

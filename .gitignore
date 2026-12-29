@@ -1,0 +1,36 @@
+# AI 会话级交接目录（由全局 handoff 插件维护，不提交到版本库）
+handoff/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+out/
+coverage/
+.turbo/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# 环境变量与本地密钥
+.env
+.env.*
+!.env.example
+
+# 本地存档、运行数据与临时测试产物
+saves/
+tmp/
+.tmp/
+*.log
+*.pid
+playwright-report/
+test-results/
+
+# 系统与编辑器杂项
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

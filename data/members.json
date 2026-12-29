@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "mem_yeyu_hanhan",
+    "name": "夜雨声贼烦 憨憨之手",
+    "classId": "rogue",
+    "race": "被遗忘者",
+    "primaryRole": "melee",
+    "itemLevel": 68,
+    "referenceDps": 878,
+    "referenceTotalDamageWan": 34.7,
+    "meterRank": 1,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 95,
+    "temper": 66,
+    "traitIds": [
+      "trait_dps_tryhard",
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团，快开怪！我毒药都要过时间了！",
+      "狗团你看我这878秒伤，今天寒嚎出匕首别黑我手啊！"
+    ],
+    "yyQuotes": [
+      "狗团，倒数三秒直接开，我爆发全好了！",
+      "基多别追了，第一名今天我焊死了，狗团快发合剂！"
+    ],
+    "backstory": "全团断层第一的刺杀卷王，嘴上爱喊狗团憨憨，但真到压狂暴斩杀期永远是最靠得住的尖刀。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "mem_jiduo",
+    "name": "基多 不压身",
+    "classId": "rogue",
+    "race": "人类",
+    "primaryRole": "melee",
+    "itemLevel": 67,
+    "referenceDps": 771,
+    "referenceTotalDamageWan": 30.47,
+    "meterRank": 2,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 90,
+    "temper": 72,
+    "traitIds": [
+      "trait_dps_tryhard",
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团，打断链第一棒交给我，技多不压身！",
+      "狗团给口风怒图腾，我这把必超夜雨声贼烦！"
+    ],
+    "yyQuotes": [
+      "狗团放心，小怪读条刚露头我就给它脚踢摁死！",
+      "差100秒伤就能摸到榜一了，狗团待会嗜血早点开！"
+    ],
+    "backstory": "谐音“技多不压身”，与夜雨声贼烦组成双贼内卷二人组，打断和伤害都不甘示弱。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_shixin",
+    "name": "失信 被执行",
+    "classId": "warrior",
+    "race": "兽人",
+    "primaryRole": "melee",
+    "secondaryRole": "tank",
+    "itemLevel": 66,
+    "referenceDps": 674,
+    "referenceTotalDamageWan": 26.63,
+    "meterRank": 3,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 86,
+    "temper": 74,
+    "traitIds": [
+      "trait_repair_tab",
+      "trait_iron_wall"
+    ],
+    "whisperLines": [
+      "狗团，进组行，但修理费和守望者胸针先挂公修账上行不行？",
+      "狗团别慌，副T要是倒了我秒切盾牌顶上！"
+    ],
+    "yyQuotes": [
+      "狗团我银行卡被冻结了，这瓶合剂先赊着，分G直接扣！",
+      "主T层数高了！狗团喊一声我就嘲讽！"
+    ],
+    "backstory": "全服最坦诚的老赖战士，修装备总想挂公修账，但真到死刑灭团边缘总能一秒切防御姿态替兄弟挡刀。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_damo",
+    "name": "大漠 一柱擎天",
+    "classId": "paladin",
+    "race": "人类",
+    "primaryRole": "melee",
+    "secondaryRole": "tank",
+    "itemLevel": 65,
+    "referenceDps": 570,
+    "referenceTotalDamageWan": 22.54,
+    "meterRank": 4,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 82,
+    "temper": 86,
+    "traitIds": [
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "狗团组我！王者力量祝福我全包，残血我给圣疗！",
+      "狗团今天要是卡寒嚎，最后一把过不了修理费算我的！"
+    ],
+    "yyQuotes": [
+      "保护祝福交了！狗团别血压升高，稳住能过！",
+      "兄弟们听狗团指挥，这把过不了我发修理机器人！"
+    ],
+    "backstory": "圣光系热心老哥，打本从不计较补贴，常在全团快散伙时主动包修稳军心。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_yelou_hershey",
+    "name": "夜楼听雨 我爱吃好时",
+    "classId": "warlock",
+    "race": "被遗忘者",
+    "primaryRole": "ranged",
+    "itemLevel": 64,
+    "referenceDps": 530,
+    "referenceTotalDamageWan": 20.94,
+    "meterRank": 5,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 81,
+    "temper": 92,
+    "traitIds": [
+      "trait_snack_chill"
+    ],
+    "whisperLines": [
+      "狗团，糖门已经摆好了，我先剥颗好时巧克力再开怪～",
+      "狗团别生气，灭团就当多听两分钟YY相声嘛。"
+    ],
+    "yyQuotes": [
+      "灵魂石绑奶妈身上了，狗团放心冲！",
+      "谁没拿治疗石赶紧点门啊，狗团嗓子都哑了。"
+    ],
+    "backstory": "永远在麦里带着轻快啃巧克力声的术士，发糖拉人从不催，全团最强降血压缓冲垫。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_changsheng_hunter",
+    "name": "长生寓 時光荏苒",
+    "classId": "hunter",
+    "race": "暗夜精灵",
+    "primaryRole": "ranged",
+    "itemLevel": 64,
+    "referenceDps": 510,
+    "referenceTotalDamageWan": 20.15,
+    "meterRank": 6,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 80,
+    "temper": 78,
+    "traitIds": [
+      "trait_interrupt_lover",
+      "trait_eczema_alert"
+    ],
+    "whisperLines": [
+      "狗团，我和工具萨绑定的，组我俩送全程误导加嗜血！",
+      "狗团别再加练了，再熬夜我胳膊都要起湿疹了……"
+    ],
+    "yyQuotes": [
+      "误导挂主T身上了！狗团看我这波凝神射击帅不帅？",
+      "真不是我宝宝引的怪！狗团你听我解释！"
+    ],
+    "backstory": "与长生寓工具萨形影不离的亲友猎人，平时手法细腻，偶发熬夜起湿疹请假名场面。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_changsheng_shaman",
+    "name": "长生寓 工具萨",
+    "classId": "shaman",
+    "race": "矮人",
+    "primaryRole": "ranged",
+    "secondaryRole": "healer",
+    "itemLevel": 64,
+    "referenceDps": 486,
+    "referenceTotalDamageWan": 19.19,
+    "meterRank": 7,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 84,
+    "temper": 88,
+    "traitIds": [
+      "trait_tool_shaman"
+    ],
+    "whisperLines": [
+      "狗团，矮人萨满已就位！风怒法潮嗜血全齐，别只把我当工具人啊！",
+      "狗团需要我切奶就吱一声，咱们长生寓绝不掉链子。"
+    ],
+    "yyQuotes": [
+      "嗜血开了！！狗团快喊全团嗑药爆发！",
+      "战栗图腾插好了，狗团你放心大胆喊冲！"
+    ],
+    "backstory": "无限服新组合矮人萨满代表，嘴上自嘲工具萨，实则是全团最全能的团队基石。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_piku_mianku",
+    "name": "皮裤套棉裤 指定有缘故",
+    "classId": "warlock",
+    "race": "天裔",
+    "primaryRole": "ranged",
+    "itemLevel": 63,
+    "referenceDps": 466,
+    "referenceTotalDamageWan": 18.43,
+    "meterRank": 8,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 78,
+    "temper": 82,
+    "traitIds": [
+      "trait_rhyme_critic"
+    ],
+    "whisperLines": [
+      "狗团组我！新种族天裔术士，皮裤套棉裤，进本指定有缘故！",
+      "狗团别慌，这把要是灭了，我用顺口溜给你复盘得明明白白。"
+    ],
+    "yyQuotes": [
+      "皮裤套棉裤，灭团指定有缘故——狗团刚才冰刺晚喊了两秒！",
+      "皮裤套棉裤，出紫指定有缘故——狗团快洗洗手再摸尸！"
+    ],
+    "backstory": "泽风岛天裔新种族术士，张口闭口东北顺口溜，是全团气氛担当兼复盘段子手。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_lemon_soda",
+    "name": "柠檬味 气泡水",
+    "classId": "druid",
+    "race": "暗夜精灵",
+    "primaryRole": "melee",
+    "secondaryRole": "tank",
+    "itemLevel": 63,
+    "referenceDps": 464,
+    "referenceTotalDamageWan": 18.35,
+    "meterRank": 9,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 83,
+    "temper": 95,
+    "traitIds": [
+      "trait_campfire_healer",
+      "trait_iron_wall"
+    ],
+    "whisperLines": [
+      "狗团辛苦啦～猫德熊T都能切，战复激活随时待命！",
+      "狗团别喝凉水了，打完本咱们去野外篝火边坐会儿吧。"
+    ],
+    "yyQuotes": [
+      "战复交主T了！激活给霸特了！狗团深呼吸稳住～",
+      "虽然888帐篷很坑，但和大家一起围着烤火还挺暖的嘛，狗团。"
+    ],
+    "backstory": "全团温柔担当，总在深夜22:36连灭后递上一句安慰，是狗团坚持用爱发电的最大动力。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_guituizhi",
+    "name": "鬼退治",
+    "classId": "warrior",
+    "race": "矮人",
+    "primaryRole": "tank",
+    "itemLevel": 68,
+    "referenceDps": 395,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": true,
+    "skill": 92,
+    "temper": 84,
+    "traitIds": [
+      "trait_iron_wall"
+    ],
+    "whisperLines": [
+      "狗团，主T位置给我留着，寒嚎的三层霜咬我接得住。",
+      "狗团喊换T直接报名字，盾墙破釜我卡着CD交。"
+    ],
+    "yyQuotes": [
+      "两层易伤了，狗团准备喊副T接怪！",
+      "治疗抬稳我，寒风死刑我开盾墙硬吃！"
+    ],
+    "backstory": "团队框架二队自带盾牌标志的铁壁主T，沉默寡言却稳如磐石。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "mem_wudi",
+    "name": "无敌",
+    "classId": "paladin",
+    "race": "被遗忘者",
+    "primaryRole": "tank",
+    "itemLevel": 66,
+    "referenceDps": 360,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": true,
+    "skill": 85,
+    "temper": 80,
+    "traitIds": [
+      "trait_iron_wall",
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "狗团，被遗忘者防骑报到！奉献一铺，深穴小怪别想看治疗一眼。",
+      "狗团我团队框上Buff图标太亮，每次都挡住我半个名字哈哈哈。"
+    ],
+    "yyQuotes": [
+      "嘲讽接过来了！狗团让鬼退治清层数！",
+      "小怪拉稳了！全团A起来！"
+    ],
+    "backstory": "无限服新组合被遗忘者防骑，团队框架里顶着盾牌标和闪亮蓝光Buff的靠谱副T。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_bate",
+    "name": "霸特",
+    "classId": "priest",
+    "race": "人类",
+    "primaryRole": "healer",
+    "itemLevel": 67,
+    "referenceDps": 120,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 91,
+    "temper": 76,
+    "traitIds": [
+      "trait_campfire_healer"
+    ],
+    "whisperLines": [
+      "狗团，主奶位交给我，就是麻烦提醒近战别站冰刺里洗澡。",
+      "狗团，我大蓝见底了，喊小德给个激活！"
+    ],
+    "yyQuotes": [
+      "主T血抬满了！双冰刺点名我给套真言术盾了！",
+      "狗团快喊分散，我蓝条快被他们踩冰踩干了！"
+    ],
+    "backstory": "团队框架四队头号主力牧师，手速飞快，常顶着半蓝救全团于水火。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "mem_lulu",
+    "name": "Lulu",
+    "classId": "priest",
+    "race": "天裔",
+    "primaryRole": "healer",
+    "itemLevel": 65,
+    "referenceDps": 110,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 87,
+    "temper": 90,
+    "traitIds": [
+      "trait_campfire_healer",
+      "trait_snack_chill"
+    ],
+    "whisperLines": [
+      "狗团好呀～Lulu上线了，今晚深穴驱散和团血交给我和霸特！",
+      "狗团别太累，灭两把磨合一下就能过啦。"
+    ],
+    "yyQuotes": [
+      "驱散秒解！大家稳住听狗团喊！",
+      "谁掉血别跑出我视野啊，我追着刷呢！"
+    ],
+    "backstory": "团队框架白框牧师双子星之一，脾气温和、驱散精准，是狗团最省心的治疗搭档。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_fanni",
+    "name": "范尼",
+    "classId": "druid",
+    "race": "牛头人",
+    "primaryRole": "healer",
+    "itemLevel": 65,
+    "referenceDps": 140,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 85,
+    "temper": 85,
+    "traitIds": [
+      "trait_campfire_healer"
+    ],
+    "whisperLines": [
+      "狗团，奶德范尼申请出战，全团回春管够！",
+      "狗团我跑位奶最稳，双冰刺点名交给我抬团血。"
+    ],
+    "yyQuotes": [
+      "宁静开了！狗团趁这波全团满血稳住阵脚！",
+      "回春挂好了，近战放心砍！"
+    ],
+    "backstory": "团队框架一队橙框大奶，走位灵动、大招宁静总是开在最救命的瞬间。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_beiduofen",
+    "name": "北多酚",
+    "classId": "paladin",
+    "race": "人类",
+    "primaryRole": "healer",
+    "itemLevel": 64,
+    "referenceDps": 135,
+    "isStarterCore": false,
+    "isOfflineMeme": true,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 83,
+    "temper": 79,
+    "traitIds": [
+      "trait_offline_legend",
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "狗团先组我！我保证今晚网线绝对不松……大概吧！",
+      "狗团我刚掉线重连上来了，还没开怪吧？！"
+    ],
+    "yyQuotes": [
+      "喂喂喂？狗团听得见吗？我画面卡住了——（已离线）",
+      "回来了回来了！大圣光读起来了，狗团别踢我！"
+    ],
+    "backstory": "团队框架里留下经典灰色「离线」名画的奶骑，只要不掉线就是顶尖单刷之神。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_anhuoer",
+    "name": "安霍尔",
+    "classId": "mage",
+    "race": "人类",
+    "primaryRole": "ranged",
+    "itemLevel": 67,
+    "referenceDps": 615,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": true,
+    "hasTankBadge": false,
+    "skill": 89,
+    "temper": 82,
+    "traitIds": [
+      "trait_crown_deputy",
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团，A标团长皇冠借我挂挂，我顺手帮全团搓满面包和水！",
+      "狗团集合石缺人我帮你喊两嗓子，咱们今晚早点收工。"
+    ],
+    "yyQuotes": [
+      "狗团我帮你看时间轴，还有5秒双冰刺，大家提前准备分散！",
+      "法术反制交了！面包桌在门口快点拿！"
+    ],
+    "backstory": "团队框架三队顶着亮闪闪小皇冠的法师副官，狗团最得力的左膀右臂。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "mem_huaxia_fist",
+    "name": "华夏古拳法",
+    "classId": "shaman",
+    "race": "兽人",
+    "primaryRole": "melee",
+    "itemLevel": 64,
+    "referenceDps": 545,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 82,
+    "temper": 75,
+    "traitIds": [
+      "trait_dps_tryhard",
+      "trait_tool_shaman"
+    ],
+    "whisperLines": [
+      "狗团，看我一记华夏古拳法风怒三连把寒嚎干趴下！",
+      "狗团别歧视增强萨啊，我拳头硬着呢！"
+    ],
+    "yyQuotes": [
+      "风怒爆了！狗团你看我仇恨飙到98%了救命！",
+      "吃我一记闪电拳！打断已交！"
+    ],
+    "backstory": "坚信物理拳法即真理的增强萨满，风怒脸好时能把主T仇恨吓出一身冷汗。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_wudao",
+    "name": "雾岛听风",
+    "classId": "rogue",
+    "race": "暗夜精灵",
+    "primaryRole": "melee",
+    "itemLevel": 65,
+    "referenceDps": 690,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 86,
+    "temper": 88,
+    "traitIds": [
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团，深穴替补随时叫我，不抢装备不惹事。",
+      "狗团，走位机制我看完攻略了，放心开。"
+    ],
+    "yyQuotes": [
+      "明白，狗团，我转火小怪。",
+      "消失清仇恨了，稳得一批。"
+    ],
+    "backstory": "安静高效的实力派盗贼，全团极少开麦但从不犯低级错误。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_yuanzi",
+    "name": "原子",
+    "classId": "rogue",
+    "race": "侏儒",
+    "primaryRole": "melee",
+    "itemLevel": 64,
+    "referenceDps": 655,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 81,
+    "temper": 70,
+    "traitIds": [
+      "trait_dps_tryhard"
+    ],
+    "whisperLines": [
+      "狗团，起手嗜血我就核爆输出，主T拉稳点啊！",
+      "狗团这把我要进前三，绝不当分母！"
+    ],
+    "yyQuotes": [
+      "哎呀OT了！狗团快喊防骑给我保护！",
+      "爆发期到了，看我原子裂变！"
+    ],
+    "backstory": "身材娇小但爆发惊人的侏儒盗贼，常在飙伤害和OT暴毙之间极限走钢丝。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_yangfan",
+    "name": "洋帆",
+    "classId": "warrior",
+    "race": "人类",
+    "primaryRole": "melee",
+    "secondaryRole": "tank",
+    "itemLevel": 64,
+    "referenceDps": 610,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 80,
+    "temper": 74,
+    "traitIds": [
+      "trait_dps_tryhard"
+    ],
+    "whisperLines": [
+      "狗团，顺劈斩已磨亮，深穴小怪交给我毛！",
+      "狗团别卡战士位置啊，我自带自然侵攻合剂！"
+    ],
+    "yyQuotes": [
+      "冲锋！旋风斩！——狗团我血怎么空了？！",
+      "斩杀期了兄弟们冲啊！"
+    ],
+    "backstory": "看见多目标就血脉偾张的狂暴战士，顺劈数据华丽但偶尔需要霸特重点照看血线。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_tanxiao_arrow",
+    "name": "谈笑间箭歪",
+    "classId": "hunter",
+    "race": "矮人",
+    "primaryRole": "ranged",
+    "itemLevel": 63,
+    "referenceDps": 525,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 79,
+    "temper": 86,
+    "traitIds": [
+      "trait_crooked_arrow"
+    ],
+    "whisperLines": [
+      "狗团别听外面传法师猎人进组先V500，我这把箭一定瞄准！",
+      "狗团，深穴这地形太窄了，真不是我想射歪的！"
+    ],
+    "yyQuotes": [
+      "谈笑间——哎卧槽我多重射击把旁边那波雪人也带过来了！狗团救命！",
+      "假死成功！兄弟们对不起，下把一定收好宝宝！"
+    ],
+    "backstory": "全服辨识度最高的猎人ID，本人幽默随和，但每隔几周总会精准演绎一次“谈笑间箭歪引全厅”。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_xiaoshouer",
+    "name": "小手儿",
+    "classId": "rogue",
+    "race": "巨魔",
+    "primaryRole": "melee",
+    "itemLevel": 62,
+    "referenceDps": 560,
+    "isStarterCore": false,
+    "isOfflineMeme": true,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 76,
+    "temper": 80,
+    "traitIds": [
+      "trait_offline_legend",
+      "trait_eczema_alert"
+    ],
+    "whisperLines": [
+      "狗团等我三分钟！我拿个外卖马上回来打本！",
+      "狗团不好意思刚才家里猫把路由器踩灭了……"
+    ],
+    "yyQuotes": [
+      "小手儿已离线——YY里只留下一声清脆的门铃回音。",
+      "狗团我回来了！Boss还剩多少血？还来得及摸尸吗？"
+    ],
+    "backstory": "与北多酚并称“灰色离线双煞”，上线时输出挺靠谱，掉线时神鬼莫测。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_santian",
+    "name": "三天",
+    "classId": "mage",
+    "race": "天裔",
+    "primaryRole": "ranged",
+    "itemLevel": 63,
+    "referenceDps": 540,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 77,
+    "temper": 91,
+    "traitIds": [
+      "trait_snack_chill"
+    ],
+    "whisperLines": [
+      "狗团，三天打鱼两天打团，今天刚好轮到打团！",
+      "狗团我佛系得很，分多少G都行，图个热闹。"
+    ],
+    "yyQuotes": [
+      "狗团慢慢来，永久60级咱不着急，开心最重要。",
+      "羊控好了，谁别手贱打醒啊。"
+    ],
+    "backstory": "完美践行无限服“慢节奏养老”口号的佛系天裔法师，绝不红温。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_tingshang",
+    "name": "汀上",
+    "classId": "warlock",
+    "race": "人类",
+    "primaryRole": "ranged",
+    "itemLevel": 64,
+    "referenceDps": 555,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 84,
+    "temper": 87,
+    "traitIds": [
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团，元素诅咒和鲁莽诅咒我都盯着补，拉人也交给我。",
+      "狗团需要放逐小怪直接标方块就行。"
+    ],
+    "yyQuotes": [
+      "方块小怪已放逐，狗团放心打Boss。",
+      "离线那俩哥们回来我直接拉门口。"
+    ],
+    "backstory": "低调踏实的实力术士，永远把最繁琐的诅咒与放逐做到滴水不漏。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_bibilaxia",
+    "name": "哔哔啦吓",
+    "classId": "mage",
+    "race": "侏儒",
+    "primaryRole": "ranged",
+    "itemLevel": 64,
+    "referenceDps": 580,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 83,
+    "temper": 77,
+    "traitIds": [
+      "trait_yy_chatterbox"
+    ],
+    "whisperLines": [
+      "狗团！我麦调好了，今晚YY绝不冷场，保证比寒嚎还吵！",
+      "狗团快开组，我刚在NGA看到个无限服888帐篷笑话要念给大家听！"
+    ],
+    "yyQuotes": [
+      "狗团狗团！你看见刚才谈笑间箭歪那一箭了吗哈哈哈笑死我了！",
+      "冰箱保命了！霸特别管我先奶主T，我还能再哔哔三分钟！"
+    ],
+    "backstory": "全团语速最快的侏儒法师，YY活跃气氛引擎，顺带偶尔在冰箱里解说战况。",
+    "rarity": "R"
+  },
+  {
+    "id": "mem_hengji",
+    "name": "哼唧姐姐",
+    "nickname": "十一_哼唧哼唧",
+    "castTier": "featured_support",
+    "classId": "druid",
+    "race": "暗夜精灵",
+    "primaryRole": "ranged",
+    "secondaryRole": "healer",
+    "itemLevel": 59,
+    "referenceDps": 295,
+    "isStarterCore": true,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 42,
+    "temper": 68,
+    "leaveChance": 0.45,
+    "speechStyle": "短句连珠炮刷屏 + 高频单问号/全角问号与多叹号（？/？！/！！！！！/？？？？？？？？？？）+ 嘴硬懂王爱评职业理解 + 轻北方口癖（你搁那/还是啥/非得）+ 极度防备队友截黑历史",
+    "traitIds": [
+      "trait_clumsy_enthusiast",
+      "trait_chronic_leave"
+    ],
+    "whisperLines": [
+      "？\n狗团什么意思，今晚真开深穴啊？！\n我美容养颜啊？！今晚先请个假，下周新cd我必来！",
+      "狗团我跟你说，压力大时候打奶，压力小时候打鸟\n我都不敢想会有多吃香\n就是今天临时有点事，晚点看能不能赶上……大概吧",
+      "狗团！法师生存地位比小德差远了，让他们好好耍三本和黑上，等新cd\n啥？马上开组了？那啥……我今天能先请个假不？",
+      "？？？？？？？？？？\n狗团你什么意思，看伤害统计不能往上看吗\n非得往下看\n我刚才那是切奶抬血去了还是啥！"
+    ],
+    "yyQuotes": [
+      "？\n什么意思\n你是人吗！！！！！\n打着本，你搁那拍照片\n拍完还不马上发，你偷偷存着\n随时拿出来",
+      "狗团你听我说，这寒嚎也就相当于hlk和前边——哎卧槽我怎么躺了？！奶呢？！",
+      "压力大时候打奶，压力小时候打鸟，狗团我都不敢想咱俩配合会有多吃香——等等我刚才是不是忘切奶了？",
+      "？？？？？？？？？？\n狗团你往群里发我躺尸截图什么意思\n你是人吗！！！！！\n下周我再请假你可别求我上线！",
+      "狗团我喝寒嚎的血啊？！还是啥\n全团就盯着我那点秒伤看，不能往上看吗，非得往下看！"
+    ],
+    "backstory": "全团人气最高的主要配角团员（群昵称“十一_哼唧哼唧”），主打一个又菜又爱玩外加请假大户。白天在群里激情科普“压力大打奶、压力小打鸟”、点评全团职业地位头头是道，临到开本却常掏出美容养颜等离谱借口连刷问号请假；好不容易上线打本又爱吃满技能躺平，最恨损友趁打本偷拍自己丑照存成黑历史。",
+    "rarity": "R"
+  },
+  {
+    "id": "pug_paigu_mage",
+    "name": "冰法只吃低保",
+    "castTier": "pug_blindbox",
+    "classId": "mage",
+    "race": "侏儒",
+    "primaryRole": "ranged",
+    "itemLevel": 60,
+    "referenceDps": 245,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 38,
+    "temper": 52,
+    "leaveChance": 0.1,
+    "traitIds": [
+      "trait_pug_200dps"
+    ],
+    "whisperLines": [
+      "狗团组我！我老怀旧玩家了，就是今天忘买法力药水，能借两瓶不？",
+      "狗团你这纯均分团保底能分多少G啊？我算下点卡回不回本。"
+    ],
+    "yyQuotes": [
+      "狗团我刚才卡了一下所以只打了240秒伤，分G算我全额吧？",
+      "这件装备底价100G？太贵了P了P了，分我工资就行。"
+    ],
+    "backstory": "禁WCL集合石盲盒头号代表，嘴上说自己是老手，进本后全程一级寒冰箭省蓝，分G时反应比谁都快。",
+    "rarity": "R"
+  },
+  {
+    "id": "pug_silent_hunter",
+    "name": "泽风孤影",
+    "castTier": "pug_blindbox",
+    "classId": "hunter",
+    "race": "天裔",
+    "primaryRole": "ranged",
+    "itemLevel": 68,
+    "referenceDps": 815,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 95,
+    "temper": 94,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_silent_carry",
+      "trait_celestial_glider"
+    ],
+    "whisperLines": [
+      "狗团，天裔猎人，合剂药水宁神齐全，不占麦。",
+      "可替补，随时进本。"
+    ],
+    "yyQuotes": [
+      "（开麦仅一秒）宁神已交，误导已给主T。",
+      "（私聊）谢谢狗团组我，打得很舒服，下周有坑喊我。"
+    ],
+    "backstory": "集合石盲盒开出的顶级SSR静音大腿，滑翔躲冰刺优雅得像在拍宣传片，打完默默挥手道谢。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "pug_rp_paladin",
+    "name": "白银御剑生",
+    "castTier": "pug_blindbox",
+    "classId": "paladin",
+    "race": "人类",
+    "primaryRole": "healer",
+    "secondaryRole": "tank",
+    "itemLevel": 64,
+    "referenceDps": 190,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 78,
+    "temper": 96,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_rp_immersed",
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "狗团阁下安好！在下自RP规则集远道而来，愿以圣光护佑诸位同袍！",
+      "若遇强敌灭团，在下愿赋诗一首以振军心！"
+    ],
+    "yyQuotes": [
+      "诸位英雄莫慌！圣光听从吾之呼唤——哎狗团怎么还没念完台词就开怪了？！",
+      "此战虽败犹荣，阁下莫要动怒，请饮此杯清水！"
+    ],
+    "backstory": "原本混迹无限服RP规则集的古风圣骑士，为了打深穴跨规则重练了60级，每场开怪前都要念两句誓词。",
+    "rarity": "R"
+  },
+  {
+    "id": "pug_broke_warrior",
+    "name": "买不起千金马",
+    "castTier": "pug_blindbox",
+    "classId": "warrior",
+    "race": "矮人",
+    "primaryRole": "tank",
+    "secondaryRole": "melee",
+    "itemLevel": 62,
+    "referenceDps": 440,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": true,
+    "skill": 79,
+    "temper": 83,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_iron_wall",
+      "trait_repair_tab"
+    ],
+    "whisperLines": [
+      "狗团我还在双腿跑本路上！学完骑术实在买不起大马，术士能拉我一下吗？",
+      "狗团，为了攒千金马我什么脏活累活副T都能接！"
+    ],
+    "yyQuotes": [
+      "狗团我腿跑断了终于进本了！快让我拉怪赚分G买大马！",
+      "这把修装备又要花我8G，狗团咱尽量一把过行不行呜呜！"
+    ],
+    "backstory": "无限服前期被骑术与技能费榨干钱包的打工战士，虽然兜里只剩铜板，拉怪却格外卖命。",
+    "rarity": "R"
+  },
+  {
+    "id": "pug_sniper_hunter",
+    "name": "三十九级甩狙王",
+    "castTier": "pug_blindbox",
+    "classId": "hunter",
+    "race": "天裔",
+    "primaryRole": "ranged",
+    "itemLevel": 65,
+    "referenceDps": 695,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 86,
+    "temper": 65,
+    "leaveChance": 0.08,
+    "traitIds": [
+      "trait_celestial_glider",
+      "trait_dps_tryhard"
+    ],
+    "whisperLines": [
+      "狗团，刚从战场甩狙秒人退下来，想体验下深穴团本，保证不ADD！",
+      "狗团别信什么猎人进组V500，看我瞄准射击爆击数字就行！"
+    ],
+    "yyQuotes": [
+      "起手滑翔甩狙！——卧槽OT了！假死假死！狗团你看见刚才那发暴击了吗！",
+      "这寒嚎雪球速度还没我在战场躲得快，小场面！"
+    ],
+    "backstory": "在无限服PVP战场靠天裔滑翔甩狙一战成名的狂热猎人，转战PVE后依旧满脑子极限操作。",
+    "rarity": "R"
+  },
+  {
+    "id": "pug_token_priest",
+    "name": "雷亚尔打工牧",
+    "castTier": "pug_blindbox",
+    "classId": "priest",
+    "race": "被遗忘者",
+    "primaryRole": "healer",
+    "itemLevel": 65,
+    "referenceDps": 130,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 88,
+    "temper": 89,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_campfire_healer",
+      "trait_silent_carry"
+    ],
+    "whisperLines": [
+      "狗团，我只要Boss掉的褪色安德麦雷亚尔代币，装备全让，奶量管够！",
+      "狗团放心，驱散祷言全拉满，我就冲着藏宝海湾BIS去的。"
+    ],
+    "yyQuotes": [
+      "团血稳住了，狗团专心喊机制，治疗这头交给我们！",
+      "又攒了几个安德麦雷亚尔，无限服这减负币真香！"
+    ],
+    "backstory": "只求稳过拿藏宝海湾代币换毕业装的靠谱野人治疗，堪称集合石盲盒里的救世主。",
+    "rarity": "SR"
+  },
+  {
+    "id": "str_bangbanxian",
+    "name": "棒半仙 老叁",
+    "nickname": "斗鱼建筑高材生半仙",
+    "parodyHint": "毒奶预言 · 倒立Flag王",
+    "castTier": "streamer_guest",
+    "classId": "mage",
+    "race": "人类",
+    "primaryRole": "ranged",
+    "itemLevel": 67,
+    "referenceDps": 660,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 84,
+    "temper": 76,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_jinx_prophet",
+      "trait_yy_chatterbox"
+    ],
+    "whisperLines": [
+      "狗团信我老叁一回！寒嚎这数值我掐指一算肯定一把过，不过我当场倒立！",
+      "狗团别听弹幕瞎带节奏，我武大建筑系算的站位角度能错吗？"
+    ],
+    "yyQuotes": [
+      "听好了兄弟们，我老叁断言这把必出极品匕首——卧槽怎么又是蓝装？！弹幕别刷问号！",
+      "狗团刚才那波绝对是战术性灭团，给半仙留点面子好不好！"
+    ],
+    "backstory": "直播圈活化石级娱乐半仙，擅长赛前自信吹牛立下倒立 Flag 并光速打脸，跟弹幕互怼的节目效果拉满。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "str_maofeng",
+    "name": "毛风 须弥鞋",
+    "nickname": "火抗鞋收藏家",
+    "parodyHint": "火抗双脚 · 联盟部落大联欢",
+    "castTier": "streamer_guest",
+    "classId": "warrior",
+    "race": "兽人",
+    "primaryRole": "melee",
+    "secondaryRole": "tank",
+    "itemLevel": 67,
+    "referenceDps": 705,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 83,
+    "temper": 62,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_fireresist_boots",
+      "trait_dps_tryhard"
+    ],
+    "whisperLines": [
+      "狗团组我！我保证这团不毛装备……就是待会要出火抗鞋和铁锭能优先我保管吗？",
+      "狗团快拉我进本！奥格瑞玛门口联盟和部落居然联手排队堵我！"
+    ],
+    "yyQuotes": [
+      "狗团你看这件装备也没别人出价，要不先放我包里替公会保管？",
+      "谁在团队频道刷“火化双脚烧不完”？！狗团你管不管啊！"
+    ],
+    "backstory": "凭借一双传奇火抗鞋与风脸铁锭名场面促成联盟部落史诗大团结的话题战士，输出不弱但狗团分装时必须死盯他的手。",
+    "rarity": "SR"
+  },
+  {
+    "id": "str_huaimuyang",
+    "name": "坏木羊 硬核脆",
+    "nickname": "保姆攻略手册作者",
+    "parodyHint": "硬核日常翻车 · 细节大师",
+    "castTier": "streamer_guest",
+    "classId": "hunter",
+    "race": "矮人",
+    "primaryRole": "ranged",
+    "itemLevel": 65,
+    "referenceDps": 610,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 79,
+    "temper": 92,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_hardcore_guide_rip",
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团别慌！我刚肝完《无限服深穴保姆手册》，细节决定成败，组我稳如老狗！",
+      "狗团，无限服不是硬核一条命模式对吧？那我放心了，今晚随便整活！"
+    ],
+    "yyQuotes": [
+      "兄弟们注意看细节，这雪球要横向平移——哎卧槽爷又双叒叕死了！！狗团别截屏！",
+      "快快快，这波翻车素材剪进下期视频播放量稳破十万！"
+    ],
+    "backstory": "写得一手详尽保姆级副本手册的硬核整活大师，嘴上永远讲细节，身体永远贡献全服最下饭的翻车表情包。",
+    "rarity": "R"
+  },
+  {
+    "id": "str_yeluo",
+    "name": "叶落 扣细节",
+    "nickname": "WCL抄作业天花板",
+    "parodyHint": "手法教科书 · 盗贼天花板",
+    "castTier": "streamer_guest",
+    "classId": "rogue",
+    "race": "暗夜精灵",
+    "primaryRole": "melee",
+    "itemLevel": 69,
+    "referenceDps": 910,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 98,
+    "temper": 71,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_textbook_parse",
+      "trait_interrupt_lover"
+    ],
+    "whisperLines": [
+      "狗团，把风怒萨满放我这队，今晚让大伙现场看一遍什么叫盗贼教科书手法。",
+      "狗团，我刚算完无限服深穴能量回蓝阈值，这把必冲断层第一。"
+    ],
+    "yyQuotes": [
+      "夜雨声贼烦别急，我把割裂切割宏发你一份，咱俩一起把寒嚎秒了！",
+      "打断已交！狗团刚才有人少打了一个背刺，待会复盘我讲两句。"
+    ],
+    "backstory": "把每一个能量回复和公共CD抠到毫秒级的国服顶尖盗贼技术流代表，无数近战玩家抄作业的终极标杆。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "str_heihuanxi",
+    "name": "黑欢喜 相声王",
+    "nickname": "魔兽德云社当家",
+    "parodyHint": "排骨与老板相声艺术家",
+    "castTier": "streamer_guest",
+    "classId": "shaman",
+    "race": "牛头人",
+    "primaryRole": "healer",
+    "secondaryRole": "ranged",
+    "itemLevel": 66,
+    "referenceDps": 420,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 86,
+    "temper": 95,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_crosstalk_master",
+      "trait_tool_shaman"
+    ],
+    "whisperLines": [
+      "好家伙狗团！听说咱团纯均分用爱发电？我自带法潮嗜血加两段单口相声进组！",
+      "狗团别上火，今晚这团老板排骨一锅炖，咱边奶边给你说乐呵了！"
+    ],
+    "yyQuotes": [
+      "各位老板出手别犹豫啊！买完紫装咱狗团下周才不用啃馒头带本！",
+      "灭团算啥呀，花一张点卡听相声还能看谈笑间箭歪表演杂技，血赚！"
+    ],
+    "backstory": "一张巧嘴把金团、排骨人与老板生态编成段子的魔兽相声大师，团里只要有他在，坐牢三小时也能笑出腹肌。",
+    "rarity": "SR"
+  },
+  {
+    "id": "str_erxi",
+    "name": "二细 竞速狂",
+    "nickname": "PFU首杀时间轴狂魔",
+    "parodyHint": "硬核PFU · 竞速血压拉满",
+    "castTier": "streamer_guest",
+    "classId": "warrior",
+    "race": "人类",
+    "primaryRole": "melee",
+    "secondaryRole": "tank",
+    "itemLevel": 69,
+    "referenceDps": 855,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 96,
+    "temper": 56,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_pfu_speedrunner",
+      "trait_dps_tryhard"
+    ],
+    "whisperLines": [
+      "狗团，今晚深穴目标多少分钟全通？药水磨刀石我拉满了，别磨蹭直接冲！",
+      "狗团这配队能优化 4 秒嗜血轴，听我的起手就全爆发压进去！"
+    ],
+    "yyQuotes": [
+      "快快快别发呆！偷药水进战！这把直接给寒嚎打进 60 秒竞速榜！",
+      "谁刚贪读条死了？！狗团快喊战复，咱冲首杀的时间轴要裂了！"
+    ],
+    "backstory": "把休闲永久 60 级无限服也当成世界首杀竞速赛来打的 PFU 硬核大神，输出爆表但容错底线极低。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "str_xiayige",
+    "name": "夏一鸽 女王音",
+    "nickname": "暴雪小课堂鸽王",
+    "parodyHint": "魔兽教室女王 · 咕咕咕",
+    "castTier": "streamer_guest",
+    "classId": "mage",
+    "race": "天裔",
+    "primaryRole": "ranged",
+    "itemLevel": 66,
+    "referenceDps": 675,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 88,
+    "temper": 86,
+    "leaveChance": 0.22,
+    "traitIds": [
+      "trait_pigeon_classroom",
+      "trait_celestial_glider"
+    ],
+    "whisperLines": [
+      "欢迎来到狗团的无限服小课堂～今晚我准时上线讲本，绝对不咕咕咕！",
+      "狗团，如果下周我没上线，那一定是在给艾泽拉斯新副本录配音，绝不是鸽了！"
+    ],
+    "yyQuotes": [
+      "同学们记笔记啦！寒嚎举爪要喊大减伤，双冰刺横向走位哦～",
+      "哼唧姐姐别跟我抢请假王牌，论咕咕咕我才是祖师奶！"
+    ],
+    "backstory": "无数国服玩家的新手启蒙御姐嗓解说，讲机制清晰动听如教科书，唯独和哼唧姐姐凑一块容易触发双重咕咕咕请假危机。",
+    "rarity": "SSR"
+  },
+  {
+    "id": "str_pingguoniu",
+    "name": "青苹果 老牛哥",
+    "nickname": "远古60年代领路人",
+    "parodyHint": "时代的眼泪 · 温情编年史",
+    "castTier": "streamer_guest",
+    "classId": "paladin",
+    "race": "人类",
+    "primaryRole": "healer",
+    "secondaryRole": "tank",
+    "itemLevel": 66,
+    "referenceDps": 210,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 87,
+    "temper": 97,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_azeroth_chronicle",
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "狗团你好呀，老牛哥来凑个热闹！二十年了，能在无限服再打 60 级团本真好。",
+      "狗团别背太大压力，灭团就当重温当年网吧连坐的青春嘛。"
+    ],
+    "yyQuotes": [
+      "圣光护佑全团！听着大伙在 YY 里又笑又闹，真是时代的眼泪啊狗团。",
+      "慢慢打不着急，保护圣疗全捏在手里呢，兄弟们放心输出！"
+    ],
+    "backstory": "见证国服艾泽拉斯二十年风风雨雨的远古元老，声音温润沉稳，总能在团灭疲惫时唤醒所有老玩家最滚烫的回忆。",
+    "rarity": "SR"
+  },
+  {
+    "id": "str_laodao",
+    "name": "老刀 舅舅党",
+    "nickname": "行业内幕剧透专家",
+    "parodyHint": "魔兽第一舅舅 · 瓜田之王",
+    "castTier": "streamer_guest",
+    "classId": "warlock",
+    "race": "被遗忘者",
+    "primaryRole": "ranged",
+    "itemLevel": 65,
+    "referenceDps": 615,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 84,
+    "temper": 84,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_uncle_insider",
+      "trait_snack_chill"
+    ],
+    "whisperLines": [
+      "狗团，我刚跟舅舅吃过饭：明早官方必砍深穴药价，今天合剂别多囤！",
+      "狗团组我！我边发糖边给你讲无限服开服封那几十个主播的一手大瓜！"
+    ],
+    "yyQuotes": [
+      "嘘——据不可靠舅舅消息，下个补丁增强萨又要加强了，工具萨别灰心！",
+      "糖门放好了！打完本营地篝火边我继续爆料下个隐藏团本！"
+    ],
+    "backstory": "NGA 传奇舅舅党头号人物，消息半真半假但吃瓜体验拉满，常靠神秘内幕替狗团公修金库省下冤枉钱。",
+    "rarity": "SR"
+  },
+  {
+    "id": "mem_player_leader",
+    "name": "狗团（你自己）",
+    "nickname": "白手起家的开团主角",
+    "castTier": "player_avatar",
+    "rarity": "SR",
+    "isPlayerAvatar": true,
+    "classId": "warrior",
+    "race": "人类",
+    "primaryRole": "tank",
+    "secondaryRole": "melee",
+    "itemLevel": 62,
+    "referenceDps": 520,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": true,
+    "hasTankBadge": true,
+    "skill": 88,
+    "temper": 90,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_crown_deputy",
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "既然野团黑心团长这么恶心，那老子自己从零建团！",
+      "哪怕一开始只有 5 个人、全是绿装萌新，我也绝不毛兄弟一件装备！"
+    ],
+    "yyQuotes": [
+      "兄弟们听我倒数！3、2、1 开怪！注意听我喊技能！",
+      "别慌别慌！有我在前面顶着，这把稳过的！"
+    ],
+    "backstory": "惨遭黑心毛团黑装踢出 YY 后立誓单干的草根团长本人。你的职业、职责与名字会实时跟随出身选择变化，永远亲自站在战友身旁指挥作战！"
+  },
+  {
+    "id": "rookie_green_war",
+    "name": "阿铁 刚满级绿装战",
+    "nickname": "一身任务绿装的憨厚萌新",
+    "castTier": "rookie_pug",
+    "rarity": "N",
+    "classId": "warrior",
+    "race": "人类",
+    "primaryRole": "tank",
+    "secondaryRole": "melee",
+    "itemLevel": 54,
+    "referenceDps": 330,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": true,
+    "skill": 52,
+    "temper": 92,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_repair_tab"
+    ],
+    "whisperLines": [
+      "狗团你好！我昨晚刚升 60 还穿着任务绿盾，别人都嫌弃我不要我，我能跟你打五人本吗？",
+      "狗团你教我怎么拉群怪吧！我拿小本本都记下来了！"
+    ],
+    "yyQuotes": [
+      "嘲讽按到了！——哎呀怎么 OT 去打奶妈了？！狗团救命！",
+      "谢谢狗团不嫌我装备差，这把修装备的钱我自己掏！"
+    ],
+    "backstory": "刚满级就被集合石拒了十七次的纯萌新防战。虽然起手拉不住群怪、总忘记开盾挡，但极度听指挥且肯学，特训满阶后堪比铜墙铁壁！"
+  },
+  {
+    "id": "rookie_frostbolt_mage",
+    "name": "小明 只按寒冰箭",
+    "nickname": "单键法神小白",
+    "castTier": "rookie_pug",
+    "rarity": "N",
+    "classId": "mage",
+    "race": "侏儒",
+    "primaryRole": "ranged",
+    "itemLevel": 55,
+    "referenceDps": 360,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 50,
+    "temper": 88,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_snack_chill"
+    ],
+    "whisperLines": [
+      "狗团，别人说新手玩冰法只要把 1 键扣成寒冰箭一直按就行了，是真的吗？",
+      "狗团我学会搓大水了！进本先给大伙每人发三组！"
+    ],
+    "yyQuotes": [
+      "寒冰箭！寒冰箭！——啊狗团你刚喊羊哪个标志来着？星星还是月亮？",
+      "哇我打完这本升蓝装了！原来打断技能叫法术反制呀！"
+    ],
+    "backstory": "把动作条 1 到 5 全部拖满寒冰箭的纯萌新侏儒法师，刚入团时连冰箱都不会按，但只要狗团手把手教几次爆发循环，输出就能脱胎换骨。"
+  },
+  {
+    "id": "rookie_sleepy_druid",
+    "name": "团子 爱走神小奶德",
+    "nickname": "一边吸猫一边加血的萌新",
+    "castTier": "rookie_pug",
+    "rarity": "N",
+    "classId": "druid",
+    "race": "暗夜精灵",
+    "primaryRole": "healer",
+    "secondaryRole": "ranged",
+    "itemLevel": 55,
+    "referenceDps": 115,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 54,
+    "temper": 94,
+    "leaveChance": 0.05,
+    "traitIds": [
+      "trait_campfire_healer"
+    ],
+    "whisperLines": [
+      "狗团好呀～我第一次进本奶人好紧张，万一主T倒了你会不会骂我呀……",
+      "刚才我家橘猫踩了我键盘一下，所以我变海豹游了一圈，对不起呜呜！"
+    ],
+    "yyQuotes": [
+      "回春套上了！呀主T血怎么只剩一丝了——迅捷治愈大触救回来了！！",
+      "狗团你不骂人真好，以后只要你开团我都来帮你刷血！"
+    ],
+    "backstory": "在世界频道看你喊“不骂萌新”才鼓起勇气密你的小奶德。刚开始总手忙脚乱按错变身，但天性温暖，练熟预读后是极靠谱的团血天使。"
+  },
+  {
+    "id": "rookie_cafe_rogue",
+    "name": "小宇 网吧通宵大学生",
+    "nickname": "手速快但爱站火的萌新贼",
+    "castTier": "rookie_pug",
+    "rarity": "N",
+    "classId": "rogue",
+    "race": "被遗忘者",
+    "primaryRole": "melee",
+    "itemLevel": 56,
+    "referenceDps": 420,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 58,
+    "temper": 78,
+    "leaveChance": 0.04,
+    "traitIds": [
+      "trait_yy_chatterbox"
+    ],
+    "whisperLines": [
+      "狗团救救孩子！宿舍断电了我专门溜出来网吧包夜，求带把死亡矿井和血色！",
+      "我 LOL 钻石操作，魔兽盗贼应该也很简单吧——卧槽 Boss 背后顺劈怎么秒人啊！"
+    ],
+    "yyQuotes": [
+      "狗团我这波走位帅不帅？！——哎呀脚下紫圈没看见又躺了哈哈！",
+      "等我学会背刺切割循环，我一定帮你冲全服第一团！"
+    ],
+    "backstory": "网吧包夜来艾泽拉斯闯荡的大学生盗贼，年轻人反应奇快却总贪输出吃地板技能，只要狗团肯下功夫调教，潜力直逼一线核心近战！"
+  },
+  {
+    "id": "rookie_dad_paladin",
+    "name": "奶爸老陈 哄娃间隙上号",
+    "nickname": "单手抱娃单手圣光的老哥",
+    "castTier": "rookie_pug",
+    "rarity": "N",
+    "classId": "paladin",
+    "race": "人类",
+    "primaryRole": "healer",
+    "secondaryRole": "tank",
+    "itemLevel": 56,
+    "referenceDps": 145,
+    "isStarterCore": false,
+    "isOfflineMeme": true,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 60,
+    "temper": 98,
+    "leaveChance": 0.08,
+    "traitIds": [
+      "trait_bailout_hero"
+    ],
+    "whisperLines": [
+      "狗团不好意思，娃刚哄睡着我只有两个小时能玩，能跟你们慢慢打个小本吗？",
+      "年轻时候打过 60 级，现在手生反应慢了，要是拖后腿狗团你直说我自觉让位。"
+    ],
+    "yyQuotes": [
+      "稍等三秒我给娃盖个被子——圣疗已经甩给主T了，大伙放心打！",
+      "真开心啊狗团，好多年没遇到不催进度、肯等人的好团长了。"
+    ],
+    "backstory": "每天只有晚上娃睡着后才能悄悄上线两小时的中年奶爸骑士。虽然手速比不上年轻人，但心态稳如泰山、关键时刻从不吝啬保护与圣疗。"
+  },
+  {
+    "id": "rookie_lust_shaman",
+    "name": "阿强 手抖开错嗜血萨",
+    "nickname": "小怪清场必误触嗜血的憨憨萨满",
+    "castTier": "rookie_pug",
+    "rarity": "N",
+    "classId": "shaman",
+    "race": "兽人",
+    "primaryRole": "ranged",
+    "secondaryRole": "healer",
+    "itemLevel": 55,
+    "referenceDps": 375,
+    "isStarterCore": false,
+    "isOfflineMeme": false,
+    "hasLeaderCrown": false,
+    "hasTankBadge": false,
+    "skill": 55,
+    "temper": 86,
+    "leaveChance": 0,
+    "traitIds": [
+      "trait_tool_shaman"
+    ],
+    "whisperLines": [
+      "狗团组我！我把嗜血绑在鼠标滚轮上了——哎呀刚才聊天不小心滚了一下全城都红了！",
+      "狗团别踢我，我风怒图腾和战栗图腾插得可勤快了！"
+    ],
+    "yyQuotes": [
+      "呜哇哇哇！！全团变大啦——狗团对不起我把清小怪当成开 Boss 了！！",
+      "这次我把嗜血挪到 F12 键上了，绝不会再手抖啦！"
+    ],
+    "backstory": "因为总在清门神小怪时误触嗜血而被三个野团秒踢的可怜萨满。虽然憨态可掬，但一旦记住时间轴，就是全团最听话的图腾大师。"
+  }
+]

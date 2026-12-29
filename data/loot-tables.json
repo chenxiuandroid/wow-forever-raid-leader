@@ -1,0 +1,603 @@
+[
+  {
+    "id": "loot_barrow_chillhowl",
+    "name": "深穴·1号寒嚎掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_chillhowl_fang",
+        "weight": 35
+      },
+      {
+        "itemId": "item_barrow_bulwark",
+        "weight": 30
+      },
+      {
+        "itemId": "item_frost_weave_mantle",
+        "weight": 30
+      },
+      {
+        "itemId": "item_forever_flask_nature",
+        "weight": 15
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 20
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_tangleclaw",
+    "name": "深穴·2号长者纠爪掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_tangleclaw_totem",
+        "weight": 34
+      },
+      {
+        "itemId": "item_furbolg_stormbow",
+        "weight": 30
+      },
+      {
+        "itemId": "item_maofeng_fire_boots",
+        "weight": 26
+      },
+      {
+        "itemId": "item_frost_weave_mantle",
+        "weight": 18
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 15
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_sonia",
+    "name": "深穴牢狱·8号索尼娅掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_sonia_shadow_cloak",
+        "weight": 38
+      },
+      {
+        "itemId": "item_ravenlock_warhorn",
+        "weight": 26
+      },
+      {
+        "itemId": "item_chillhowl_fang",
+        "weight": 20
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_thorns",
+    "name": "海加尔峰·荆棘议会掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_hyjal_thorn_crown",
+        "weight": 36
+      },
+      {
+        "itemId": "item_ashleaf_cyclone_blade",
+        "weight": 16
+      },
+      {
+        "itemId": "item_tangleclaw_totem",
+        "weight": 24
+      },
+      {
+        "itemId": "item_furbolg_stormbow",
+        "weight": 24
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 20
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_wild_king",
+    "name": "海加尔峰·荒野之王掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_wild_king_t1_chest",
+        "weight": 28
+      },
+      {
+        "itemId": "item_ashleaf_cyclone_blade",
+        "weight": 22
+      },
+      {
+        "itemId": "item_hyjal_thorn_crown",
+        "weight": 28
+      },
+      {
+        "itemId": "item_ravenlock_warhorn",
+        "weight": 22
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_umbrinoth",
+    "name": "深穴隐藏9号·翁布里诺斯掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_umbrinoth_abyss_eye",
+        "weight": 30
+      },
+      {
+        "itemId": "item_umbrinoth_hellblade",
+        "weight": 34
+      },
+      {
+        "itemId": "item_sonia_shadow_cloak",
+        "weight": 22
+      },
+      {
+        "itemId": "item_maofeng_fire_boots",
+        "weight": 24
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_nythus",
+    "name": "海加尔峰·缚梦者尼苏斯掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_nythus_branch",
+        "weight": 28
+      },
+      {
+        "itemId": "item_nythus_emerald_ring",
+        "weight": 36
+      },
+      {
+        "itemId": "item_hyjal_thorn_crown",
+        "weight": 22
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 14
+      }
+    ]
+  },
+  {
+    "id": "loot_onyxia_revamp",
+    "name": "奥妮克希亚巢穴（无限服改版）掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_onyxia_head",
+        "weight": 30
+      },
+      {
+        "itemId": "item_onyxia_t1_helm",
+        "weight": 34
+      },
+      {
+        "itemId": "item_maofeng_fire_boots",
+        "weight": 24
+      },
+      {
+        "itemId": "item_onyxia_hide_bag",
+        "weight": 26
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_spiders",
+    "name": "深穴·3号蜘蛛双子掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_spider_venom_ring",
+        "weight": 38
+      },
+      {
+        "itemId": "item_khalith_silk_boots",
+        "weight": 34
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 20
+      },
+      {
+        "itemId": "item_forever_flask_nature",
+        "weight": 14
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_well",
+    "name": "深穴·4号悲伤之井掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_well_infinite_orb",
+        "weight": 38
+      },
+      {
+        "itemId": "item_fungal_rot_staff",
+        "weight": 34
+      },
+      {
+        "itemId": "item_frost_weave_mantle",
+        "weight": 18
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_amethrax",
+    "name": "深穴·5号阿梅斯拉克斯掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_amethrax_crystal_shield",
+        "weight": 38
+      },
+      {
+        "itemId": "item_amethrax_geode_wand",
+        "weight": 34
+      },
+      {
+        "itemId": "item_frost_weave_mantle",
+        "weight": 18
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_songwood",
+    "name": "深穴·6号德利纳尔·歌木掉落表",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_songwood_timestop_cloak",
+        "weight": 38
+      },
+      {
+        "itemId": "item_songwood_arcane_band",
+        "weight": 34
+      },
+      {
+        "itemId": "item_ravenlock_warhorn",
+        "weight": 16
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 14
+      }
+    ]
+  },
+  {
+    "id": "loot_barrow_ravus_darlissa",
+    "name": "深穴·7号拉弗斯与达莉莎掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_t1_gloves_token",
+        "weight": 38
+      },
+      {
+        "itemId": "item_darlissa_velvet_whip",
+        "weight": 22
+      },
+      {
+        "itemId": "item_songwood_arcane_band",
+        "weight": 24
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_bandalar",
+    "name": "海加尔峰·1号门神班达拉尔掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_bandalar_thorns_buckler",
+        "weight": 36
+      },
+      {
+        "itemId": "item_nythus_emerald_ring",
+        "weight": 26
+      },
+      {
+        "itemId": "item_maofeng_fire_boots",
+        "weight": 22
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_kathris",
+    "name": "海加尔峰·4号鬼影卡斯里斯掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_t1_shoulders_token",
+        "weight": 38
+      },
+      {
+        "itemId": "item_kathris_haunted_blade",
+        "weight": 32
+      },
+      {
+        "itemId": "item_sonia_shadow_cloak",
+        "weight": 16
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 14
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_anara",
+    "name": "海加尔峰·8号月蚀阿娜拉掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_anara_lunar_prism",
+        "weight": 38
+      },
+      {
+        "itemId": "item_songwood_timestop_cloak",
+        "weight": 24
+      },
+      {
+        "itemId": "item_hyjal_thorn_crown",
+        "weight": 24
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 14
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_stillwind",
+    "name": "海加尔峰·10号追踪者静风掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_t1_boots_token",
+        "weight": 38
+      },
+      {
+        "itemId": "item_stillwind_cliff_bow",
+        "weight": 24
+      },
+      {
+        "itemId": "item_furbolg_stormbow",
+        "weight": 22
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_gloomlurker",
+    "name": "海加尔峰·2号老暮暗潜伏者掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_gloom_mist_ring",
+        "weight": 38
+      },
+      {
+        "itemId": "item_bandalar_thorns_buckler",
+        "weight": 24
+      },
+      {
+        "itemId": "item_sonia_shadow_cloak",
+        "weight": 22
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_gharalis",
+    "name": "海加尔峰·3号深渊者加拉里斯掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_gharalis_elune_pearl",
+        "weight": 38
+      },
+      {
+        "itemId": "item_kathris_haunted_blade",
+        "weight": 26
+      },
+      {
+        "itemId": "item_well_infinite_orb",
+        "weight": 20
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_decay_ancient",
+    "name": "海加尔峰·5号腐朽古树掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_decay_fungal_robe",
+        "weight": 38
+      },
+      {
+        "itemId": "item_fungal_rot_staff",
+        "weight": 24
+      },
+      {
+        "itemId": "item_nythus_emerald_ring",
+        "weight": 22
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_timelost",
+    "name": "海加尔峰·6号迷时军团三指挥官掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_timelost_chronoblade",
+        "weight": 28
+      },
+      {
+        "itemId": "item_anara_lunar_prism",
+        "weight": 30
+      },
+      {
+        "itemId": "item_umbrinoth_hellblade",
+        "weight": 26
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_sylvestris",
+    "name": "海加尔峰·7号希尔维斯翠丝&风暴怨灵掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_sylvestris_storm_quiver",
+        "weight": 38
+      },
+      {
+        "itemId": "item_furbolg_stormbow",
+        "weight": 26
+      },
+      {
+        "itemId": "item_songwood_arcane_band",
+        "weight": 20
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_hyjal_minderel",
+    "name": "海加尔峰·9号长者敏德雷尔掉落表",
+    "dropCount": 3,
+    "entries": [
+      {
+        "itemId": "item_alaro_crystal_mace",
+        "weight": 38
+      },
+      {
+        "itemId": "item_hyjal_thorn_crown",
+        "weight": 26
+      },
+      {
+        "itemId": "item_nythus_emerald_ring",
+        "weight": 20
+      },
+      {
+        "itemId": "item_undermine_real",
+        "weight": 16
+      }
+    ]
+  },
+  {
+    "id": "loot_d5_vc_vancleef",
+    "name": "死亡矿井·范克里夫战利品",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_d5_cruel_barb",
+        "weight": 50
+      },
+      {
+        "itemId": "item_d5_defias_armor",
+        "weight": 50
+      }
+    ]
+  },
+  {
+    "id": "loot_d5_sm_whitemane",
+    "name": "血色修道院·怀特迈恩战利品",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_d5_hypnotic_blade",
+        "weight": 52
+      },
+      {
+        "itemId": "item_d5_scarlet_tabard",
+        "weight": 48
+      }
+    ]
+  },
+  {
+    "id": "loot_d5_strat_baron",
+    "name": "斯坦索姆·瑞文戴尔男爵战利品",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_d5_baron_blade",
+        "weight": 42
+      },
+      {
+        "itemId": "item_d5_baron_cloak",
+        "weight": 58
+      }
+    ]
+  },
+  {
+    "id": "loot_d5_ubrs_drakkisath",
+    "name": "黑石塔上层·达基萨斯将军战利品",
+    "dropCount": 2,
+    "entries": [
+      {
+        "itemId": "item_d5_drakkisath_shield",
+        "weight": 50
+      },
+      {
+        "itemId": "item_d5_felstriker_box",
+        "weight": 50
+      }
+    ]
+  }
+]

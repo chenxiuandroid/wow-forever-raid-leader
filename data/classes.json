@@ -1,0 +1,101 @@
+[
+  {
+    "id": "rogue",
+    "name": "盗贼",
+    "colorHex": "#FFF468",
+    "iconKey": "rogue",
+    "allowedRoles": ["melee"],
+    "allowedRaces": ["人类", "矮人", "暗夜精灵", "侏儒", "兽人", "巨魔", "被遗忘者", "天裔"],
+    "baseHp": 4300,
+    "baseDps": 760,
+    "baseHps": 0
+  },
+  {
+    "id": "warrior",
+    "name": "战士",
+    "colorHex": "#C69B6D",
+    "iconKey": "warrior",
+    "allowedRoles": ["tank", "melee"],
+    "allowedRaces": ["人类", "矮人", "暗夜精灵", "侏儒", "兽人", "牛头人", "巨魔", "被遗忘者", "天裔"],
+    "baseHp": 6800,
+    "baseDps": 620,
+    "baseHps": 0
+  },
+  {
+    "id": "paladin",
+    "name": "圣骑士",
+    "colorHex": "#F48CBA",
+    "iconKey": "paladin",
+    "allowedRoles": ["tank", "healer", "melee"],
+    "allowedRaces": ["人类", "矮人", "被遗忘者", "天裔"],
+    "baseHp": 6100,
+    "baseDps": 540,
+    "baseHps": 520
+  },
+  {
+    "id": "warlock",
+    "name": "术士",
+    "colorHex": "#8788EE",
+    "iconKey": "warlock",
+    "allowedRoles": ["ranged"],
+    "allowedRaces": ["人类", "侏儒", "兽人", "被遗忘者", "天裔"],
+    "baseHp": 4400,
+    "baseDps": 530,
+    "baseHps": 0
+  },
+  {
+    "id": "hunter",
+    "name": "猎人",
+    "colorHex": "#AAD372",
+    "iconKey": "hunter",
+    "allowedRoles": ["ranged"],
+    "allowedRaces": ["矮人", "暗夜精灵", "兽人", "牛头人", "巨魔", "天裔"],
+    "baseHp": 4500,
+    "baseDps": 520,
+    "baseHps": 0
+  },
+  {
+    "id": "shaman",
+    "name": "萨满祭司",
+    "colorHex": "#0070DD",
+    "iconKey": "shaman",
+    "allowedRoles": ["healer", "melee", "ranged"],
+    "allowedRaces": ["矮人", "兽人", "牛头人", "巨魔", "天裔"],
+    "baseHp": 4700,
+    "baseDps": 490,
+    "baseHps": 540
+  },
+  {
+    "id": "druid",
+    "name": "德鲁伊",
+    "colorHex": "#FF7C0A",
+    "iconKey": "druid",
+    "allowedRoles": ["tank", "healer", "melee", "ranged"],
+    "allowedRaces": ["暗夜精灵", "牛头人", "天裔"],
+    "baseHp": 5600,
+    "baseDps": 480,
+    "baseHps": 560
+  },
+  {
+    "id": "mage",
+    "name": "法师",
+    "colorHex": "#3FC7EB",
+    "iconKey": "mage",
+    "allowedRoles": ["ranged"],
+    "allowedRaces": ["人类", "侏儒", "巨魔", "被遗忘者", "天裔"],
+    "baseHp": 3900,
+    "baseDps": 560,
+    "baseHps": 0
+  },
+  {
+    "id": "priest",
+    "name": "牧师",
+    "colorHex": "#FFFFFF",
+    "iconKey": "priest",
+    "allowedRoles": ["healer", "ranged"],
+    "allowedRaces": ["人类", "矮人", "暗夜精灵", "巨魔", "被遗忘者", "天裔"],
+    "baseHp": 4000,
+    "baseDps": 430,
+    "baseHps": 610
+  }
+]

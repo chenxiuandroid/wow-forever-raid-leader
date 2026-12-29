@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "ev_888_tent",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "野外营地与“888帐篷”骗局",
+    "description": "开团前大家兴冲冲在深穴门口搭起无限服宣传的豪华露营帐篷，结果哔哔啦吓算完账大喊：“狗团！这破帐篷休息条最多补到20%，双倍攒速只有旅店四分之一！”",
+    "speakerMemberId": "mem_bibilaxia",
+    "choices": [
+      {
+        "id": "laugh_together",
+        "label": "哈哈自嘲：“当咱团建打卡拍照了，上YY发糖！”",
+        "resultText": "全团在篝火边拍了张抽象大合照，槽点满满但气氛意外融洽。",
+        "effects": {
+          "sanity": 4,
+          "cohesion": 8,
+          "reputation": 2
+        },
+        "unlockCodexId": "codex_meme_888_tent"
+      },
+      {
+        "id": "back_to_inn",
+        "label": "果断炉石回主城旅店躺平，顺便喊术士待会拉人",
+        "resultText": "夜楼听雨和汀上默默把传送门摆好了，效率拉满但术士多搓了十块灵魂碎片。",
+        "effects": {
+          "sanity": 2,
+          "cohesion": 2,
+          "gold": -10
+        },
+        "unlockCodexId": "codex_meme_888_tent"
+      }
+    ]
+  },
+  {
+    "id": "ev_eczema_leave",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "“狗团，我身上已经开始起湿疹了”",
+    "description": "官方号称无限服慢节奏，结果开服一个月直接连开深穴和海加尔峰。刚准备清CD，长生寓 時光荏苒发来私聊：“狗团，连续爆肝一周，我胳膊上已经开始起湿疹了，今晚能晚来半小时吗？”",
+    "speakerMemberId": "mem_changsheng_hunter",
+    "choices": [
+      {
+        "id": "care_first",
+        "label": "“身体第一！先去涂药休息，咱等你半小时顺便烤烤火”",
+        "resultText": "长生寓 工具萨感动坏了，顺手往公修金库捐了两瓶合剂。",
+        "effects": {
+          "sanity": 5,
+          "cohesion": 10,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_meme_eczema"
+      },
+      {
+        "id": "push_schedule",
+        "label": "“湿疹抹点药顶一顶！10个人等你一个CD要烂啊！”",
+        "resultText": "虽然准点开打了，但YY气氛有点僵，你的血压也跟着升了一截。",
+        "effects": {
+          "sanity": -8,
+          "cohesion": -7,
+          "reputation": -3
+        },
+        "unlockCodexId": "codex_meme_eczema"
+      }
+    ]
+  },
+  {
+    "id": "ev_warden_brooch_tax",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "守望者胸针：天价开门材料风波",
+    "description": "进深穴深处得做守望者胸针，2个奥金锭 + 1个强效不灭精华 + 200G材料费把大伙钱包掏空。失信 被执行理直气壮密语：“狗团，我卡被冻结了，能从公修金库先借点材料费吗？”",
+    "speakerMemberId": "mem_shixin",
+    "choices": [
+      {
+        "id": "subsidize_materials",
+        "label": "从公修金库垫付 60G 补贴开门材料（用爱发电！）",
+        "resultText": "全团齐呼狗团大气！失信 被执行拍胸脯保证今晚盾墙绝不省。",
+        "effects": {
+          "gold": -60,
+          "cohesion": 12,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_meme_warden_tax"
+      },
+      {
+        "id": "crowd_fund",
+        "label": "号召大伙一起刷三大本攒材料，谁富余谁平价支援",
+        "resultText": "安霍尔和大漠一柱擎天主动把多余精华按成本价分给了队友，省钱又暖心。",
+        "effects": {
+          "sanity": -2,
+          "cohesion": 7,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_meme_warden_tax"
+      }
+    ]
+  },
+  {
+    "id": "ev_offline_duo",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "开团前夕的灰色方块",
+    "description": "倒数准备进本，团队框架突然灰了两块：北多酚「离线」、小手儿「离线」。YY里安静两秒后，皮裤套棉裤 指定有缘故清了清嗓子：“皮裤套棉裤，离线指定有缘故——狗团，等不等？”",
+    "speakerMemberId": "mem_piku_mianku",
+    "choices": [
+      {
+        "id": "wait_with_jokes",
+        "label": "等五分钟，让哔哔啦吓在YY讲两段无限服笑话暖场",
+        "resultText": "五分钟后北多酚喘着气连上线连声道歉，还给全团发了一波红蓝药水。",
+        "effects": {
+          "sanity": -3,
+          "cohesion": 8,
+          "reputation": 3
+        },
+        "unlockCodexId": "codex_meme_offline_frame"
+      },
+      {
+        "id": "lfg_blindbox",
+        "label": "不等了！打开禁WCL集合石直接盲盒抓壮丁补位",
+        "resultText": "你体验了一把心跳拉满的集合石双向盲盒，终于凑齐10人冲进深穴。",
+        "effects": {
+          "sanity": -5,
+          "cohesion": -4,
+          "reputation": 2
+        },
+        "unlockCodexId": "codex_meme_blind_lfg"
+      }
+    ]
+  },
+  {
+    "id": "ev_mid_raid_arrow_add",
+    "phase": "raid_mid",
+    "tone": "mixed",
+    "title": "谈笑间，箭歪引全厅！",
+    "description": "深穴小怪本就仇恨离谱，正打到寒嚎半血，谈笑间箭歪一记极其飘逸的多重射击擦过冰柱，把旁边巡逻的整波雪人小怪全引了过来！YY瞬间炸锅：“狗团！！ADD了！！”",
+    "speakerMemberId": "mem_tanxiao_arrow",
+    "choices": [
+      {
+        "id": "offtank_hero",
+        "label": "冷静喊：“无敌踩奉献全接住！失信切盾帮忙嘲讽，全团集火秒小怪！”",
+        "resultText": "双防骑防战硬生生兜住了场面，虽然霸特蓝条见底，但居然奇迹般没减员！",
+        "effects": {
+          "sanity": -4,
+          "cohesion": 10,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_raid_barrow_add"
+      },
+      {
+        "id": "burn_boss",
+        "label": "“不管小怪！工具萨开嗜血！夜雨声贼烦和基多全爆发强压Boss！”",
+        "resultText": "全场开启血脉偾张的Rush竞速，险象环生但爽感拉满！",
+        "effects": {
+          "sanity": -6,
+          "cohesion": 4,
+          "gold": -15
+        },
+        "unlockCodexId": "codex_raid_barrow_add"
+      }
+    ]
+  },
+  {
+    "id": "ev_warm_cover_repairs",
+    "phase": "raid_mid",
+    "tone": "heartwarming",
+    "title": "22:36 的沉默与“过不了我包修”",
+    "description": "已经晚上 22:36，连续几次倒在寒嚎的寒风死刑上，团员装备一片红，YY陷入短暂低气压。就在你准备叹气说散团时，大漠 一柱擎天突然打开麦克风：“狗团别慌，大家听指挥再来最后一把，过不了今晚全团修理费我包了！”",
+    "speakerMemberId": "mem_damo",
+    "choices": [
+      {
+        "id": "rally_last_pull",
+        "label": "“冲！全员吃满糖和药，狗团我也把公修全掏出来，这把必过！”",
+        "resultText": "YY里瞬间重新响起战吼与笑声，全团红温清零，士气直接拉满！",
+        "effects": {
+          "sanity": 18,
+          "gold": -25,
+          "cohesion": 16,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_warm_cover_repairs"
+      },
+      {
+        "id": "thank_and_steady",
+        "label": "“谢了兄弟，修理费公修出，大家深呼吸把换T节奏重新对一遍！”",
+        "resultText": "鬼退治和霸特迅速对好了技能轴，团队变得前所未有地专注。",
+        "effects": {
+          "sanity": 14,
+          "gold": -20,
+          "cohesion": 14,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_warm_cover_repairs"
+      }
+    ]
+  },
+  {
+    "id": "ev_warm_campfire_after",
+    "phase": "post_raid",
+    "tone": "heartwarming",
+    "title": "深穴门外的陌生满Buff",
+    "description": "打完深穴走出洞口，大伙围着野外营地篝火聊天复盘。柠檬味 气泡水突然指着屏幕说：“狗团你看，刚路过那个不认识的牧师和德鲁伊老哥，默默把咱十个人耐力和爪子全拍满就走了。”",
+    "speakerMemberId": "mem_lemon_soda",
+    "choices": [
+      {
+        "id": "salute_stranger",
+        "label": "带全团一起刷 `/敬礼` 和 `/谢谢`，记进《无限服百态回忆录》",
+        "resultText": "游戏总要骂、版本总要吐槽，但这一刻，艾泽拉斯还是记忆里最温暖的样子。",
+        "effects": {
+          "sanity": 15,
+          "cohesion": 12,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_warm_campfire_buff"
+      },
+      {
+        "id": "invite_guild",
+        "label": "赶紧密语老哥：“下周四深穴缺不缺车位？狗团用爱发电均分团！”",
+        "resultText": "对方回了个笑脸：“好嘞狗团，加好友了！”服务器口碑悄然上涨。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 8,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_warm_campfire_buff"
+      }
+    ]
+  },
+  {
+    "id": "ev_hengji_chronic_leave",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "哼唧姐姐的十连问号请假条",
+    "description": "白天还在群里热情指点大伙“压力大时候打奶，压力小时候打鸟，我都不敢想会有多吃香”的哼唧姐姐，离深穴开组只剩十分钟时突然疯狂连发私聊：“？”“狗团什么意思，今晚真开本啊？！”“我美容养颜啊？！”“今天先请个假，你们好好耍三本和黑上，等新cd！”",
+    "speakerMemberId": "mem_hengji",
+    "choices": [
+      {
+        "id": "approve_leave",
+        "label": "宠着批假：“行行行姐你去美容养颜吧，下周新CD给你留坑！”",
+        "resultText": "哼唧姐姐秒回一张瞳孔地震的猫猫表情包，顺手把狗团夸成“全服第一外交翻译家”。虽然今晚得临时拉替补，但全团气氛反而更乐呵了。",
+        "effects": {
+          "sanity": -2,
+          "cohesion": 9,
+          "reputation": 5
+        },
+        "unlockCodexId": "codex_meme_hengji_leave"
+      },
+      {
+        "id": "drag_into_raid",
+        "label": "反手灵魂拷问：“姐你上礼拜也请假！你是人吗！！！！！速速上号！”",
+        "resultText": "哼唧姐姐怒刷一排“？？？？？？？？？？”，最后还是乖乖上了号。虽然进本先吃满小怪技能躺平，但YY里瞬间笑成一团。",
+        "effects": {
+          "sanity": -4,
+          "cohesion": 11,
+          "reputation": 2
+        },
+        "unlockCodexId": "codex_meme_hengji_leave"
+      }
+    ]
+  },
+  {
+    "id": "ev_hengji_blackmail_photo",
+    "phase": "post_raid",
+    "tone": "mixed",
+    "title": "“打着本，你搁那拍照片？！”",
+    "description": "刚打完深穴，哼唧姐姐本场又一次完美吃满寒嚎双冰刺仰面躺平。损友憋着笑把偷拍的躺尸丑照和底部秒伤截屏甩进群里，屏幕瞬间被哼唧姐姐短句刷爆：“？”“什么意思”“你是人吗！！！！！”“打着本，你搁那拍照片”“拍完还不马上发，你偷偷存着”“随时拿出来”“不能往上看吗，非得往下看！”",
+    "speakerMemberId": "mem_hengji",
+    "choices": [
+      {
+        "id": "protect_sister",
+        "label": "狗团火速打圆场：“删图删图！谁再往下翻统计扣补助，下把让姐切鸟猛打！”",
+        "resultText": "哼唧姐姐嘴上哼了一声“这还差不多”，转头就在YY开心研究起下周团本攻略——虽然大家都知道她下周大概率又要请假。",
+        "effects": {
+          "sanity": 6,
+          "cohesion": 12,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_raid_hengji_photo"
+      },
+      {
+        "id": "save_for_codex",
+        "label": "狗团带头起哄：“别删！这是《无限服百态回忆录》珍贵史料，先存着随时拿出来！”",
+        "resultText": "YY里爆发出长达一分钟的笑声，哼唧姐姐连刷一屏“？？？？？？？？？？”，放话下周继续请假，但大伙的羁绊反而更铁了。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 7,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_raid_hengji_photo"
+      }
+    ]
+  },
+  {
+    "id": "ev_v500_class_drama",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "世界频道刷屏：“法猎进组先V500！”",
+    "description": "无限服法师与猎人人口溢出，集合石上天天吵“法猎进组自带100G门票或先V500”。安霍尔和谈笑间箭歪跑来问：“狗团，外面都开始职业歧视了，咱团不会也卡法猎吧？”",
+    "speakerMemberId": "mem_anhuoer",
+    "choices": [
+      {
+        "id": "no_discrimination",
+        "label": "“狗团这不搞职业歧视！能来打本开心就行，谁都不V500！”",
+        "resultText": "法猎组欢呼雀跃，安霍尔直接搓了一整车免费面包水，团队口碑飙升！",
+        "effects": {
+          "sanity": 5,
+          "cohesion": 10,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_meme_v500_ticket"
+      },
+      {
+        "id": "joke_potions",
+        "label": "开玩笑：“V500免了，每人交两瓶大蓝和两组箭给公修当门票！”",
+        "resultText": "大伙哈哈大笑真的凑了一批消耗品，公修金库实打实回了一口血。",
+        "effects": {
+          "sanity": 3,
+          "gold": 40,
+          "cohesion": 4,
+          "reputation": 3
+        },
+        "unlockCodexId": "codex_meme_v500_ticket"
+      }
+    ]
+  },
+  {
+    "id": "ev_midnight_hotfix",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "暴雪连夜热修蓝贴",
+    "description": "昨晚大家在深穴被小怪和寒嚎按在地上摩擦到半夜，今天上午官方突然发蓝贴：“紧急下调深穴小怪与寒嚎20%生命值及近战伤害。”鬼退治在群里沉默良久：“狗团，昨晚咱算不算白挨揍了？”",
+    "speakerMemberId": "mem_guituizhi",
+    "choices": [
+      {
+        "id": "proud_pioneer",
+        "label": "“说明咱是打过削弱前原版地狱难度的真开荒团！全团发公修补贴！”",
+        "resultText": "虽然钱包瘦了一圈，但大伙荣誉感爆棚，凝聚力蹭蹭往上涨。",
+        "effects": {
+          "sanity": 8,
+          "gold": -30,
+          "cohesion": 12,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_meme_hotfix_midnight"
+      },
+      {
+        "id": "celebrate_farm",
+        "label": "“太好了！削了咱这周就能1小时平推早点睡觉，不用起湿疹了！”",
+        "resultText": "全团齐刷刷点赞，连长生寓 時光荏苒都说胳膊不痒了。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 6,
+          "reputation": 2
+        },
+        "unlockCodexId": "codex_meme_hotfix_midnight"
+      }
+    ]
+  },
+  {
+    "id": "ev_celestial_glider_mount",
+    "phase": "prep",
+    "tone": "mixed",
+    "title": "买不起千金马 vs 天裔高坡滑翔",
+    "description": "跑本集合时，大伙穷得还在骑小马甚至双腿跑路，结果皮裤套棉裤和天裔队友直接从高坡展翅滑翔咻地飞过头顶。洋帆酸得牙痒痒：“狗团，同样永久60级，凭啥他们自带滑翔伞啊！”",
+    "speakerMemberId": "mem_yangfan",
+    "choices": [
+      {
+        "id": "summon_squad",
+        "label": "喊夜楼听雨和汀上原地起门：“术士组发功！咱有航空VIP传送！”",
+        "resultText": "两个术士麻溜拉完大伙，顺带还发了一地治疗石，省时又暖心。",
+        "effects": {
+          "sanity": 6,
+          "cohesion": 8,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_meme_celestial_glide"
+      },
+      {
+        "id": "finance_guide",
+        "label": "掏出群友写的“无限服小号专业理财表格”教大家怎么攒马钱",
+        "resultText": "大家把一个永久60级魔兽硬生生聊成了财务报表研讨会，顺手帮金库省了点药费。",
+        "effects": {
+          "sanity": 2,
+          "gold": 25,
+          "cohesion": 5
+        },
+        "unlockCodexId": "codex_meme_celestial_glide"
+      }
+    ]
+  },
+  {
+    "id": "ev_rp_ruleset_visitor",
+    "phase": "prep",
+    "tone": "mixed",
+    "title": "RP古风侠客跨规则来借宿",
+    "description": "因为无限服四大规则集互不互通，一位从RP服忍痛重练60级的白银御剑生申请进组，一开口就是：“狗团阁下安好！愿随诸位壮士共讨深穴妖孽！”近战菜刀队夜雨声贼烦和基多直接笑喷在麦里。",
+    "speakerMemberId": "pug_rp_paladin",
+    "choices": [
+      {
+        "id": "play_along_rp",
+        "label": "狗团秒切古风接戏：“壮士请起！今夜三更，随本帅共斩寒嚎！”",
+        "resultText": "全团瞬间集体入戏喊起“谨遵狗帅法旨”，YY欢乐指数爆表！",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 10,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_meme_rp_clash"
+      },
+      {
+        "id": "welcome_casual",
+        "label": "热情欢迎：“欢迎欢迎！咱团不讲虚的，进本只要听喊话就成！”",
+        "resultText": "对方拱手致谢，进本后一手圣疗极其稳健，大家都爱上了这位古风老哥。",
+        "effects": {
+          "sanity": 6,
+          "cohesion": 7,
+          "reputation": 5
+        },
+        "unlockCodexId": "codex_meme_rp_clash"
+      }
+    ]
+  },
+  {
+    "id": "ev_old_friend_lights_up",
+    "phase": "prep",
+    "tone": "heartwarming",
+    "title": "公会名单里熄灭多年的灯亮了",
+    "description": "整理团队名单时，你忽然听见一声久违的“叮”——好友列表最底端一个灰了很久的名字重新亮起绿色，跳出一行密语：“狗团，听说无限服永久60级开了？你还在带团啊……能给我留个替补坑不？”",
+    "speakerMemberId": "mem_wudao",
+    "choices": [
+      {
+        "id": "keep_permanent_spot",
+        "label": "立刻回复：“什么替补！主力位置永远给你留着，上YY吹牛！”",
+        "resultText": "YY里响起熟悉又略带沙哑的笑声。所有的吐槽与疲惫，都在这一刻化成了艾泽拉斯最滚烫的温度。",
+        "effects": {
+          "sanity": 20,
+          "cohesion": 15,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_warm_old_friend_online"
+      },
+      {
+        "id": "mail_starter_kit",
+        "label": "先寄过去 30G 启动金和一组药水：“慢慢练级做任务，咱永久60级不赶进度！”",
+        "resultText": "老友半天没回话，最后发来一句：“谢了狗团，还是当年的味道。”",
+        "effects": {
+          "sanity": 18,
+          "gold": -30,
+          "cohesion": 16,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_warm_old_friend_online"
+      }
+    ]
+  },
+  {
+    "id": "ev_undermine_real_relief",
+    "phase": "post_raid",
+    "tone": "mixed",
+    "title": "狗团黑手？还好有安德麦雷亚尔！",
+    "description": "又是一波经典黑手摸奖，开出来的装备差点流拍。基多 不压身刚想吐槽“狗团洗手了吗”，长生寓 工具萨乐呵呵拍了拍他：“别急，这把掉的褪色安德麦雷亚尔正好凑够我换藏宝海湾BIS了！”",
+    "speakerMemberId": "mem_changsheng_shaman",
+    "choices": [
+      {
+        "id": "cheer_for_token",
+        "label": "“看见没！无限服这减负代币就是来拯救我这双黑手的，恭喜毕业！”",
+        "resultText": "全团笑着去藏宝海湾围观工具萨换装备，黑手危机秒变团建喜事。",
+        "effects": {
+          "sanity": 8,
+          "cohesion": 9,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_meme_undermine_real"
+      },
+      {
+        "id": "let_others_loot",
+        "label": "痛定思痛：“下周Boss尸体让Lulu或者柠檬味摸，狗团我退居二线！”",
+        "resultText": "全团掌声雷动，纷纷表示这才是狗团本赛季最英明的战术决策。",
+        "effects": {
+          "sanity": 5,
+          "cohesion": 10,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_meme_undermine_real"
+      }
+    ]
+  },
+  {
+    "id": "ev_mid_raid_silent_clutch",
+    "phase": "raid_mid",
+    "tone": "heartwarming",
+    "title": "绝境1%！冷门职业静音救场",
+    "description": "Boss狂暴倒计时只剩最后几秒，主T倒下、治疗空蓝，全团都在麦里喊“完了完了又得跑尸”。就在千钧一发之际，一直没吭声的队友果断交出精准打断、战复与极限风筝，硬生生把局面掰了回来！",
+    "speakerMemberId": "mem_tingshang",
+    "choices": [
+      {
+        "id": "praise_clutch_mvp",
+        "label": "狗团直接开麦怒赞：“MVP！！今晚全团给大佬鼓掌，这操作载入史册！”",
+        "resultText": "频道瞬间刷满“666”“大佬牛逼”，原本红温的队友全被点燃了斗志！",
+        "effects": {
+          "sanity": 14,
+          "cohesion": 14,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_warm_silent_carry"
+      },
+      {
+        "id": "tip_from_bank",
+        "label": "从公修金库掏出 20G 奖励一瓶合剂：“好操作必须有排面！”",
+        "resultText": "对方默默在聊天框打出一个笑脸：“谢谢狗团，一起把Boss摁死。”",
+        "effects": {
+          "sanity": 10,
+          "gold": -20,
+          "cohesion": 16,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_warm_silent_carry"
+      }
+    ]
+  },
+  {
+    "id": "ev_mid_raid_offline_midfight",
+    "phase": "raid_mid",
+    "tone": "meme",
+    "title": "战中突发：北多酚的网线又松了！",
+    "description": "Boss打到一半突然全团大掉血，你扫一眼团队框架瞬间血压飙升——北多酚的名字又变成了熟悉的灰色「离线」！YY里传来电流麦：“喂？狗团——我家猫把网线——滋滋——”",
+    "speakerMemberId": "mem_beiduofen",
+    "choices": [
+      {
+        "id": "backup_healer_stepup",
+        "label": "临危不乱：“工具萨、柠檬味切奶补一口！霸特和Lulu撑住30秒等他重连！”",
+        "resultText": "混合职业瞬间补位顶住缺口，30秒后北多酚喘着气重连上线接手，险中求胜！",
+        "effects": {
+          "sanity": -5,
+          "cohesion": 10,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_meme_offline_frame"
+      },
+      {
+        "id": "joke_and_push",
+        "label": "苦中作乐：“行！咱9打10练手，打完把灰色框架截图裱墙上！”",
+        "resultText": "大伙边笑边疯狂嗑红糖硬扛，竟然把治疗压力硬吃下来了！",
+        "effects": {
+          "sanity": -2,
+          "cohesion": 7,
+          "gold": -10
+        },
+        "unlockCodexId": "codex_meme_offline_frame"
+      }
+    ]
+  },
+  {
+    "id": "ev_no_mage_meta_drama",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "世界首杀“全近战菜刀不带法师”风波",
+    "description": "海加尔峰世界首杀战报刚出，顶尖公会居然靠敏锐贼、增强萨、狂暴战全近战冲榜，一个法师都没带！安霍尔、三天和哔哔啦吓立刻在群里联名抗议：“狗团！咱们团不会也要优化法师吧？！”哼唧姐姐在旁拱火：“我早就说过法师生存地位比小德差远了！”",
+    "speakerMemberId": "mem_anhuoer",
+    "choices": [
+      {
+        "id": "defend_mages",
+        "label": "狗团拍桌：“那是冲榜怪的玩法！咱团没安霍尔做水、没哔哔啦吓讲段子还打啥本？法爷永不毕业！”",
+        "resultText": "三位法师当场感动到把面包桌摆成了爱心形状，团队凝聚力与口碑双双暴涨！",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 12,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_meme_no_mage_meta"
+      },
+      {
+        "id": "tease_both",
+        "label": "笑着调侃：“想进组可以，安霍尔管水、哔哔啦吓少抢麦、三天别摸鱼，都给我上！”",
+        "resultText": "全团哄堂大笑，菜刀组和法系组又开始互相攀比今晚谁打第一。",
+        "effects": {
+          "sanity": 7,
+          "cohesion": 8,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_meme_no_mage_meta"
+      }
+    ]
+  },
+  {
+    "id": "ev_sonia_iceblock_cheese",
+    "phase": "raid_mid",
+    "tone": "mixed",
+    "title": "经典逃课：冰箱无敌排排站挡箭！",
+    "description": "Boss战进入最混乱的暗影弹幕阶段，满屏幕暗影箭直扑治疗！安霍尔突然大喊：“狗团！我刚在B站学了深穴尾王逃课打法——我、哔哔啦吓和大漠一柱擎天站成一排开冰箱无敌帮大团挡箭！”",
+    "speakerMemberId": "mem_anhuoer",
+    "choices": [
+      {
+        "id": "execute_cheese",
+        "label": "“天才战术！！冰箱无敌全开挡前排，近战抓紧这10秒窗口给我往死里抽！”",
+        "resultText": "三个发光冰块和无敌圣骑士硬生生铸成叹息之墙，漫天箭雨全被吃下，全团齐呼狗团战术鬼才！",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 14,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_raid_sonia_cheese"
+      },
+      {
+        "id": "standard_heal",
+        "label": "“稳妥点别翻车，霸特和Lulu交大抬血硬刷，走位躲好就行！”",
+        "resultText": "双牧师稳稳抬住了血线，虽然费了点大蓝但丝毫没有乱阵脚。",
+        "effects": {
+          "sanity": 6,
+          "cohesion": 8,
+          "gold": -15
+        },
+        "unlockCodexId": "codex_raid_sonia_cheese"
+      }
+    ]
+  },
+  {
+    "id": "ev_umbrinoth_secret_horn",
+    "phase": "post_raid",
+    "tone": "heartwarming",
+    "title": "复活尸体？深穴隐藏老九与拉文洛克战角",
+    "description": "打完团本正准备散伙，鬼退治和无敌兴奋地围着地上的守望者祭坛研究：“狗团，听说集齐T1任务吹响拉文洛克的战角，还能叫NPC圣骑士外援一起打深穴隐藏老九乌姆布里诺斯！咱们以后要不要也试试？”",
+    "speakerMemberId": "mem_guituizhi",
+    "choices": [
+      {
+        "id": "promise_secret_boss",
+        "label": "“必须安排！永久60级时间长着呢，咱们把隐藏老九和海山全给它扬了！”",
+        "resultText": "全团眼里重新燃起了开荒的火苗——永远有下一个一起探索的秘密，这才是魔兽世界。",
+        "effects": {
+          "sanity": 14,
+          "cohesion": 15,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_raid_umbrinoth_secret"
+      },
+      {
+        "id": "laugh_eczema",
+        "label": "“先让长生寓把湿疹养好、等哼唧姐姐哪周不请假，咱们再去敲门！”",
+        "resultText": "哼唧姐姐在群里秒回三个问号，YY里又充满了快活的空气。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 12,
+          "reputation": 5
+        },
+        "unlockCodexId": "codex_raid_umbrinoth_secret"
+      }
+    ]
+  },
+  {
+    "id": "ev_streamer_ban_wave",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "无限天塌了！开服主播大封号吃瓜潮",
+    "description": "老刀 舅舅党火急火燎冲进 YY 爆料：“狗团不好了！无限天塌了！开服第一天官方严打 RMT 和违规卡片，几十个大主播集体喜提封号大礼包，全服现在戏称全班树下罚站！”黑欢喜在旁边笑得直拍桌子。",
+    "speakerMemberId": "str_laodao",
+    "choices": [
+      {
+        "id": "clean_guild_oath",
+        "label": "狗团立刻发公告：“咱长生寓绿色纯手动用爱发电，谁敢碰脚本直接飞出公会！”",
+        "resultText": "全服吃瓜群众纷纷点赞，公会在 NGA 获得“清流示范团”美誉，口碑飙升！",
+        "effects": {
+          "sanity": 8,
+          "cohesion": 8,
+          "reputation": 14
+        },
+        "unlockCodexId": "codex_streamer_laodao"
+      },
+      {
+        "id": "stock_cheap_gold",
+        "label": "趁市场恐慌药价大跌，让老刀带队低价抄底囤一批公修药水！",
+        "resultText": "精准抄底赚回一笔公修储备金，老刀得意地推了推眼镜：“信舅舅，不吃亏！”",
+        "effects": {
+          "sanity": 4,
+          "gold": 55,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_streamer_laodao"
+      }
+    ]
+  },
+  {
+    "id": "ev_streamer_bangbanxian_flag",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "棒半仙开团前立下“不过倒立”毒奶 Flag",
+    "description": "棒半仙 老叁刚进 YY 就信心爆棚：“狗团听我的！我掐指一算今晚深穴绝对 0 灭一把过还出橙装，要是不准我当场倒立洗头！”弹幕瞬间刷满“完了老叁一开口今晚必坐牢！”",
+    "speakerMemberId": "str_bangbanxian",
+    "choices": [
+      {
+        "id": "tape_his_mouth",
+        "label": "火速闭麦禁言三分钟：“半仙快收了神通吧！狗团我血压经不起你这口毒奶！”",
+        "resultText": "YY 里笑声掀翻屋顶，棒半仙疯狂打字抗议“弹幕别带节奏”，大伙紧张情绪一扫而空。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 10,
+          "reputation": 4
+        },
+        "unlockCodexId": "codex_streamer_bangbanxian"
+      },
+      {
+        "id": "bet_50_gold",
+        "label": "反手对赌：“行！不过你倒立加给公修捐 50G，过了狗团给你发大红包！”",
+        "resultText": "节目效果彻底爆炸，连平时潜水看戏的队友全都兴奋起来准备拼命打本！",
+        "effects": {
+          "sanity": 6,
+          "gold": 35,
+          "cohesion": 8,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_streamer_bangbanxian"
+      }
+    ]
+  },
+  {
+    "id": "ev_streamer_maofeng_boots",
+    "phase": "post_raid",
+    "tone": "meme",
+    "title": "火抗鞋风波！联盟部落堵门围观",
+    "description": "刚分完装备，毛风 须弥鞋盯着地上那双火抗鞋眼神发直：“狗团，我看大伙都不要，不如先放我包里替公会保管？”话音刚落，侦察哨回报副本门口竟然集结了联盟和部落两拨人正排着队想瞻仰这位传奇战士！",
+    "speakerMemberId": "str_maofeng",
+    "choices": [
+      {
+        "id": "strict_public_bid",
+        "label": "狗团铁面无私：“不行！哪怕 10G 起拍也要明拍均分，咱团绝不给联盟部落送联欢理由！”",
+        "resultText": "毛风乖乖掏出 120G 拍走火抗鞋，全服赞叹狗团治军严明，公修金库还大赚一笔！",
+        "effects": {
+          "sanity": 6,
+          "gold": 75,
+          "cohesion": 10,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_streamer_maofeng"
+      },
+      {
+        "id": "sell_tickets",
+        "label": "灵机一动拉黑欢喜在门口卖门票合影：“想看火抗双脚的每人 5G 排队！”",
+        "resultText": "黑欢喜现场说起了相声，联盟部落笑着凑了波份子钱，气氛从撕逼秒变大型整活庙会！",
+        "effects": {
+          "sanity": 12,
+          "gold": 60,
+          "cohesion": 8,
+          "reputation": 5
+        },
+        "unlockCodexId": "codex_streamer_maofeng"
+      }
+    ]
+  },
+  {
+    "id": "ev_streamer_huaimuyang_rip",
+    "phase": "raid_mid",
+    "tone": "meme",
+    "title": "坏木羊现场朗读攻略……然后秒躺！",
+    "description": "战斗正酣，坏木羊 硬核脆一边操作一边在麦里激情科普：“兄弟们看我写的保姆手册第 14 页，这招千万不能踩——卧槽怎么脚下刷我脸上了？！爷又双叒叕死了！！”",
+    "speakerMemberId": "str_huaimuyang",
+    "choices": [
+      {
+        "id": "brez_and_laugh",
+        "label": "喊柠檬味立刻战复：“还好不是硬核一条命！快起来继续念第 15 页攻略！”",
+        "resultText": "全团在麦里笑到差点按错技能，士气反而被喜剧效果拉满，一鼓作气猛压 Boss 血线！",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 12,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_streamer_huaimuyang"
+      },
+      {
+        "id": "clip_for_video",
+        "label": "“别战复了先躺着录素材！咱 9 个人顺手把 Boss 摁死给你当片尾彩蛋！”",
+        "resultText": "坏木羊含泪点赞：“狗团懂流量，这期百万播放有了！”全团爆发全开！",
+        "effects": {
+          "sanity": 8,
+          "cohesion": 8,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_streamer_huaimuyang"
+      }
+    ]
+  },
+  {
+    "id": "ev_streamer_yeluo_erxi_parse",
+    "phase": "raid_mid",
+    "tone": "mixed",
+    "title": "卷王修罗场：叶落、二细与夜雨声贼烦三强飙伤！",
+    "description": "伤害统计插件彻底烧红了！叶落 扣细节、二细 竞速狂与夜雨声贼烦 憨憨之手为了争第一名杀红了眼，三人疯狂偷药猛砍，仇恨条眼看就要冲破主 T 鬼退治的天灵盖！",
+    "speakerMemberId": "str_yeluo",
+    "choices": [
+      {
+        "id": "pop_lust_go_crazy",
+        "label": "狗团豪迈一吼：“工具萨开嗜血！无敌给拯救祝福！三个卷王给我把 Boss 扬了！”",
+        "resultText": "全团伤害瞬间突破天际，Boss 血条肉眼可见蒸发一大截，爽感直接拉满！",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 12,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_streamer_yeluo"
+      },
+      {
+        "id": "hold_threat_discipline",
+        "label": "冷静控节奏：“全近战停手 2 秒让鬼退治拉稳！谁 OT 扣 20G 补公修！”",
+        "resultText": "二细嘟囔了一句“亏了两个公CD”但还是稳住了节奏，全团零减员稳健推进。",
+        "effects": {
+          "sanity": 6,
+          "gold": 20,
+          "cohesion": 6,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_streamer_erxi"
+      }
+    ]
+  },
+  {
+    "id": "ev_streamer_niuge_xiayige_warm",
+    "phase": "post_raid",
+    "tone": "heartwarming",
+    "title": "篝火夜话：老牛哥的编年史与女王音小课堂",
+    "description": "深夜打完本，青苹果 老牛哥在营地篝火旁轻声讲起二十年前第一次推倒 60 级首领的往事，夏一鸽 女王音笑着接茬给萌新做起了复盘小课堂，黑欢喜在旁插科打诨。这一刻，喧嚣的无限服忽然安静而滚烫。",
+    "speakerMemberId": "str_pingguoniu",
+    "choices": [
+      {
+        "id": "toast_azeroth",
+        "label": "狗团举杯：“敬二十年艾泽拉斯，也敬屏幕前每一位还在坚持打本的老伙计！”",
+        "resultText": "麦里响起此起彼伏的碰杯声与轻笑，所有人的心态与凝聚力几乎回满。",
+        "effects": {
+          "sanity": 20,
+          "cohesion": 18,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_streamer_pingguoniu"
+      },
+      {
+        "id": "record_podcast",
+        "label": "让夏一鸽和黑欢喜合录一期《长生寓深穴相声小课堂》发到社区！",
+        "resultText": "视频一夜爆火，全服散人纷纷私聊求进狗团的车，服务器口碑直接拉爆！",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 12,
+          "reputation": 16
+        },
+        "unlockCodexId": "codex_streamer_xiayige"
+      }
+    ]
+  },
+  {
+    "id": "ev_onyxia_50dkp_eggs",
+    "phase": "raid_mid",
+    "tone": "meme",
+    "title": "经典复刻：谁被扫尾踢进左边龙蛋坑了？！50 DKP MINUS！",
+    "description": "谈笑间箭歪和毛风为了抢毛伤害紧贴龙尾，被一记神龙摆尾齐刷刷踢进左侧龙蛋坑！瞬间三十只黑龙雏龙铺天盖地扑向治疗组，YY 里传来经典咆哮：“MANY WHELPS! HANDLE IT!”",
+    "speakerMemberId": "mem_tanxiao_arrow",
+    "choices": [
+      {
+        "id": "aoe_handle_it",
+        "label": "狗团大吼：“法师冰环奥爆全开！骑士奉献踩满！别慌全 A 掉！”",
+        "resultText": "安霍尔闪现冰环暴风雪瞬间清场，大团稳住阵脚，全员在麦里笑到拍键盘！",
+        "effects": {
+          "sanity": 6,
+          "cohesion": 10,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_meme_onyxia_50dkp"
+      },
+      {
+        "id": "fine_50g_eggs",
+        "label": "现场宣布经典家规：“进蛋坑一人罚 30G 补公修！50 DKP MINUS！”",
+        "resultText": "公修金库喜提 +60G，毛风一边掏钱一边喊：“狗团这把出龙头我双倍拍回来！”",
+        "effects": {
+          "gold": 60,
+          "sanity": 4,
+          "cohesion": 4
+        },
+        "unlockCodexId": "codex_meme_onyxia_50dkp"
+      }
+    ]
+  },
+  {
+    "id": "ev_maofeng_fire_boots_flex",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "主城奇观：毛风脚蹬须弥火抗战靴站暴风城门口罚站炫耀",
+    "description": "开团前二十分钟，毛风 须弥鞋居然把刚到手的发光火抗战靴脱了又穿、穿了又脱，还在世界频道连刷三条装备链接，引来联盟部落吃瓜群众把旅店门口堵得水泄不通！",
+    "speakerMemberId": "str_maofeng",
+    "choices": [
+      {
+        "id": "join_flex_recruit",
+        "label": "顺水推舟借势打广告：“长生寓狗团深穴招人，纯均分不毛鞋！”",
+        "resultText": "弹幕与世界频道刷满“哈哈哈哈”，口碑大涨，还白嫖了不少免费合剂赞助！",
+        "effects": {
+          "reputation": 14,
+          "cohesion": 8,
+          "gold": 35
+        },
+        "unlockCodexId": "codex_meme_maofeng_boots_flex"
+      },
+      {
+        "id": "drag_him_in",
+        "label": "术士直接起门把他强行拉进本：“别装逼了，快进来帮鬼退治拉怪！”",
+        "resultText": "毛风刚摆好拍照姿势就被拉进冰窟，气急败坏但在 YY 笑得比谁都大声。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 10
+        },
+        "unlockCodexId": "codex_meme_maofeng_boots_flex"
+      }
+    ]
+  },
+  {
+    "id": "ev_umbrinoth_secret_res",
+    "phase": "prep",
+    "tone": "mixed",
+    "title": "深穴秘闻：霸特手滑复活索尼娅尸体，隐藏老九深渊大门开启！",
+    "description": "清完深穴牢狱准备散场时，牧师霸特不小心对倒地的索尼娅·暗影之谷按出了复活术！谁知地面轰隆裂开，一道通往未削弱隐藏首领「翁布里诺斯」的暗影深渊大门在全团面前缓缓展开！",
+    "speakerMemberId": "mem_bate",
+    "choices": [
+      {
+        "id": "accept_secret_challenge",
+        "label": "狗团热血拍桌：“来都来了！把隐藏老九翁布里诺斯也记入本周目标！”",
+        "resultText": "全团肾上腺素飙升，二细和叶落摩拳擦掌，团队凝聚与服务器口碑大暴涨！",
+        "effects": {
+          "cohesion": 14,
+          "reputation": 14,
+          "sanity": 6
+        },
+        "unlockCodexId": "codex_raid_umbrinoth_res_door"
+      },
+      {
+        "id": "take_photo_retreat",
+        "label": "先在门口全团摆拍留念，等装备凑齐了再来啃这块硬骨头！",
+        "resultText": "大家把深渊大门合影发上 NGA 引发热议，全员心态稳健轻松。",
+        "effects": {
+          "sanity": 12,
+          "reputation": 8,
+          "cohesion": 6
+        },
+        "unlockCodexId": "codex_raid_umbrinoth_res_door"
+      }
+    ]
+  },
+  {
+    "id": "ev_erxi_vs_yeluo_dps",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "铁炉堡木桩巅峰对决：二细 vs 叶落抢开团一号打手",
+    "description": "进本前，二细 竞速狂和叶落 扣细节在营地木桩前打了整整十分钟，谁都不服谁。两人把 Details! 面板同时贴到 YY 频道，非要狗团评评今晚风怒萨到底放谁那一队！",
+    "speakerMemberId": "str_erxi",
+    "choices": [
+      {
+        "id": "same_group_windfury",
+        "label": "狗团大气一挥手：“小孩子才做选择！你俩同队，工具萨站你俩中间插满风怒！”",
+        "resultText": "两大卷王瞬间化干戈为玉帛，约定今晚一起把首领打进 1 分钟，全团士气爆棚！",
+        "effects": {
+          "sanity": 8,
+          "cohesion": 14,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_meme_erxi_yeluo_duel"
+      },
+      {
+        "id": "bet_gold_challenge",
+        "label": "现场开盘：“今晚进本谁秒伤低，谁给全团赞助 50G 公修合剂！”",
+        "resultText": "两人当场签字画押，还没开怪公修金库就先收了 50G 保证金！",
+        "effects": {
+          "gold": 50,
+          "sanity": 6,
+          "cohesion": 8
+        },
+        "unlockCodexId": "codex_meme_erxi_yeluo_duel"
+      }
+    ]
+  },
+  {
+    "id": "ev_bloodlust_rush_glory",
+    "phase": "post_raid",
+    "tone": "heartwarming",
+    "title": "YY 名场面回放：狗团一嗓子嗜血 RUSH，狂暴前 1 秒奇迹过王！",
+    "description": "团本结束大家还在回味刚才那波极限爆发——工具萨拍下嗜血的瞬间，全团顶着满屏金色暴击数字硬生生在狂暴前把首领按死在地板上，YY 里尖叫声震得耳麦滋滋作响。",
+    "speakerMemberId": "mem_changsheng_shaman",
+    "choices": [
+      {
+        "id": "clip_highlight_reel",
+        "label": "把这一分钟录屏剪成《狗团极限嗜血 RUSH》置顶公会群！",
+        "resultText": "全团连刷 666，不少 AFK 的老战友看完视频纷纷留言下周回归打本！",
+        "effects": {
+          "sanity": 14,
+          "cohesion": 15,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_raid_bloodlust_rush"
+      },
+      {
+        "id": "praise_healers_too",
+        "label": "不忘夸奖治疗组：“嗜血很帅，但没有霸特和 Lulu 抬住血线根本活不到 RUSH！”",
+        "resultText": "治疗组听完心里暖洋洋的，霸特感动得差点又多喝两瓶大蓝。",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 18,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_raid_bloodlust_rush"
+      }
+    ]
+  },
+  {
+    "id": "ev_onyxia_head_stormwind",
+    "phase": "post_raid",
+    "tone": "heartwarming",
+    "title": "全服狂欢：暴风城/奥格瑞玛高挂龙头，全服玩家齐刷“狗团大气！”",
+    "description": "刚出本全团浩浩荡荡飞回主城挂上龙头 Buff！刹那间金色「屠龙者的咆哮」照亮整座主城，广场上数百名练级小号和准备开团的兄弟同时放烟花刷屏致谢，满满都是老魔兽的浪漫。",
+    "speakerMemberId": "str_pingguoniu",
+    "choices": [
+      {
+        "id": "fireworks_parade",
+        "label": "公修金库掏 20G 买一箱地精烟花，和全服路人一起在城门口合影！",
+        "resultText": "那一晚世界频道全是欢声笑语，青苹果老牛哥感慨：“这就是无限服最珍贵的味道。”",
+        "effects": {
+          "gold": -20,
+          "sanity": 18,
+          "cohesion": 16,
+          "reputation": 20
+        },
+        "unlockCodexId": "codex_heart_onyxia_buff_city"
+      },
+      {
+        "id": "quiet_toast_friends",
+        "label": "蹭完龙头 Buff 后全团去闪金镇小酒馆碰杯歇脚，不花一分冤枉钱！",
+        "resultText": "温馨惬意的一晚，大家的疲惫一扫而空，满怀期待等下周四新 CD。",
+        "effects": {
+          "sanity": 15,
+          "cohesion": 14,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_heart_onyxia_buff_city"
+      }
+    ]
+  },
+  {
+    "id": "ev_barrow_door_brooch_fee",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "沃达纳尔门口名场面：冬泉谷黑商喊价 200G 代开深穴内层大门！",
+    "description": "全团打完前五兴冲冲跑到沃达纳尔牢狱大铁门前，世界频道立刻有地精开门商私聊：“专业守望者胸针代开门！童叟无欺 200G 一次！”鬼退治当场掏出背包里刚凑齐的 5 块碎片和 2 块奥金锭：“狗团，别给黑商送钱，咱们自己铸胸针！”",
+    "speakerMemberId": "mem_guituizhi",
+    "choices": [
+      {
+        "id": "craft_own_brooch",
+        "label": "公修补贴 40G 帮鬼退治现场找瑟拉·暮语铸造【守望者胸针】！",
+        "resultText": "从此长生寓有了自己的专属开门大管家，全团欢呼以后再也不用看开门黑商脸色！",
+        "effects": {
+          "gold": -40,
+          "cohesion": 14,
+          "reputation": 12,
+          "sanity": 6
+        },
+        "unlockCodexId": "codex_meme_warden_tax"
+      },
+      {
+        "id": "bargain_with_heihuanxi",
+        "label": "让黑欢喜去和黑商说半小时相声，硬生生把代开门砍价到 30G！",
+        "resultText": "开门商被黑欢喜聊得头晕脑胀，收了 30G 赶紧开门跑路，全团在 YY 笑到打鸣！",
+        "effects": {
+          "gold": -30,
+          "sanity": 12,
+          "cohesion": 8
+        },
+        "unlockCodexId": "codex_streamer_heihuanxi"
+      }
+    ]
+  },
+  {
+    "id": "ev_t1_purify_diremaul_run",
+    "phase": "prep",
+    "tone": "heartwarming",
+    "title": "无限服 5 人本夜游：全团热心组队带新毕业老板去厄运西净化 T1！",
+    "description": "打完团本刚拿了腐化 T1 代币的新兄弟在公会频道弱弱问：“有人顺路打厄运西伊莫塔尔净化吗……”话音未落，无敌、霸特、夜雨和哼唧姐姐一秒全部进组：“上车！15 分钟平推给你把紫装净化得金光闪闪！”",
+    "speakerMemberId": "mem_wudi",
+    "choices": [
+      {
+        "id": "lead_purify_run",
+        "label": "狗团亲自开路带队 5 人本极速净化，回营地还能在英雄检视面板亲手净化装备！",
+        "resultText": "十五分钟速通厄运西，T1 装备亮起神圣金光！老战友的互助情谊比紫装更珍贵。",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 16,
+          "reputation": 14
+        },
+        "unlockCodexId": "codex_t1_purification"
+      },
+      {
+        "id": "sponsor_potions",
+        "label": "公修赞助 20G 隐身药水跳怪速刷，效率与温情双丰收！",
+        "resultText": "跳完所有冗余小怪直捣伊莫塔尔，大家直呼狗团这波指挥太省心了！",
+        "effects": {
+          "gold": -20,
+          "sanity": 12,
+          "cohesion": 18,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_t1_purification"
+      }
+    ]
+  },
+  {
+    "id": "ev_songwood_timestop_screenshot",
+    "phase": "post_raid",
+    "tone": "meme",
+    "title": "牢狱老六定格照：歌木 10% 时间停止，毛风被定在空中摆出最帅跳劈！",
+    "description": "压到 10% 触发「时间停止」全团动弹不得 12 秒，大伙正紧张盯着 DoT 血线，突然发现毛风 须弥鞋恰好在半空旋转跳劈时被定格，像一座威武（且中二）的火抗雕像，全团疯狂按 PrintScreen 截图！",
+    "speakerMemberId": "str_maofeng",
+    "choices": [
+      {
+        "id": "pin_guild_banner",
+        "label": "把毛风凌空跳劈定格照设成公会群本周封面，顺带发上 NGA！",
+        "resultText": "帖子十分钟破千回复，毛风一边喊“快删了”一边偷偷把图存成了电脑壁纸。",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 12,
+          "reputation": 14
+        },
+        "unlockCodexId": "codex_raid_songwood_timestop"
+      },
+      {
+        "id": "salute_orb_soakers",
+        "label": "把镜头切回替全团吃满 4 层奥术宝珠的分组沙包英雄们！",
+        "resultText": "真干活的兄弟们获得满屏点赞，团队归属感瞬间拉满！",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 16,
+          "reputation": 10
+        },
+        "unlockCodexId": "codex_raid_songwood_timestop"
+      }
+    ]
+  },
+  {
+    "id": "ev_hyjal_cliff_knockoff",
+    "phase": "raid_mid",
+    "tone": "meme",
+    "title": "南麓峰名场面：呼嚎之风一起，毛风迎风站反直接飞下无墙悬崖！",
+    "description": "海加尔峰悬崖高台寒风呼啸，毛风 须弥鞋为了抢两刀斩杀背对着风口没转头，一阵狂风刮过，众人眼睁睁看着他脚蹬火抗战靴在空中划出优美抛物线坠落山谷，YY 里传来渐渐远去的回音：“狗团——救我啊——”",
+    "speakerMemberId": "str_maofeng",
+    "choices": [
+      {
+        "id": "battle_res_laugh",
+        "label": "边笑边喊奶德战复：“别笑死在麦里！大团迎风站稳，先把 Boss 按死！”",
+        "resultText": "全团笑出眼泪但手稳得可怕，剩下的 19 人顶住狂风一鼓作气压稳血线！",
+        "effects": {
+          "sanity": 8,
+          "cohesion": 12,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_raid_stillwind_cliff"
+      },
+      {
+        "id": "fine_cliff_fee",
+        "label": "宣布悬崖新规：“谁被吹下山崖自罚 40G 请全团喝自然抗！”",
+        "resultText": "毛风在灵魂状态老老实实转了 40G 进公修，全团从此迎风走位比仪仗队还齐！",
+        "effects": {
+          "gold": 40,
+          "sanity": 6,
+          "cohesion": 6
+        },
+        "unlockCodexId": "codex_raid_stillwind_cliff"
+      }
+    ]
+  },
+  {
+    "id": "ev_taldramir_guild_craft",
+    "phase": "prep",
+    "tone": "heartwarming",
+    "title": "全公会之夜：六大满级专业齐聚篝火，共铸橙杖《塔德拉米尔》祭器！",
+    "description": "为了帮公会凑齐无限服首个传说治疗法杖《塔德拉米尔·低语之木》的六件专业祭器，炼金、锻造、附魔、工程、制皮与裁缝六位老战友自发在营地围坐一圈：有人掏黑莲花，有人捐奥金锭，没有一句计较。",
+    "speakerMemberId": "mem_bate",
+    "choices": [
+      {
+        "id": "host_forge_feast",
+        "label": "狗团掏 25G 摆一桌烤鹌鹑加麦酒犒劳六大工匠，记入公会编年史！",
+        "resultText": "火光映红了每个人的笑脸，老战友们直呼：“这才是魔兽世界最让人舍不得退坑的瞬间！”",
+        "effects": {
+          "gold": -25,
+          "sanity": 14,
+          "cohesion": 20,
+          "reputation": 16
+        },
+        "unlockCodexId": "codex_legendary_taldramir"
+      },
+      {
+        "id": "cheer_for_healers",
+        "label": "号召全团在 YY 齐声致敬治疗组：“第一把橙杖一定属于咱们最稳的守护神！”",
+        "resultText": "霸特、Lulu 和哼唧姐姐感动得齐刷爱心，全团战前士气直冲天花板！",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 18,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_legendary_taldramir"
+      }
+    ]
+  },
+  {
+    "id": "ev_anara_singularity_clutch",
+    "phase": "post_raid",
+    "tone": "meme",
+    "title": "2分14秒奇迹！阿娜拉奇点黑洞吸人前 1 秒全团顶星落绝杀！",
+    "description": "打完南麓峰女祭司阿娜拉，全团盯着战斗记录大呼过瘾——离 2 分 15 秒奇点黑洞彻底吞噬中场只剩 1 秒，叶落和夜雨两记背刺暴击同时跳出金字，女祭司轰然倒地！",
+    "speakerMemberId": "str_yeluo",
+    "choices": [
+      {
+        "id": "post_log_flex",
+        "label": "把 2 分 14 秒通关截图贴上 NGA 议事厅炫耀一波团队执行力！",
+        "resultText": "NGA 网友连刷“这才是真·硬核老团”，服务器口碑大涨！",
+        "effects": {
+          "sanity": 10,
+          "cohesion": 10,
+          "reputation": 16
+        },
+        "unlockCodexId": "codex_raid_anara_singularity"
+      },
+      {
+        "id": "praise_dispellers",
+        "label": "重点表扬外场跑边排幽影印记的治疗和远程组，没有一个人原地秒驱炸大团！",
+        "resultText": "细节控们获得最高礼遇，团队凝聚力与心态双双飙升！",
+        "effects": {
+          "sanity": 14,
+          "cohesion": 16,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_raid_anara_singularity"
+      }
+    ]
+  },
+  {
+    "id": "ev_world_boss_azuregos_pvp",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "野外大事件：艾萨拉刷新世界 Boss 蓝龙艾索雷葛斯，部落联盟百人大乱斗！",
+    "description": "开团前半小时，世界频道瞬间爆炸：“艾萨拉刷蓝龙啦！！对面两个大团正在抢！”老刀 舅舅党一眼看穿局势：“狗团快拉人！记得别顶着蓝龙印记原地强起，否则直接冰冻两分钟变冰雕！”",
+    "speakerMemberId": "str_laodao",
+    "choices": [
+      {
+        "id": "rush_azuregos_tag",
+        "label": "全团立刻飞艾萨拉抢首摸！靠全团高默契打赢野外混战赚一笔大外快！",
+        "resultText": "长生寓抢下蓝龙首击并全身而退，全团士气大振，金库白嫖 80G 战利品分红！",
+        "effects": {
+          "gold": 80,
+          "reputation": 14,
+          "cohesion": 12,
+          "sanity": 4
+        },
+        "unlockCodexId": "codex_world_boss_azuregos"
+      },
+      {
+        "id": "watch_pvp_popcorn",
+        "label": "咱稳健打团本不凑野外大乱斗热闹，派隐身盗贼在山坡现场直播吃瓜！",
+        "resultText": "夜雨潜行在山坡转播对面全团中蓝龙印记集体变冰雕，YY 里笑得前仰后合！",
+        "effects": {
+          "sanity": 14,
+          "cohesion": 8,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_world_boss_azuregos"
+      }
+    ]
+  },
+  {
+    "id": "ev_world_boss_kazzak_totem",
+    "phase": "prep",
+    "tone": "meme",
+    "title": "诅咒之地惨案：野外卡扎克开战，谁把宠物和图腾插出来给他回 7 万血了？！",
+    "description": "路过诅咒之地顺手蹭世界 Boss 卡扎克，狗团千叮咛万嘱咐“严禁带宠物、严禁萨满插图腾，死一个单位 Boss 回 7 万血！”结果刚开怪，一根火舌图腾和一只猎人野猪惨叫阵亡，卡扎克血条瞬间回满并 3 分钟狂暴满屏暗影箭！",
+    "speakerMemberId": "mem_tanxiao_arrow",
+    "choices": [
+      {
+        "id": "laugh_it_off_hearth",
+        "label": "全团大笑着搓炉石撤退：“行了行了，卡扎克送对面阵营去灭吧，咱回深穴！”",
+        "resultText": "对面冲上来接盘惨遭狂暴卡扎克团灭，大伙笑称这是年度最佳战术诱饵！",
+        "effects": {
+          "sanity": 12,
+          "cohesion": 10,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_world_boss_kazzak"
+      },
+      {
+        "id": "rally_clean_kill",
+        "label": "收掉全部宝宝和图腾原地重开，2 分 40 秒干净利落强杀卡扎克！",
+        "resultText": "零回血极速击杀卡扎克震惊全服！金库进账 65G，服务器口碑狂涨！",
+        "effects": {
+          "gold": 65,
+          "reputation": 16,
+          "cohesion": 12,
+          "sanity": 6
+        },
+        "unlockCodexId": "codex_world_boss_kazzak"
+      }
+    ]
+  },
+  {
+    "id": "ev_gharalis_boiling_water_bath",
+    "phase": "raid_mid",
+    "tone": "meme",
+    "title": "沉没石碑洗澡惨案：中了恶毒瘴气，有人一头扎进刚冒泡的沸水池！",
+    "description": "面对深渊者加拉里斯，中了瘴气的团员集体跳湖洗 Debuff——结果棒半仙 老叁没看水面正在咕嘟咕嘟冒热气，一猛子扎进沸水池当场被煮熟：“狗团！这湖水怎么还带火锅底料的啊？！”",
+    "speakerMemberId": "str_bangbanxian",
+    "choices": [
+      {
+        "id": "pull_him_out_heal",
+        "label": "治疗组圣疗迅捷齐交把他从沸水锅里捞起来：“跳左边凉水区，别去泡温泉！”",
+        "resultText": "霸特极限抬回半仙 1% 血皮，YY 里刷满“救命火锅侠”，凝聚力飙升！",
+        "effects": {
+          "sanity": 8,
+          "cohesion": 12
+        },
+        "unlockCodexId": "codex_raid_gharalis_boiling"
+      },
+      {
+        "id": "focus_ghost_burst",
+        "label": "趁卡斯里斯鬼魂现身易伤 +20%，全团开大招直接把鬼魂轰进 40% 过关！",
+        "resultText": "速战速决直接过关，半仙光荣躺赢并主动包了今晚全团药水！",
+        "effects": {
+          "gold": 35,
+          "sanity": 6,
+          "reputation": 8
+        },
+        "unlockCodexId": "codex_raid_gharalis_boiling"
+      }
+    ]
+  },
+  {
+    "id": "ev_minderel_bear_full_heal",
+    "phase": "post_raid",
+    "tone": "heartwarming",
+    "title": "雪熊圣坛最暖瞬间：五位治疗空蓝极限奶满友善白熊阿拉罗！",
+    "description": "刚打完长者敏德雷尔，大伙还在回味 P1 的惊心动魄——霸特、Lulu、哼唧姐姐、柠檬味和青苹果五位治疗连喝大蓝加激活，生生把白熊阿拉罗奶到 100% 破封脱困，白熊起身后一掌晶化敏德雷尔助全团一举通关！",
+    "speakerMemberId": "mem_lulu",
+    "choices": [
+      {
+        "id": "toast_five_healers",
+        "label": "全团起立给五位治疗刷满鲜花，狗团给治疗组每人发 10G 蓝瓶补贴！",
+        "resultText": "温暖瞬间定格雪山圣坛，Lulu 笑着说：“这把奶白熊比拿紫装还爽！”",
+        "effects": {
+          "gold": -25,
+          "sanity": 16,
+          "cohesion": 20,
+          "reputation": 12
+        },
+        "unlockCodexId": "codex_raid_minderel_bear"
+      },
+      {
+        "id": "group_photo_bear",
+        "label": "拉着满血白熊阿拉罗在雪山圣坛拍一张 20 人大合照发公会相册！",
+        "resultText": "白熊蹲在 C 位卖萌，20 位战友笑得灿烂无比，全服玩家纷纷点赞转发！",
+        "effects": {
+          "sanity": 14,
+          "cohesion": 16,
+          "reputation": 14
+        },
+        "unlockCodexId": "codex_raid_minderel_bear"
+      }
+    ]
+  },
+  {
+    "id": "ev_act1_rookie_add_pull",
+    "phase": "prep",
+    "tone": "mixed",
+    "minAct": 1,
+    "title": "5人本翻车现场：绿装萌新走位引来一整屋小怪",
+    "description": "刚招进队的小萌新阿铁和小明打 5 人小本时不小心贴墙太近，把隔壁巡逻队和一整间屋子的小怪全拉了过来，瞬间团灭！YY 里两个新手紧张得连连道歉，怕你像外面那些野团长一样直接把他们飞了。",
+    "speakerMemberId": "rookie_green_war",
+    "choices": [
+      {
+        "id": "patient_teach",
+        "label": "“没事谁还没 ADD 过！跑尸回来我教你卡视角拉怪！”（心态 -3，凝聚 +12，口碑 +6）",
+        "resultText": "阿铁和小明听完眼眶都热了，拿小本本认真记下你教的卡视角路线，发誓以后死心塌地跟你打团！",
+        "effects": {
+          "sanity": -3,
+          "cohesion": 12,
+          "reputation": 6
+        }
+      },
+      {
+        "id": "fine_repair",
+        "label": "严肃立规矩：罚他们每人出 15G 修理费长记性（金库 +30G，凝聚 -4，心态 +2）",
+        "resultText": "两个萌新乖乖交了修理费，下次走位确实小心了许多，但 YY 里明显拘谨了不少。",
+        "effects": {
+          "gold": 30,
+          "cohesion": -4,
+          "sanity": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_act1_green_gear_loot_split",
+    "phase": "prep",
+    "tone": "heartwarming",
+    "minAct": 1,
+    "title": "五人本出蓝装了：萌新想全需，奶爸主动让装备",
+    "description": "刚打完一场 5 人小本，箱子里摸出一件大家都能用的极品蓝装。奶爸老陈看小宇和团子都眼巴巴盯着，主动敲字说：“我时间少，先让年轻人拿吧，狗团把这件分给他们提升大！”",
+    "speakerMemberId": "rookie_dad_paladin",
+    "choices": [
+      {
+        "id": "praise_and_treat",
+        "label": "感动点赞，掏 20G 给老陈买组大蓝药表达谢意（金库 -20G，凝聚 +14，口碑 +8，心态 +6）",
+        "resultText": "五人小队气氛瞬间暖到爆表！大家约定凑够十个人一起去挑战真正的 10 人深穴！",
+        "effects": {
+          "gold": -20,
+          "cohesion": 14,
+          "reputation": 8,
+          "sanity": 6
+        }
+      },
+      {
+        "id": "strict_roll",
+        "label": "坚持公平原则：还是按规矩 1–100 点 Roll，谁大谁拿（口碑 +5，凝聚 +6）",
+        "resultText": "大家都很认可你的公正，哪怕是草台小队也有了规矩和体面。",
+        "effects": {
+          "reputation": 5,
+          "cohesion": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_act1_maobatian_mock",
+    "phase": "prep",
+    "tone": "meme",
+    "minAct": 1,
+    "title": "世界频道冤家路窄：黑心团长「毛霸天」公开嘲讽你",
+    "description": "序章里黑你装备又把你踢出 YY 的黑心团长「毛霸天」在世界频道刷屏嘲讽：“哟，那个被我飞了的小散人居然自己组了个 5 人菜鸟慈善团？笑死，等你们打深穴坐牢散伙记得来我团买位置！”",
+    "choices": [
+      {
+        "id": "clap_back_calm",
+        "label": "在世界频道不卑不亢回敬：“至少我绝不黑兄弟一件装备！”（口碑 +10，凝聚 +8，心态 +5）",
+        "resultText": "世界频道瞬间刷满“支持良心新团长！毛霸天滚出本服！”，不少路人私聊表示想加入你的队伍！",
+        "effects": {
+          "reputation": 10,
+          "cohesion": 8,
+          "sanity": 5
+        }
+      },
+      {
+        "id": "ignore_and_grind",
+        "label": "懒得打嘴仗，带大家多刷一趟小本攒了 45G 启动金（金库 +45G，心态 +4）",
+        "resultText": "你告诉队友：“别跟黑心团长浪费口舌，咱们拿进度和装备狠狠打他的脸！”",
+        "effects": {
+          "gold": 45,
+          "sanity": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_route_love_carry_rookie",
+    "phase": "prep",
+    "tone": "heartwarming",
+    "routeTag": "love_power",
+    "minAct": 2,
+    "title": "【用爱发电专属】菜鸟老友坐牢垫底，主力劝你把他换掉",
+    "description": "进了 10 人深穴后，从 5 人本一路陪你走来的萌新老友输出一直垫底还常踩技能。团里两位高玩私聊你：“狗团，再带他今晚又要坐牢到凌晨两点了，要不换个野人大腿吧？”这是用爱发电最难熬的考验。",
+    "speakerMemberId": "rookie_frostbolt_mage",
+    "choices": [
+      {
+        "id": "keep_rookie_and_coach",
+        "label": "死守初心：“一个都不换！我掏 30G 给全团发合剂，打完我亲自教他手法！”（金库 -30G，凝聚 +15，口碑 +10，心态 -4）",
+        "resultText": "高玩们叹了口气却也服了你这份义气，萌新老友红着眼眶拼命练木桩，全团凝成了一股铁板！",
+        "effects": {
+          "gold": -30,
+          "cohesion": 15,
+          "reputation": 10,
+          "sanity": -4
+        },
+        "unlockCodexId": "codex_route_love_power"
+      },
+      {
+        "id": "gentle_talk",
+        "label": "请全团吃顿烤肉谈心，让高玩一对一结对子带萌新（金库 -15G，凝聚 +10，心态 +4）",
+        "resultText": "老带新结对子气氛极佳，大家又找回了当初一起开荒的快乐。",
+        "effects": {
+          "gold": -15,
+          "cohesion": 10,
+          "sanity": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_route_love_crowdfund_flasks",
+    "phase": "prep",
+    "tone": "heartwarming",
+    "routeTag": "love_power",
+    "minAct": 2,
+    "title": "【用爱发电专属】公修金库告急，老战友悄悄邮寄合剂和金币",
+    "description": "因为你坚持零补贴纯均分，连开几周荒后公会金库眼看就要见底。早上打开邮箱，发现大漠、柠檬味、阿铁和奶爸老陈居然悄悄凑了一大箱合剂和 85G 邮寄给你，附言：“狗团别偷偷自己垫钱了！”",
+    "speakerMemberId": "mem_lemon_soda",
+    "choices": [
+      {
+        "id": "accept_warmly",
+        "label": "收下这份滚烫的心意并记在公会光荣榜上（金库 +85G，凝聚 +12，心态 +12）",
+        "resultText": "这就是用爱发电的意义——你护着他们，他们也用最笨拙滚烫的方式托住了你！",
+        "effects": {
+          "gold": 85,
+          "cohesion": 12,
+          "sanity": 12
+        }
+      },
+      {
+        "id": "return_gold_keep_flasks",
+        "label": "退回金币只收合剂：“留着给自己买大马！”（金库 +35G，口碑 +12，凝聚 +15）",
+        "resultText": "这件事被队友发上论坛后全服点赞，“狗团用爱发电团”彻底成了本服活招牌！",
+        "effects": {
+          "gold": 35,
+          "reputation": 12,
+          "cohesion": 15
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_route_pragmatic_bench_old_friend",
+    "phase": "prep",
+    "tone": "mixed",
+    "routeTag": "pragmatic_gold",
+    "minAct": 2,
+    "title": "【效率G团专属】扎心时刻：亲手把 5 人本老友放进替补席",
+    "description": "为了本周稳定冲过硬核首领拿到全额拍金，你不得不按照效率制度把从死亡矿井就陪你打拼的菜鸟老友移出了主力名单。他默默在密语里发来一句：“狗团，我懂的，你带大团不容易，我在外面等你们好消息……”",
+    "speakerMemberId": "rookie_sleepy_druid",
+    "choices": [
+      {
+        "id": "pay_bench_stipend",
+        "label": "忍痛执行轮换，但从管理补贴里私掏 35G 给替补老友发安慰红包（金库 -35G，凝聚 +6，心态 -4，口碑 +6）",
+        "resultText": "老友沉默了一会儿回复“谢谢狗团还记得我”。你叹了口气——这就是向现实妥协的代价。",
+        "effects": {
+          "gold": -35,
+          "cohesion": 6,
+          "sanity": -4,
+          "reputation": 6
+        },
+        "unlockCodexId": "codex_route_pragmatic_gold"
+      },
+      {
+        "id": "cold_efficiency",
+        "label": "狠下心按规则办事：团本只看数据不谈私情（金库 +40G，凝聚 -10，心态 -6，口碑 +2）",
+        "resultText": "今晚的团打得极快极稳，但散团后看着冷清的 YY，你突然想起序章里发过誓的那个自己。",
+        "effects": {
+          "gold": 40,
+          "cohesion": -10,
+          "sanity": -6,
+          "reputation": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_route_pragmatic_dps_meter_audit",
+    "phase": "prep",
+    "tone": "meme",
+    "routeTag": "pragmatic_gold",
+    "minAct": 2,
+    "title": "【效率G团专属】考核及格线争议：不及格者分半 G 还是全额？",
+    "description": "打完前几个王后，几位高玩盯着伤害插件要求严格执行“低于第一名 50% 不分全 G”，但两位认真干杂活打断驱散的普通团员刚好卡在 48% 线上，团里立刻吵成一锅粥。",
+    "choices": [
+      {
+        "id": "exempt_utility",
+        "label": "定下公平细则：打断/驱散杂活达标豁免考核，纯划水照扣！（口碑 +8，凝聚 +8，金库 +25G）",
+        "resultText": "既保住了效率团底线又没寒了干活兄弟的心，大伙纷纷夸你专业公道！",
+        "effects": {
+          "reputation": 8,
+          "cohesion": 8,
+          "gold": 25
+        }
+      },
+      {
+        "id": "strict_cut",
+        "label": "一刀切按插件数字扣一半工资充公修（金库 +75G，凝聚 -9，口碑 -5）",
+        "resultText": "公修金库充实了不少，高玩很满意，但两位工具人当晚就默默退了微信群。",
+        "effects": {
+          "gold": 75,
+          "cohesion": -9,
+          "reputation": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_route_black_ninja_bis",
+    "phase": "prep",
+    "tone": "meme",
+    "routeTag": "black_heart",
+    "minAct": 2,
+    "title": "【黑心毛团专属】超级极品掉落：私吞卖老板还是分给团员？",
+    "description": "团里一位土豪老板私聊你：愿意额外塞给你 180G 微信/金币红包，只要你把今晚最极品的团本掉落直接“黑箱指定”给他，别让团里打工仔竞争。当年坑你的毛霸天也是这么干的……",
+    "choices": [
+      {
+        "id": "take_bribe_black",
+        "label": "彻底黑化：“老板大气！待会我说这件算公会保管，谁反对就飞谁！”（金库 +180G，口碑 -18，凝聚 -15，心态 +5）",
+        "resultText": "180G 瞬间落袋，够你去重金池猛抽大腿了！但团队频道刷满了问号，你彻底长出了恶龙的鳞片。",
+        "effects": {
+          "gold": 180,
+          "reputation": -18,
+          "cohesion": -15,
+          "sanity": 5
+        },
+        "unlockCodexId": "codex_route_black_heart"
+      },
+      {
+        "id": "raise_floor_price",
+        "label": "留一丝体面：不黑箱但偷偷把起拍底价翻倍逼大家多掏钱（金库 +95G，口碑 -6，凝聚 -5）",
+        "resultText": "你用话术把拍价抬上了天，团员们总觉得哪儿怪怪的，却又抓不到你明着毛装备的把柄。",
+        "effects": {
+          "gold": 95,
+          "reputation": -6,
+          "cohesion": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "ev_route_black_nga_bounty",
+    "phase": "prep",
+    "tone": "meme",
+    "routeTag": "black_heart",
+    "minAct": 2,
+    "title": "【黑心毛团专属】NGA 风纪区千层高楼挂你，老友留信退会",
+    "description": "你收 35% 超级黑金补贴的事终于在 NGA 风纪区炸了锅，帖子半小时盖到 800 楼！更扎心的是，当初在 5 人本跟你出生入死的阿铁留了一封信后退了会：“狗团，你变了，现在的你跟毛霸天一模一样……”",
+    "choices": [
+      {
+        "id": "hire_water_army",
+        "label": "砸钱洗地继续捞金：“笑贫不笑娼！老子有钱照样买大腿打团！”（金库 +120G，口碑 -15，凝聚 -12，心态 -6）",
+        "resultText": "你冷笑着关掉了退会提示，把重金赏金挂满世界频道——只要给钱，总有雇佣兵来打工。",
+        "effects": {
+          "gold": 120,
+          "reputation": -15,
+          "cohesion": -12,
+          "sanity": -6
+        }
+      },
+      {
+        "id": "apologize_refund",
+        "label": "良心短暂刺痛，掏 80G 退回部分黑补贴息事宁人（金库 -80G，口碑 +8，凝聚 +5，心态 -3）",
+        "resultText": "风波勉强压下去了些，但裂痕已经刻在了所有老战友心里。",
+        "effects": {
+          "gold": -80,
+          "reputation": 8,
+          "cohesion": 5,
+          "sanity": -3
+        }
+      }
+    ]
+  }
+]

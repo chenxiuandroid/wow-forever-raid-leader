@@ -1,0 +1,457 @@
+[
+  {
+    "id": "item_warden_brooch",
+    "name": "守望者胸针",
+    "quality": "rare",
+    "slot": "开门信物",
+    "basePriceGold": 260,
+    "flavorText": "需要 2 个奥金锭 + 1 个强效不灭精华 + 200G 材料费，开荒周被誉为“合法抢钱”。"
+  },
+  {
+    "id": "item_chillhowl_fang",
+    "name": "寒嚎的霜噬利齿",
+    "quality": "epic",
+    "slot": "单手匕首",
+    "basePriceGold": 420,
+    "flavorText": "夜雨声贼烦和基多看到它同时在 YY 倒吸一口凉气：“狗团，起拍多少？”"
+  },
+  {
+    "id": "item_barrow_bulwark",
+    "name": "深穴牢狱壁垒",
+    "quality": "epic",
+    "slot": "盾牌",
+    "basePriceGold": 360,
+    "flavorText": "刻着无数主 T 被白霜叠层和寒冷风暴拍扁前的遗言。"
+  },
+  {
+    "id": "item_frost_weave_mantle",
+    "name": "霜嚎织法护肩",
+    "quality": "epic",
+    "slot": "肩部",
+    "basePriceGold": 310,
+    "flavorText": "法系与治疗都在盯，狗团准备迎接飙价名场面。"
+  },
+  {
+    "id": "item_forever_flask_nature",
+    "name": "自然侵攻合剂",
+    "quality": "rare",
+    "slot": "消耗品",
+    "basePriceGold": 115,
+    "flavorText": "由死亡莲花与梦魇草炼制，喝一口相当于喝掉半天搬砖钱。"
+  },
+  {
+    "id": "item_888_tent_voucher",
+    "name": "豪华野外露营帐篷（888纪念款）",
+    "quality": "uncommon",
+    "slot": "玩具/营地",
+    "basePriceGold": 88,
+    "flavorText": "最多把休息条补到 20%，攒双倍速度只有旅店四分之一，但拍照很帅。"
+  },
+  {
+    "id": "item_tangleclaw_totem",
+    "name": "纠爪的四灵图腾",
+    "quality": "epic",
+    "slot": "圣物/饰品",
+    "basePriceGold": 480,
+    "flavorText": "长生寓 工具萨眼冒金光：“狗团！这玩意我憋了三周工资了，谁飙我跟谁急！”"
+  },
+  {
+    "id": "item_furbolg_stormbow",
+    "name": "熊怪风暴长弓",
+    "quality": "epic",
+    "slot": "远程弓",
+    "basePriceGold": 450,
+    "flavorText": "谈笑间箭歪擦了擦口水：“换上这把弓，我发誓再也不射歪引小怪了！”"
+  },
+  {
+    "id": "item_hyjal_thorn_crown",
+    "name": "荆棘议会翡翠王冠",
+    "quality": "epic",
+    "slot": "头部（T1+）",
+    "basePriceGold": 680,
+    "flavorText": "哼唧姐姐瞬间精神：“压力大戴着打奶、压力小戴着打鸟，狗团这个我要了！！”"
+  },
+  {
+    "id": "item_ashleaf_cyclone_blade",
+    "name": "贝林·灰叶的飓风战刃",
+    "quality": "legendary",
+    "slot": "主手武器",
+    "basePriceGold": 1200,
+    "flavorText": "海加尔峰终局翼极品，出货那一刻 YY 里连掉线的北多酚都诈尸上线了。"
+  },
+  {
+    "id": "item_undermine_real",
+    "name": "褪色的安德麦雷亚尔（代币袋）",
+    "quality": "rare",
+    "slot": "藏宝海湾代币",
+    "basePriceGold": 140,
+    "flavorText": "无限服救命减负币，拯救了无数被紫装黑手气哭的散人玩家。"
+  },
+  {
+    "id": "item_sonia_shadow_cloak",
+    "name": "暗影之谷渡鸦斗篷",
+    "quality": "epic",
+    "slot": "背部",
+    "basePriceGold": 540,
+    "flavorText": "附带一丝暗影余温，穿上去给大团挡箭帅气度+100%。"
+  },
+  {
+    "id": "item_ravenlock_warhorn",
+    "name": "拉文洛克的战角（外援信物）",
+    "quality": "epic",
+    "slot": "饰品 / 特殊信物",
+    "basePriceGold": 620,
+    "flavorText": "传说集齐T1任务链吹响此号角，可在隐藏老九乌姆布里诺斯面前召唤圣骑士外援！"
+  },
+  {
+    "id": "item_wild_king_t1_chest",
+    "name": "荒野之王的永恒T1胸甲兑换券",
+    "quality": "legendary",
+    "slot": "胸部（T1核心）",
+    "basePriceGold": 1500,
+    "itemLevelBonus": 7,
+    "flavorText": "海加尔峰之巅的终极战利品，一摸出来全YY瞬间静音三秒后直接炸锅！"
+  },
+  {
+    "id": "item_maofeng_fire_boots",
+    "name": "须弥火抗战靴",
+    "quality": "epic",
+    "slot": "脚部（火抗极品）",
+    "basePriceGold": 520,
+    "itemLevelBonus": 5,
+    "flavorText": "鞋底刻着一行小字：毛风看了直接走不动道，联盟部落同时刷屏！”"
+  },
+  {
+    "id": "item_umbrinoth_abyss_eye",
+    "name": "翁布里诺斯的深渊之眼",
+    "quality": "legendary",
+    "slot": "饰品（隐藏老九）",
+    "basePriceGold": 1380,
+    "itemLevelBonus": 7,
+    "flavorText": "深穴唯一未削弱隐藏首领的最高荣耀，全服拥有者屈指可数。"
+  },
+  {
+    "id": "item_umbrinoth_hellblade",
+    "name": "地狱火斩魔巨剑",
+    "quality": "epic",
+    "slot": "双手剑",
+    "basePriceGold": 640,
+    "itemLevelBonus": 5,
+    "flavorText": "二细 竞速狂直接拍桌：“狗团快起拍！拿到这把剑我下周把深穴干进 25 分钟！”"
+  },
+  {
+    "id": "item_nythus_branch",
+    "name": "塔德拉米尔的梦境枝干",
+    "quality": "legendary",
+    "slot": "法杖（橙杖前置）",
+    "basePriceGold": 1650,
+    "itemLevelBonus": 8,
+    "flavorText": "缚梦者尼苏斯清醒后亲手赠予的传说枝干，全团法系眼睛瞬间冒出橙光！"
+  },
+  {
+    "id": "item_nythus_emerald_ring",
+    "name": "缚梦者翡翠指环",
+    "quality": "epic",
+    "slot": "手指",
+    "basePriceGold": 580,
+    "itemLevelBonus": 5,
+    "flavorText": "戴上后仿佛回到了无梦之醒的 10 秒爆发期，回蓝与暴击双双拉满。"
+  },
+  {
+    "id": "item_onyxia_head",
+    "name": "奥妮克希亚的头颅",
+    "quality": "legendary",
+    "slot": "项链 / 主城挂龙头",
+    "basePriceGold": 1450,
+    "itemLevelBonus": 7,
+    "flavorText": "交回暴风城/奥格瑞玛瞬间触发全服屠龙者的咆哮！全服世界频道齐刷“老板大气”！"
+  },
+  {
+    "id": "item_onyxia_t1_helm",
+    "name": "黑龙公主的永恒T1头盔印记",
+    "quality": "epic",
+    "slot": "头部（T1核心）",
+    "basePriceGold": 760,
+    "itemLevelBonus": 5,
+    "flavorText": "需带回经典 5 人本净化方能穿戴，象征真正的无限服老兵。"
+  },
+  {
+    "id": "item_onyxia_hide_bag",
+    "name": "18格奥妮克希亚皮包",
+    "quality": "rare",
+    "slot": "容器（必出包）",
+    "basePriceGold": 260,
+    "itemLevelBonus": 2,
+    "flavorText": "哪怕装备全黑，只要摸出 18 格黑龙包，黑欢喜也能给你拍出 500G 的相声效果。"
+  },
+  {
+    "id": "item_spider_venom_ring",
+    "name": "恐网者毒牙指环",
+    "quality": "epic",
+    "slot": "手指（物理极品）",
+    "basePriceGold": 490,
+    "itemLevelBonus": 5,
+    "flavorText": "叶落与夜雨声贼烦同时盯上的攻强暴击戒指，风筝蜘蛛双子换来的血汗毕业装。"
+  },
+  {
+    "id": "item_khalith_silk_boots",
+    "name": "卡利斯蛛丝轻盈战靴",
+    "quality": "epic",
+    "slot": "脚部",
+    "basePriceGold": 440,
+    "itemLevelBonus": 4,
+    "flavorText": "穿上它风筝小蜘蛛快得像开了疾跑，再也不怕被毒雨追上屁股。"
+  },
+  {
+    "id": "item_well_infinite_orb",
+    "name": "悲伤之井永恒法力宝珠",
+    "quality": "epic",
+    "slot": "饰品（法系神器）",
+    "basePriceGold": 560,
+    "itemLevelBonus": 5,
+    "flavorText": "霸特眼睛发直：“带上这颗宝珠，我打一晚上本都不用喝大蓝了！”"
+  },
+  {
+    "id": "item_fungal_rot_staff",
+    "name": "真菌林腐化长杖",
+    "quality": "epic",
+    "slot": "双手法杖",
+    "basePriceGold": 520,
+    "itemLevelBonus": 5,
+    "flavorText": "法杖顶端冒着神秘翠绿孢子雾，棒半仙宣称挥舞它能提升毒奶命中率 200%。"
+  },
+  {
+    "id": "item_amethrax_crystal_shield",
+    "name": "阿梅斯拉克斯紫晶壁垒",
+    "quality": "epic",
+    "slot": "盾牌",
+    "basePriceGold": 540,
+    "itemLevelBonus": 5,
+    "flavorText": "由不稳定的深穴紫晶锻造，扛 1-2-1 水晶破坏者时连火星都冒着高贵紫光。"
+  },
+  {
+    "id": "item_amethrax_geode_wand",
+    "name": "晶簇脉冲魔杖",
+    "quality": "epic",
+    "slot": "远程魔杖",
+    "basePriceGold": 460,
+    "itemLevelBonus": 4,
+    "flavorText": "安霍尔爱不释手的小魔杖：“没蓝丢魔杖都能跳出紫字暴击！”"
+  },
+  {
+    "id": "item_songwood_timestop_cloak",
+    "name": "歌木的时间静止披风",
+    "quality": "epic",
+    "slot": "背部",
+    "basePriceGold": 580,
+    "itemLevelBonus": 5,
+    "flavorText": "歌木 10% 血量逃跑时慌忙遗落的奥术斗篷，穿上去似乎能多蹭 12 秒输出。"
+  },
+  {
+    "id": "item_songwood_arcane_band",
+    "name": "沃达纳尔奥术宝珠指环",
+    "quality": "epic",
+    "slot": "手指",
+    "basePriceGold": 520,
+    "itemLevelBonus": 5,
+    "flavorText": "纪念那些勇敢替全团挡下 4 层奥术宝珠的沙包英雄们。"
+  },
+  {
+    "id": "item_t1_gloves_token",
+    "name": "腐化的T1护手代币（需厄运西净化）",
+    "quality": "epic",
+    "slot": "手部（T1核心）",
+    "basePriceGold": 720,
+    "itemLevelBonus": 5,
+    "flavorText": "拉弗斯与达莉莎掉落的 T1 手套核心！带去厄运之槌西区击杀伊莫塔尔即可圣光净化升级！"
+  },
+  {
+    "id": "item_darlissa_velvet_whip",
+    "name": "达莉莎的魅惑丝鞭",
+    "quality": "legendary",
+    "slot": "饰品 / 副手",
+    "basePriceGold": 1180,
+    "itemLevelBonus": 7,
+    "flavorText": "沃达纳尔牢狱双子极品传说战利品，一摸出来 YY 里瞬间刷满“狗团快起拍！”"
+  },
+  {
+    "id": "item_bandalar_thorns_buckler",
+    "name": "班达拉尔翡翠荆棘盾",
+    "quality": "epic",
+    "slot": "盾牌",
+    "basePriceGold": 620,
+    "itemLevelBonus": 5,
+    "flavorText": "海加尔峰门神亲赐反伤巨盾，鬼退治与无敌同时喊出“狗团我先出 600G！”"
+  },
+  {
+    "id": "item_t1_shoulders_token",
+    "name": "腐化的T1护肩代币（需斯坦索姆净化）",
+    "quality": "epic",
+    "slot": "肩部（T1核心）",
+    "basePriceGold": 760,
+    "itemLevelBonus": 5,
+    "flavorText": "鬼影缠身的卡斯里斯掉落！带去斯坦索姆血色+亡灵区即可完成圣光净化升级！"
+  },
+  {
+    "id": "item_kathris_haunted_blade",
+    "name": "卡斯里斯哀嚎鬼刃",
+    "quality": "epic",
+    "slot": "单手剑",
+    "basePriceGold": 680,
+    "itemLevelBonus": 5,
+    "flavorText": "剑身缠绕着破碎之魂的幽蓝光晕，盗贼狂暴战眼红到直接开麦飙价。"
+  },
+  {
+    "id": "item_anara_lunar_prism",
+    "name": "阿娜拉的月蚀奇点棱镜",
+    "quality": "epic",
+    "slot": "饰品（法系极品）",
+    "basePriceGold": 740,
+    "itemLevelBonus": 6,
+    "flavorText": "凝结了南麓峰月蚀之力的法系毕业饰品，法术暴击瞬间宛如星落倾泻。"
+  },
+  {
+    "id": "item_t1_boots_token",
+    "name": "腐化的T1战靴代币（需通灵学院净化）",
+    "quality": "epic",
+    "slot": "脚部（T1核心）",
+    "basePriceGold": 740,
+    "itemLevelBonus": 5,
+    "flavorText": "追踪者静风掉落！带去通灵学院找莱斯·霜语与院长加丁即可完成冰霜之路净化！"
+  },
+  {
+    "id": "item_stillwind_cliff_bow",
+    "name": "静风的呼嚎悬崖长弓",
+    "quality": "legendary",
+    "slot": "远程长弓",
+    "basePriceGold": 1320,
+    "itemLevelBonus": 7,
+    "flavorText": "全服猎人梦寐以求的传说长弓！谈笑间箭歪当场立誓：“拿到这把弓我再也不射歪！”"
+  },
+  {
+    "id": "item_gloom_mist_ring",
+    "name": "迷雾湖泊潜伏者指环",
+    "quality": "epic",
+    "slot": "手指",
+    "basePriceGold": 640,
+    "itemLevelBonus": 5,
+    "flavorText": "据说戴上后在 25 码浓雾里找小怪准得像装了人体雷达。"
+  },
+  {
+    "id": "item_gharalis_elune_pearl",
+    "name": "艾露恩沉没珍珠（深渊饰品）",
+    "quality": "epic",
+    "slot": "饰品",
+    "basePriceGold": 680,
+    "itemLevelBonus": 5,
+    "flavorText": "全团潜水摸上来的圣物珍珠，佩戴后仿佛永远不会跳进滚烫沸水池。"
+  },
+  {
+    "id": "item_decay_fungal_robe",
+    "name": "翠绿迷宫腐朽法袍（法系命中极品）",
+    "quality": "epic",
+    "slot": "胸部",
+    "basePriceGold": 750,
+    "itemLevelBonus": 6,
+    "flavorText": "海山法系抢破头的命中毕业散件，安霍尔和棒半仙当场在麦里抢到声嘶力竭！"
+  },
+  {
+    "id": "item_timelost_chronoblade",
+    "name": "迷时军团·瓦洛里安时光战刃",
+    "quality": "legendary",
+    "slot": "单手剑",
+    "basePriceGold": 1360,
+    "itemLevelBonus": 7,
+    "flavorText": "连破三位指挥官才肯掉落的时空双刃，夜雨声贼烦与叶落同时喊出“狗团直接 1000 起！”"
+  },
+  {
+    "id": "item_sylvestris_storm_quiver",
+    "name": "风暴怨灵雷电羽翼披风",
+    "quality": "epic",
+    "slot": "背部",
+    "basePriceGold": 690,
+    "itemLevelBonus": 5,
+    "flavorText": "缠绕着角鹰兽闪电光环的极品披风，11 码分散走位拉风程度拉满。"
+  },
+  {
+    "id": "item_alaro_crystal_mace",
+    "name": "白熊阿拉罗的晶化圣锤",
+    "quality": "epic",
+    "slot": "单手锤（治疗极品）",
+    "basePriceGold": 720,
+    "itemLevelBonus": 6,
+    "flavorText": "被全团一口口奶满脱困的友善白熊亲赠圣锤，锤头散发温暖翡翠微光。"
+  },
+  {
+    "id": "item_d5_cruel_barb",
+    "name": "残酷倒钩（死亡矿井经典单手剑）",
+    "quality": "rare",
+    "slot": "单手剑",
+    "basePriceGold": 35,
+    "itemLevelBonus": 3,
+    "flavorText": "范克里夫的成名弯刀，无数萌新盗贼与战士拿到手能兴奋一整个通宵。"
+  },
+  {
+    "id": "item_d5_defias_armor",
+    "name": "涂黑的迪菲亚护甲",
+    "quality": "rare",
+    "slot": "胸甲",
+    "basePriceGold": 30,
+    "itemLevelBonus": 3,
+    "flavorText": "迪菲亚兄弟会的经典套装胸甲，虽然装等不高却是草创小队的排面象征。"
+  },
+  {
+    "id": "item_d5_hypnotic_blade",
+    "name": "催眠之刃与怀特迈恩的礼帽",
+    "quality": "rare",
+    "slot": "法系套装",
+    "basePriceGold": 45,
+    "itemLevelBonus": 4,
+    "flavorText": "血色修道院大教堂镇馆之宝，法系和治疗戴上白帽子回头率百分之百。"
+  },
+  {
+    "id": "item_d5_scarlet_tabard",
+    "name": "血色十字军圣光护盾",
+    "quality": "rare",
+    "slot": "盾牌",
+    "basePriceGold": 42,
+    "itemLevelBonus": 4,
+    "flavorText": "刻满血色火焰纹章的坚固塔盾，刚满级绿装防战梦寐以求的第一块硬盾。"
+  },
+  {
+    "id": "item_d5_baron_blade",
+    "name": "瑞文戴尔男爵的符文剑",
+    "quality": "epic",
+    "slot": "双手剑",
+    "basePriceGold": 85,
+    "itemLevelBonus": 5,
+    "flavorText": "斯坦索姆尾王极低掉率的史诗符文巨剑，谁摸到谁就是今晚酒馆大明星！"
+  },
+  {
+    "id": "item_d5_baron_cloak",
+    "name": "天灾男爵披风与治疗法链",
+    "quality": "rare",
+    "slot": "披风/项链",
+    "basePriceGold": 55,
+    "itemLevelBonus": 4,
+    "flavorText": "45 分钟极限冲锋斯坦索姆的战利品，还附带一缕刷不到骷髅马的淡淡哀伤。"
+  },
+  {
+    "id": "item_d5_drakkisath_shield",
+    "name": "龙人之盾（黑上毕业防盾）",
+    "quality": "rare",
+    "slot": "盾牌",
+    "basePriceGold": 75,
+    "itemLevelBonus": 5,
+    "flavorText": "迈入 10 人深穴前坦克最稳妥的敲门砖，抗住达基萨斯烈焰吐息的荣耀见证。"
+  },
+  {
+    "id": "item_d5_felstriker_box",
+    "name": "黑石恶魔之击 & 雷德双刀礼盒",
+    "quality": "epic",
+    "slot": "武器礼盒",
+    "basePriceGold": 110,
+    "itemLevelBonus": 6,
+    "flavorText": "黑石塔上层传说级红光毕业武器，摸出来的那一秒 YY 麦差点被吼爆！"
+  }
+]

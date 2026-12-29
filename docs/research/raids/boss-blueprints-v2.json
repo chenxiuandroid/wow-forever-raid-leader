@@ -1,0 +1,867 @@
+{
+  "schemaVersion": "2.1-forensic-blueprint",
+  "game": "World of Warcraft: Forever (魔兽世界：无限)",
+  "verifiedDate": "2026-12-29",
+  "verificationRounds": 2,
+  "hotfixBaseline": "2026-12-10 Launch + 2026-12-11 / 12-16 / 12-17~18 / Late-Dec Hotfixes",
+  "totalBosses": 23,
+  "raids": [
+    {
+      "id": "raid_barrow_deeps",
+      "cnName": "深穴",
+      "enName": "The Barrow Deeps",
+      "size": 10,
+      "bossCount": 9,
+      "attunement": "前5首领无门槛直接进本；后3首领(沃达纳尔牢狱)需全团至少1人持有【守望者胸针】(5碎片合成+守望者声望尊敬+奥金锭x2+强效不灭精华x1+精致花丝饰物)；隐藏老9需击败老8后对索尼娅尸体施放复活术开启绿光密道。",
+      "entrances": ["冬泉谷 (49.8, 47.2)", "海加尔山 (70.1, 62.0)", "黑喉要塞内部连通 (Lv55-60新5人本)"]
+    },
+    {
+      "id": "raid_hyjal_summit",
+      "cnName": "海加尔峰",
+      "enName": "Hyjal Summit",
+      "size": 20,
+      "bossCount": 13,
+      "attunement": "无开门要求(60级直入)；击败1号门神班达拉尔后，左/中/右三条支路共9王可自由选序清理，全清后解锁终局翼3王。",
+      "entrances": ["海加尔山诺达希尔山脚"]
+    },
+    {
+      "id": "raid_onyxias_lair",
+      "cnName": "奥妮克希亚的巢穴",
+      "enName": "Onyxia's Lair",
+      "size": 40,
+      "bossCount": 1,
+      "attunement": "全团40人每人背包中必须持有【龙火护符】(Drakefire Amulet，不能存银行，不强制装备)。",
+      "entrances": ["尘泥沼泽巨龙沼泽"]
+    }
+  ],
+  "bosses": [
+    {
+      "code": "BD-01",
+      "id": "boss_bd_01_chillhowl",
+      "cnName": "寒嚎",
+      "enName": "Chillhowl",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "外区·微光洞窟 (冬泉谷入口)",
+      "unlockRequirement": "无",
+      "startHpPct": 100,
+      "hpEstimate": "750k-850k (post-nerf)",
+      "enrageRule": "软狂暴：永久严寒叠层(+2%/层不可清除) + 永久冰面压缩场地",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "2-3", "dps": "5-6" },
+      "requiredPrimitives": ["P05", "P06", "P10"],
+      "phases": [
+        { "id": "p1", "name": "冰窟循环", "trigger": "100% -> 0%", "summary": "边缘拉怪、全团5-8码分散、每10s白霜猛击(~2,187/+2%永久严寒，8-10层换T)、每60s寒冷风暴10s吸人→第11s 20码暴怒打击留冰面并沿墙拖走30-50码" }
+      ],
+      "entities": [
+        { "id": "ent_chillhowl", "cnName": "寒嚎", "enName": "Chillhowl", "role": "main_boss" }
+      ],
+      "abilities": [
+        { "id": "rime_slam", "cnName": "白霜猛击 & 严寒", "enName": "Rime Slam & Bitter Cold", "intervalSec": 10, "castSec": 1.0, "baseDamageEstimate": 2187, "school": "frost", "dispel": "none", "command": "CALL_TAUNT_SWAP", "detail": "1s读条对主T造成~2,187冰伤，并叠永久不可清除/不可免疫消掉的严寒(+2%后续白霜伤/层)；8-10层(极限15层)换T" },
+        { "id": "stalagmite_upheaval", "cnName": "石笋隆起", "enName": "Stalagmite Upheaval", "baseDamageEstimate": 1125, "school": "frost", "radiusYd": 5, "dispel": "none", "command": "CALL_SPREAD_MARK", "detail": "随机点名脚下爆冰刺5码内~1,125冰伤；全团保持5-8码分散" },
+        { "id": "snowlder_toss", "cnName": "雪球投掷", "enName": "Snowlder Toss", "castSec": 1.5, "baseDamageEstimate": 2968, "school": "frost", "radiusYd": 5, "dispel": "none", "command": "CALL_SPREAD_MARK", "detail": "1.5s施法点名非近战远程投巨型雪球，落地5码~2,968冰伤+击退；看地上阴影横向平移躲开" },
+        { "id": "frigid_squall", "cnName": "寒冷风暴 + 暴风雪", "enName": "Frigid Squall + Blizzard", "intervalSec": 60, "channelSec": 10, "school": "frost", "dispel": "none", "command": "CALL_DEFENSIVE", "detail": "10秒引导强拉全团向脚下靠拢+暴风雪AOE；全员背对Boss持续外跑" },
+        { "id": "furious_smash", "cnName": "暴怒打击 & 积雪", "enName": "Furious Smash & Snowdrift", "trigger": "寒冷风暴结束瞬间(第11s)", "school": "frost", "radiusYd": 20, "dispel": "none", "command": "CALL_TAUNT_SWAP", "detail": "20码内致命重击并留永久减速掉血冰面；全员(含T)须跑出20码，随后沿墙拖走30-50码并副T秒嘲接白霜" }
+      ],
+      "wipeTriggers": ["主T严寒高层未换T猝死", "寒冷风暴未跑出20码被暴怒打击团灭", "人群扎堆吃石笋/雪球连坐", "吸人结束后未换T吃双冰刺+白霜连招"],
+      "hotfixNotes": ["12/11 血量-20%、暴风雪-10%、修复石笋单次双重命中Bug", "12/16 血量再-14%、近战-10%"],
+      "notableLoot": ["腐化的寒嚎碎片 (胸针任务)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-02",
+      "id": "boss_bd_02_tangleclaw",
+      "cnName": "长者纠爪",
+      "enName": "Elder Tangleclaw",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "外区",
+      "unlockRequirement": "无",
+      "startHpPct": 100,
+      "hpEstimate": "750k-850k (post-nerf); 图腾各~19,500 HP; 水牢气泡~3,500 HP",
+      "enrageRule": "30%血量触发【图腾复苏】四图腾齐出软狂暴",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": "1-2 (可单坦)", "healers": "2-3", "dps": "5-7" },
+      "requiredPrimitives": ["P01", "P03"],
+      "phases": [
+        { "id": "p1", "name": "双图腾循环", "trigger": "100% -> 31%", "summary": "每14s闪电链5码分散；0:15起每45s刷4选2图腾(~19.5k血，免疫AOE/DoT/流血须直伤单点)，30%前须清干净旧火/风图腾" },
+        { "id": "p2", "name": "图腾复苏", "trigger": "hp_below_pct: 30", "summary": "立刻同时召唤全部4根图腾，且场上任何残留旧图腾瞬间回满100%血！开全爆发按火>水牢/风/水>土清理后RUSH" }
+      ],
+      "entities": [
+        { "id": "ent_tangleclaw", "cnName": "长者纠爪", "enName": "Elder Tangleclaw", "role": "main_boss" },
+        { "id": "ent_fire_totem", "cnName": "火图腾", "enName": "Fire Totem", "role": "add_totem", "hpEstimate": 19500, "tags": ["aoeAndDotImmune", "priority1"] },
+        { "id": "ent_water_totem", "cnName": "水图腾", "enName": "Water Totem", "role": "add_totem", "hpEstimate": 19500, "tags": ["aoeAndDotImmune"] },
+        { "id": "ent_water_bubble", "cnName": "碾压水牢气泡", "enName": "Crushing Waters Bubble", "role": "add_prison", "hpEstimate": 3500, "tags": ["freePlayerOnDeath", "notFreedByTotemDeath"] },
+        { "id": "ent_wind_totem", "cnName": "风图腾", "enName": "Wind Totem", "role": "add_totem", "hpEstimate": 19500, "tags": ["aoeAndDotImmune"] },
+        { "id": "ent_earth_totem", "cnName": "土图腾", "enName": "Earth Totem", "role": "add_totem", "hpEstimate": 19500, "tags": ["aoeAndDotImmune", "despawnChildrenOnDeath"] },
+        { "id": "ent_raging_rumbler", "cnName": "狂暴土元素", "enName": "Raging Rumbler", "role": "add_mob", "tags": ["slowable", "despawnWhenParentDies"] }
+      ],
+      "abilities": [
+        { "id": "chain_lightning", "cnName": "闪电链", "enName": "Chain Lightning", "intervalSec": 14, "castSec": 3.0, "school": "nature", "targetCount": 5, "radiusYd": 5, "command": "CALL_SPREAD_MARK", "detail": "3秒读条每14秒释放，弹跳最多5人；远程治疗全程5码以上分散" },
+        { "id": "fire_totem", "cnName": "火图腾 (烈焰新星)", "enName": "Fire Totem (Flame Nova / Kindling Flame)", "firstTriggerSec": 15, "intervalSec": 45, "school": "fire", "command": "CALL_INTERRUPT_FOCUS", "detail": "~19.5k血免疫AOE/DoT/流血；全团火焰AOE每跳叠+20%增伤，第1优先纯直伤秒杀" },
+        { "id": "water_totem", "cnName": "水图腾 (碾压水牢)", "enName": "Water Totem (Crushing Waters)", "school": "nature", "command": "CALL_INTERRUPT_FOCUS", "detail": "关押随机玩家进~3.5k血气泡每1.5s跳自然伤；打掉水图腾不会释放气泡！须单点打破气泡救人再拆图腾" },
+        { "id": "wind_totem", "cnName": "风图腾 (狂暴突袭)", "enName": "Wind Totem (Furious Assault)", "school": "physical", "command": "CALL_DEFENSIVE", "detail": "Boss每次平砍+10%攻速叠加，火+风组合时坦克须开大减伤" },
+        { "id": "earth_totem", "cnName": "土图腾 (土元素潮)", "enName": "Earth Totem (Raging Rumblers)", "school": "physical", "command": "CALL_KITE_CONTROL", "detail": "初始刷4只并续刷土元素，控住不管直接直伤拆掉土图腾小怪全灭" },
+        { "id": "totemic_resurgence", "cnName": "图腾复苏", "enName": "Totemic Resurgence", "trigger": "30% HP", "school": "mixed", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "四图腾全出并回满旧图腾血量，预留嗜血与全部大招度过" }
+      ],
+      "wipeTriggers": ["火图腾未及时纯直伤秒掉叠层炸团", "误以为打掉水图腾能救人导致治疗憋死水牢", "带残血旧图腾进30%导致满血双火/风崩盘", "站堆吃5连闪电链"],
+      "hotfixNotes": ["12/11 本体、四图腾及水牢血量-20%", "12/16 血量再-10%、近战-20%"],
+      "notableLoot": ["腐化的纠爪碎片 (胸针任务)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-03",
+      "id": "boss_bd_03_khalith_arrax",
+      "cnName": "恐网者卡利斯 & 织巢者阿拉克斯",
+      "enName": "Khalith the Dreadspinner & Broodweaver Arrax",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "外区 (孢子蜘蛛洞)",
+      "unlockRequirement": "无",
+      "startHpPct": 100,
+      "hpEstimate": "800k-950k 合计 (独立血条，阿拉克斯血量显著更高)",
+      "enrageRule": "5分钟硬狂暴(+150%攻速) + 任一死后约10秒存活者狂暴灭团",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 1, "healers": 2, "dps": 7 },
+      "requiredPrimitives": ["P02", "P03", "P05", "P07", "P11"],
+      "phases": [
+        { "id": "p1", "name": "双蛛平血风筝战 (5分钟硬狂暴)", "trigger": "100% -> 0%", "summary": "大蜘蛛站中主攻、小蜘蛛全程减速绕大蜘蛛风筝顺劈，修血同步击杀" }
+      ],
+      "entities": [
+        { "id": "ent_arrax", "cnName": "织巢者阿拉克斯", "enName": "Broodweaver Arrax", "role": "main_boss", "tags": ["separateHp", "linkedBerserk10s", "hardBerserk300s", "stationary"] },
+        { "id": "ent_khalith", "cnName": "恐网者卡利斯", "enName": "Khalith the Dreadspinner", "role": "main_boss", "tags": ["separateHp", "linkedBerserk10s", "untankable", "ccImmuneExceptSlow"] },
+        { "id": "ent_coiled_gallows", "cnName": "束缚之网", "enName": "Coiled Gallows", "role": "add_prison", "tags": ["freePlayerOnDeath"] }
+      ],
+      "abilities": [
+        { "id": "dreadful_pierce", "cnName": "恐怖穿刺", "enName": "Dreadful Pierce", "sourceEntityId": "ent_arrax", "intervalSec": 15, "castSec": 2.0, "school": "physical", "command": "CALL_DEFENSIVE", "detail": "2秒读条每15秒对主T巨额物理死刑(3500+可招闪)，须覆盖主动减伤" },
+        { "id": "ruinous_blight", "cnName": "毁灭凋零 (毒雨)", "enName": "Ruinous Blight", "sourceEntityId": "ent_arrax", "school": "nature", "dispel": "poison", "command": "CALL_DISPEL_CLEANSE", "detail": "不可躲全团自然AOE爆发+15秒毒DoT(每3s跳)，群抬+清毒图腾/驱毒" },
+        { "id": "fixate_kite", "cnName": "凝视追击", "enName": "Fixate", "sourceEntityId": "ent_khalith", "intervalSec": 19, "school": "physical", "command": "CALL_KITE_CONTROL", "detail": "无仇恨不可嘲讽，每18-20秒凝视随机目标；100%保持减速(断筋/致残/冰震/地缚/震荡)绕大蜘蛛紧凑画圈风筝，勿踩场边减速蛛网" },
+        { "id": "coiled_gallows", "cnName": "束缚之网", "enName": "Coiled Gallows", "sourceEntityId": "ent_khalith", "school": "physical", "command": "CALL_INTERRUPT_FOCUS", "detail": "小蜘蛛追上凝视者后将其捆进蛛网定身，附近DPS立刻转火打爆蛛网救人" }
+      ],
+      "wipeTriggers": ["超过5分钟硬狂暴", "单边打死一只引发另一只10秒狂暴", "小蜘蛛断减速追上点名者连环捆人", "穿刺与毒雨重叠秒单坦"],
+      "hotfixNotes": ["12/11 两王血量各-10%、毁灭凋零初始伤害-10%", "12/16 两王血量再各-10%"],
+      "notableLoot": ["腐化的恐网碎片 (胸针任务)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-04",
+      "id": "boss_bd_04_well_of_sorrow",
+      "cnName": "悲伤之井",
+      "enName": "The Well of Sorrow",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "外区·真菌林 (海加尔山入口直达)",
+      "unlockRequirement": "无",
+      "startHpPct": 100,
+      "hpEstimate": "800k-1.2M (post-nerf)",
+      "enrageRule": "5分钟硬狂暴 (12/16热修由4分钟延长+60秒)",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 1, "healers": 2, "dps": 7 },
+      "requiredPrimitives": ["P03", "P06", "P14"],
+      "phases": [
+        { "id": "p1", "name": "5分钟极限急速竞速", "trigger": "100% -> 0%", "summary": "站桩水元素；借力量过载无限蓝+3%/层急速贪爆发，叠18-25层踩杀泪滴留下的绿水消层，近战不可放空" }
+      ],
+      "entities": [
+        { "id": "ent_well", "cnName": "悲伤之井", "enName": "The Well of Sorrow", "role": "main_boss", "tags": ["stationary"] },
+        { "id": "ent_corrupted_tear", "cnName": "腐化之泪", "enName": "Corrupted Tear", "role": "add_mob", "tags": ["dropsCleansePoolOnDeath"] }
+      ],
+      "abilities": [
+        { "id": "power_overwhelming", "cnName": "力量过载", "enName": "Power Overwhelming", "intervalSec": 30, "targetCount": 3, "radiusYd": 8, "school": "frost", "command": "CALL_SOAK_OR_BAIT", "detail": "每30s点名3人：0资源消耗 + 每3秒叠+3%急速，同时对自己及8码队友脉冲递增冰伤；8码分散叠至18-25层踩绿水消层" },
+        { "id": "summon_tears", "cnName": "召唤腐化之泪 & 邪能绿池", "enName": "Summon Corrupted Tears & Fel Drenched", "intervalSec": 35, "school": "nature", "command": "CALL_INTERRUPT_FOCUS", "detail": "每30-40秒刷3只小软扑治疗；坦克拉住略微错开击杀，每只死留1滩绿水(踩之清力量过载并消耗池子)" },
+        { "id": "merciless_flood", "cnName": "无情洪流", "enName": "Merciless Flood", "castSec": 2.0, "school": "frost", "command": "CALL_DEFENSIVE", "detail": "2秒读条全团高额冰霜AOE" },
+        { "id": "hydraulic_press", "cnName": "水压重击", "enName": "Hydraulic Press", "intervalSec": 18, "castSec": 0, "school": "frost", "command": "CALL_DEFENSIVE", "detail": "约每18s瞬发对单坦中高额冰霜重击" },
+        { "id": "violent_swell", "cnName": "狂暴涌浪", "enName": "Violent Swell", "trigger": "近战范围无人", "school": "frost", "command": "CALL_TAUNT_SWAP", "detail": "近战无人立刻全团重创；全程保持至少1人贴身" }
+      ],
+      "wipeTriggers": ["超过5分钟硬狂暴", "力量过载贪过头不消层或8码炸人群", "3只小软叠死同一点被1人踩光绿水", "近战全跑去踩水导致近战位空触发狂暴涌浪"],
+      "hotfixNotes": ["12/11 血量/力量过载每层伤/泪滴血量均-20%", "12/16 狂暴时间延长60秒至5分钟"],
+      "notableLoot": ["腐化的悲伤碎片 (胸针任务)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-05",
+      "id": "boss_bd_05_amethrax",
+      "cnName": "阿梅斯拉克斯",
+      "enName": "Amethrax",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "外区·水晶洞",
+      "unlockRequirement": "无",
+      "startHpPct": 100,
+      "hpEstimate": "850k-1M (post-nerf)",
+      "enrageRule": "软狂暴：永久【不稳定的紫水晶】逐渐填满整个洞穴",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": 2, "dps": 6 },
+      "requiredPrimitives": ["P05", "P06"],
+      "phases": [
+        { "id": "p1", "name": "60秒固定循环", "trigger": "100% -> 0%", "summary": "2x晶簇脉冲 -> 紫水晶调谐(种大晶) -> 3x水晶破坏者(背墙1-2-1换T·15s易伤) -> 紫水晶喷发(种大晶) -> 沿外墙顺时针平移" }
+      ],
+      "entities": [
+        { "id": "ent_amethrax", "cnName": "阿梅斯拉克斯", "enName": "Amethrax", "role": "main_boss" }
+      ],
+      "abilities": [
+        { "id": "geode_pulse", "cnName": "晶簇脉冲 (x2)", "enName": "Geode Pulse", "intervalSec": 60, "school": "arcane", "command": "CALL_DEFENSIVE", "detail": "每60s循环连放2次全屏奥术AOE+5秒DoT，占全战过半治疗量" },
+        { "id": "amethyst_spawn", "cnName": "紫水晶调谐 / 喷发", "enName": "Amethyst Attunement & Expulsion", "intervalSec": 30, "school": "arcane", "leavesGroundZone": "unstable_amethyst", "command": "CALL_SPREAD_MARK", "detail": "在Boss脚下生成永久不消失的高伤奥术大水晶；坦克沿外墙顺时针带位，大团内圈同步平移" },
+        { "id": "crystal_breaker", "cnName": "水晶破坏者 (3连击)", "enName": "Crystal Breaker", "intervalSec": 60, "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "正面锥形3连拳：击飞+清仇恨+持续15s锯齿创伤(+50%易伤/层)；坦克背紧贴外墙严格1-2-1换T(第3拳开盾墙)，非坦严禁站正面" }
+      ],
+      "wipeTriggers": ["坦克未背贴外墙被击飞甩头秒大团", "未执行1-2-1换T被2层锯齿创伤秒杀或清仇恨OT", "带位浪费空间导致紫水晶铺满场地"],
+      "hotfixNotes": ["12/11 晶簇脉冲伤害-10%", "12/16 血量与近战伤害均-20%"],
+      "notableLoot": ["腐化的阿梅斯拉克斯碎片 (胸针任务)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-06",
+      "id": "boss_bd_06_dellynar",
+      "cnName": "德利纳尔·歌木",
+      "enName": "Del'lynar Songwood",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "沃达纳尔牢狱 (内层)",
+      "unlockRequirement": "守望者胸针开门",
+      "startHpPct": 100,
+      "hpEstimate": "900k-1.1M (post-nerf)",
+      "enrageRule": "流程执行检测",
+      "victoryCondition": { "type": "boss_hp_below_pct", "pct": 10, "endQuote": "时间停止(全团昏迷12秒) → Boss开传送门逃跑即判胜利" },
+      "recommendedComp": { "tanks": 2, "healers": 2, "dps": 6 },
+      "requiredPrimitives": ["P01", "P04", "P06", "P09", "P10"],
+      "phases": [
+        { "id": "p1", "name": "奥术牢狱循环", "trigger": "100% -> 10%", "summary": "起手门口抱团引4镜像 -> 成对间隔22s奥术宝珠分左右2组轮挡并换T -> 0:27起每60s符文风暴 -> 每55-61s无情推进集体换墙" },
+        { "id": "p2", "name": "时间停止收尾", "trigger": "hp_below_pct: 10 (7%-10%)", "summary": "压进10%前治疗先刷满血，全团昏迷12秒后Boss逃离胜利" }
+      ],
+      "entities": [
+        { "id": "ent_dellynar", "cnName": "德利纳尔·歌木", "enName": "Del'lynar Songwood", "role": "main_boss" },
+        { "id": "ent_arcane_image", "cnName": "奥术镜像 (x4)", "enName": "Arcane Images", "role": "hazard_invulnerable", "tags": ["unkillable", "pulse8yd"] }
+      ],
+      "abilities": [
+        { "id": "arcane_orb", "cnName": "奥术宝珠 (4层充能)", "enName": "Arcane Orb", "intervalSec": 22, "castSec": 3.5, "school": "arcane", "command": "CALL_SOAK_OR_BAIT", "detail": "成对间隔~22s射向主T的4层充能球；每穿透1人消1层并给30s奥术易伤(+500%伤)，剩余层数砸T炸全团；左右2组各3-4人轮吃+副T秒嘲转向" },
+        { "id": "arcane_cascade", "cnName": "奥术镜像 (奥术瀑流)", "enName": "Arcane Images (Arcane Cascade)", "radiusYd": 8, "school": "arcane", "command": "CALL_SPREAD_MARK", "detail": "4个无敌幻影闪现至玩家脚下8码奥术脉冲；禁转火，全程离镜像>8码" },
+        { "id": "runic_tempest", "cnName": "符文风暴", "enName": "Runic Tempest / Storm", "firstTriggerSec": 27, "intervalSec": 60, "radiusYd": 5, "school": "arcane", "command": "CALL_SPREAD_MARK", "detail": "0:27起每60s点名1人持续12秒5码奥术AOE；立刻跑出人群5码外单站" },
+        { "id": "inexorable_advance", "cnName": "无情推进", "enName": "Inexorable Advance", "intervalSec": 58, "radiusYd": 10, "school": "arcane", "command": "CALL_SPREAD_MARK", "detail": "每55-61s(每2球)瞬移至一面墙后横扫全场(路径10码秒杀+留6s溢出法力池)；中场看落点后全团跑去正对面远墙" },
+        { "id": "time_stop", "cnName": "时间停止", "enName": "Time Stop", "trigger": "7%-10% HP", "school": "arcane", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "昏迷全团12秒后逃跑判胜；10%前抬满团血防跳死" }
+      ],
+      "wipeTriggers": ["宝珠未吃满4层炸团", "带30s易伤者连吃两球被500%秒杀", "无情推进未换墙被横扫全灭"],
+      "hotfixNotes": ["12/16 血量-20%", "12/17 修复击杀成就计数Bug"],
+      "notableLoot": ["深穴内层紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-07",
+      "id": "boss_bd_07_ravus_darlissa",
+      "cnName": "拉弗斯与达莉莎",
+      "enName": "Ravus and Darlissa",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "沃达纳尔牢狱 (内层)",
+      "unlockRequirement": "守望者胸针开门",
+      "startHpPct": 100,
+      "hpEstimate": "900k-1.1M (双王共享血量)",
+      "enrageRule": "双王间距<30码 / 被魅惑者入15码触发【为爱痴狂】(+50%攻速/+300%物理伤) / 崇拜者与信徒(Reverer/Devotee)积满独立狂暴",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "2-3", "dps": "5-6" },
+      "requiredPrimitives": ["P02", "P05", "P06", "P11", "P12"],
+      "phases": [
+        { "id": "p1", "name": "双魅魔分离战", "trigger": "100% -> 0%", "summary": "2T分拉后角隔30-40码；专人卡最远吃各自魅惑；控住+直伤压到50%解控(严禁DoT)；华丽退场放边墙" }
+      ],
+      "entities": [
+        { "id": "ent_ravus", "cnName": "拉弗斯", "enName": "Ravus", "role": "main_boss", "tags": ["sharedHp", "minSeparation30yd", "revererCounter"] },
+        { "id": "ent_darlissa", "cnName": "达莉莎", "enName": "Darlissa", "role": "main_boss", "tags": ["sharedHp", "minSeparation30yd", "devoteeCounter"] }
+      ],
+      "abilities": [
+        { "id": "ravish", "cnName": "蹂躏", "enName": "Ravish", "intervalSec": 13, "castSec": 2.0, "school": "physical", "command": "CALL_DEFENSIVE", "detail": "每13秒2秒读条对各自当前坦巨额物理重击，双坦错峰覆盖外减与大加" },
+        { "id": "passion_nova", "cnName": "热情新星", "enName": "Passion Nova", "intervalSec": 20, "castSec": 2.0, "radiusYd": 30, "school": "shadow", "command": "CALL_SPREAD_MARK", "detail": "每20秒30码暗影脉冲；严禁站在双王中间重叠区吃双份" },
+        { "id": "out_with_a_bang", "cnName": "华丽退场 & 邪恶排泄", "enName": "Out With a Bang & Wicked Discharge", "firstTriggerSec": 15, "intervalSec": 30, "radiusYd": 15, "school": "shadow", "leavesGroundZone": "wicked_discharge", "command": "CALL_SPREAD_MARK", "detail": "0:15起每30s点名6秒Debuff，到期15码暗影爆炸并留永久暗影池；立刻跑去墙边整齐排放" },
+        { "id": "primal_attraction", "cnName": "原始吸引 (魅惑) & 心碎 / 崇拜者计数", "enName": "Primal Attraction, Heartbreak, Reverer/Devotee", "firstTriggerSec": 25, "intervalSec": 40, "school": "shadow", "command": "CALL_KITE_CONTROL", "detail": "0:25起每40s各自魅惑最远玩家走向自己(入15码心碎即死+Boss+300%狂暴，失败累积Reverer/Devotee触发独立狂暴)；卡最远沙包引诱，瞬间控+单体直伤压至<50%解控(禁DoT)，解控立刻停手抬满" }
+      ],
+      "wipeTriggers": ["双王靠近<30码触发为爱痴狂", "被魅惑者走入15码引发心碎+狂暴", "崇拜者/信徒计数积满狂暴", "给魅惑队友上DoT导致解控后跳死"],
+      "hotfixNotes": ["开荒初期微调近战与技能数值"],
+      "notableLoot": ["T1 手套代币 (需厄运西击杀伊莫塔尔净化)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-08",
+      "id": "boss_bd_08_sonya",
+      "cnName": "索尼娅·暗影之谷",
+      "enName": "Sonya Darkhallow",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "沃达纳尔牢狱 (常规尾王)",
+      "unlockRequirement": "守望者胸针开门",
+      "startHpPct": 100,
+      "hpEstimate": "本体~640k (初版~800k, -20%); 复仇化身~184k (初版~230k, -20%)",
+      "enrageRule": "75/50/25%三黑夜 + 20% P3复仇化身双压力检查",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "2-3", "dps": "5-6 (强推萨满根基+骑士保护)" },
+      "requiredPrimitives": ["P01", "P03", "P05", "P06", "P12", "P13"],
+      "phases": [
+        { "id": "p1_light", "name": "白天阶段", "trigger": "100%-75% / 间歇", "summary": "T背贴墙防踢飞、每~20s暗影飞刀换T或萨满根基吸收、远程10码分散防刀扇" },
+        { "id": "p2_dark", "name": "黑夜阶段 (22s)", "trigger": "hp_below_pct: 75 / 50 / 25", "summary": "全团抱T顺/逆时针集体移动躲紫陷阱与暗影波；1轮1道/2轮+2道渡鸦激光卡柱子风筝" },
+        { "id": "p3_avatar", "name": "复仇化身阶段", "trigger": "hp_below_pct: 20 (第3黑夜后)", "summary": "本体99%减伤、全团秒转化身(~184k血，周期3s法术斗篷法反须法系停手)+抗每5s无敌复仇之魂暗影球；杀化身昏迷索尼娅10秒RUSH" }
+      ],
+      "entities": [
+        { "id": "ent_sonya", "cnName": "索尼娅·暗影之谷", "enName": "Sonya Darkhallow", "role": "main_boss", "hpEstimate": 640000 },
+        { "id": "ent_avatar", "cnName": "复仇化身", "enName": "Avatar of Vengeance", "role": "add_elite", "hpEstimate": 184000, "tags": ["grantsBoss99DR", "spellMantle3s", "stunsBoss10sOnDeath"] },
+        { "id": "ent_spirit", "cnName": "复仇之魂", "enName": "Spirits of Vengeance", "role": "hazard_invulnerable", "tags": ["unkillable", "spawnEvery5s", "despawnWhenAvatarDies"] }
+      ],
+      "abilities": [
+        { "id": "kick_shadow_strike", "cnName": "强力踢击 → 暗影飞刀", "enName": "Forceful Kick -> Shadow Strike", "intervalSec": 20, "school": "shadow", "command": "CALL_UTILITY_COUNTER", "detail": "白天每~20s踢飞主T接暗影飞刀(-95%护甲14秒+25%减速+DoT)；背贴墙+副T秒嘲或萨满根基图腾吸收，失误交保护祝福" },
+        { "id": "fan_of_knives", "cnName": "刀扇", "enName": "Fan of Knives", "radiusYd": 10, "school": "physical", "command": "CALL_SPREAD_MARK", "detail": "闪现至远程10码物理爆发+15秒可叠流血(热修CD+5s)；白天保持10码分散" },
+        { "id": "enveloping_shadows", "cnName": "暗影帷幕 + 黑夜陷阱 + 暗影波", "enName": "Enveloping Shadows / Trap of Night / Shadow Barrage", "trigger": "75% / 50% / 25% (22s)", "school": "shadow", "leavesGroundZone": "shadow_pool", "command": "CALL_SPREAD_MARK", "detail": "踩陷阱定身6秒；全团集合沿外圈整齐平移避开陷阱并排暗影池" },
+        { "id": "mark_of_raven", "cnName": "守卫雕像 · 渡鸦激光", "enName": "Guardian Effigy (Mark of the Raven)", "trigger": "黑夜阶段(1轮1道/2轮起2道)", "school": "shadow", "command": "CALL_KITE_CONTROL", "detail": "15秒高伤追踪激光，被点名者拉离人群用柱子卡视野(LoS)" },
+        { "id": "avatar_spell_mantle", "cnName": "复仇化身 · 法术斗篷(3s法反) & 暗影法球", "enName": "Avatar of Vengeance (Spell Mantle) & Shadow Sphere", "trigger": "~20% HP", "intervalSec": 5, "school": "shadow", "command": "CALL_UTILITY_COUNTER", "detail": "本体99%减伤必转~184k血化身；化身周期开3秒【法术斗篷(Spell Mantle)】反射法术(法系停手3s，物理与宠物猛打)；每5s刷无敌小影射暗影球；杀化身得10s昏迷易伤窗RUSH" }
+      ],
+      "wipeTriggers": ["主T吃-95%甲未换T/未根基被秒", "黑夜乱踩陷阱被激光+暗影波连死", "P3化身开3秒法术斗篷法系贪读条自爆", "P3未速杀化身被每5秒一只的小影暗影球淹死"],
+      "hotfixNotes": ["12/16 本体与化身血量-20%、刀扇CD+5s", "12/17 修复成就计数Bug", "12月下旬 P3暗影法球伤害-25%"],
+      "notableLoot": ["T1 护腿代币 (需厄运北贡品净化)", "索尼娅的黯淡战刃 (隐藏武器链)", "死后复活尸体开启隐藏老9密道"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "BD-09",
+      "id": "boss_bd_09_umbrinoth",
+      "cnName": "翁布里诺斯",
+      "enName": "Umbrinoth",
+      "raidId": "raid_barrow_deeps",
+      "raidSize": 10,
+      "wing": "锁链密室 (隐藏第9首领)",
+      "unlockRequirement": "击败索尼娅后对其尸体施放复活术并对话开启绿光密道",
+      "startHpPct": 100,
+      "hpEstimate": "2.25M (全本唯一从未削弱)",
+      "enrageRule": "8分30秒硬狂暴 (+150%攻速)",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": "1-2", "healers": 3, "dps": "5-6 (推荐圣骑/萨满/猎人)" },
+      "requiredPrimitives": ["P01", "P03", "P06", "P07", "P08", "P09"],
+      "phases": [
+        { "id": "p1_100", "name": "常规深渊循环", "trigger": "100% -> 81%", "summary": "0:10起每20-21s地狱火斩两组轮分摊、0:16起每40-41s厄运+混乱双印记、0:31起每30-32s 6s混乱之雨" },
+        { "id": "p2_80", "name": "80% 邪能小鬼波 (~1:25)", "trigger": "hp_below_pct: 80", "summary": "全场最难波次！小鬼死触发相位自爆：先压至35%停大AOE，逐只打断错峰点杀(惩戒骑神圣愤怒辅助)" },
+        { "id": "p3_60", "name": "60% 狂怒恶魔卫士 (~3:35)", "trigger": "hp_below_pct: 60", "summary": "3点钟刷大怪且攻击吸血；猎人冰霜陷阱减速风筝+近战连晕链迅速秒杀" },
+        { "id": "p4_40", "name": "40% 地狱猎犬群 (~5:20)", "trigger": "hp_below_pct: 40", "summary": "拉住晕控邪能灌注，就地顺劈Boss顺带清理" },
+        { "id": "p5_20", "name": "20% 军团之力 (~7:15) & ~15% 塌方RUSH", "trigger": "hp_below_pct: 20", "summary": "混合最终波+攻速大增+~15%起4秒施法塌方全团晕2秒；放弃残余小怪(风筝拉开)全爆发嗑屠魔/炸药冲过8:30狂暴线" }
+      ],
+      "entities": [
+        { "id": "ent_umbrinoth", "cnName": "翁布里诺斯", "enName": "Umbrinoth", "role": "main_boss", "hpEstimate": 2250000 },
+        { "id": "ent_fel_imp", "cnName": "邪能小鬼", "enName": "Fel Imp", "role": "add_mob", "tags": ["explodeOnDeath"] },
+        { "id": "ent_felguard", "cnName": "狂怒恶魔卫士", "enName": "Enraged Felguard", "role": "add_elite", "tags": ["healOnHit", "stunnable"] },
+        { "id": "ent_felhunter", "cnName": "地狱猎犬", "enName": "Felhunter", "role": "add_mob" }
+      ],
+      "abilities": [
+        { "id": "infernal_slash", "cnName": "地狱火斩", "enName": "Infernal Slash", "firstTriggerSec": 10, "intervalSec": 21, "radiusYd": 25, "school": "fire", "command": "CALL_SOAK_OR_BAIT", "detail": "0:10起每20-21s巨额正面火焰顺劈须25码分摊，命中叠20s +50%易伤；严禁单吃，A/B两组严格轮换" },
+        { "id": "marks_of_legion", "cnName": "军团双印记 (厄运 + 混乱)", "enName": "Mark of Doom & Mark of Chaos", "firstTriggerSec": 16, "intervalSec": 41, "school": "mixed", "dispel": "curse", "leavesGroundZone": "legion_flames", "command": "CALL_DISPEL_CLEANSE", "detail": "0:16起每40-41s同时施加：厄运10s到期即死且人群驱散炸3-5码(须单人跑空地再秒驱)；混乱10s滴火到期刷地狱火(外围排火)" },
+        { "id": "rain_of_chaos", "cnName": "混乱之雨", "enName": "Rain of Chaos", "firstTriggerSec": 31, "intervalSec": 31, "channelSec": 6.0, "school": "fire", "command": "CALL_DEFENSIVE", "detail": "0:31起每30-32s引导6秒密集全团火焰脉冲" },
+        { "id": "cave_in", "cnName": "塌方", "enName": "Cave-In", "trigger": "~15% HP (~7:10)", "castSec": 4.0, "school": "physical", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "4秒施法强制昏迷全团2秒；读条前刷满团血、风筝手拉远大怪" }
+      ],
+      "wipeTriggers": ["地狱火斩单吃或未轮换秒组", "人群中原地驱散厄运标记连环核爆", "80%同时A死全部小鬼引发连锁相位爆炸", "超过8分30秒硬狂暴"],
+      "hotfixNotes": ["全程未削弱，全本最高硬核荣誉战"],
+      "notableLoot": ["奎尔沙拉·完美黑暗升级充能", "顶级散件 / 倒转秒表"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-01",
+      "id": "boss_hs_01_bandalar",
+      "cnName": "班达拉尔·巅峰守卫",
+      "enName": "Bandalar, Summit Guardian",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "山脚入口 (1号必打门神)",
+      "unlockRequirement": "无",
+      "startHpPct": 100,
+      "hpEstimate": "20人入门级 (12/11血量-20%); 树人每只35.1k HP",
+      "enrageRule": "常规消耗战",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "4-5", "dps": "13-14 (近战勿过多)" },
+      "requiredPrimitives": ["P03", "P05", "P07", "P13"],
+      "phases": [
+        { "id": "p1", "name": "守门循环", "trigger": "100% -> 0%", "summary": "背对大团、近战控荆棘反伤停刀、0:15-20起每60s副T聚7只35.1k树人A掉、0:50起每60s秒驱根须救3s后天堂之怒10码炸弹" }
+      ],
+      "entities": [
+        { "id": "ent_bandalar", "cnName": "班达拉尔", "enName": "Bandalar", "role": "main_boss" },
+        { "id": "ent_treant", "cnName": "小树人 (x7)", "enName": "Treants", "role": "add_mob", "hpEstimate": 35100 }
+      ],
+      "abilities": [
+        { "id": "thorns_aura", "cnName": "荆棘光环", "enName": "Thorns Aura", "school": "nature", "command": "CALL_UTILITY_COUNTER", "detail": "近战攻击反伤自然伤害；残血近战须主动停刀退一步" },
+        { "id": "wild_slash", "cnName": "狂野挥砍", "enName": "Wild Slash", "intervalSec": 20, "castSec": 1.0, "baseDamageEstimate": 4514, "radiusYd": 15, "school": "nature", "command": "CALL_TAUNT_SWAP", "detail": "每20s 1秒读条15码正面锥形~4,514自然伤秒杀非坦；主T背对人群，血<5k交减伤" },
+        { "id": "force_of_nature", "cnName": "自然之力", "enName": "Force of Nature", "firstTriggerSec": 18, "intervalSec": 60, "channelSec": 10, "school": "nature", "command": "CALL_INTERRUPT_FOCUS", "detail": "0:15-20起每60s 10秒引导招约7只35.1k小树人扑治疗；副T聚到Boss脚下全团AOE清光" },
+        { "id": "entangling_roots", "cnName": "纠缠根须", "enName": "Entangling Roots", "firstTriggerSec": 50, "intervalSec": 60, "castSec": 3.0, "targetCount": 5, "school": "nature", "dispel": "magic", "command": "CALL_DISPEL_CLEANSE", "detail": "0:50起每60s定身5人9秒+DoT(魔法可驱)；绝对优先秒驱同时中天堂之怒的队友" },
+        { "id": "heavens_wrath", "cnName": "天堂之怒", "enName": "Heaven's Wrath", "trigger": "纠缠根须后约3秒必放", "targetCount": 3, "radiusYd": 10, "school": "nature", "command": "CALL_SPREAD_MARK", "detail": "不可驱散；点名3人5-6秒后炸10码高伤，驱散根须后立刻跑平台边缘且互相隔>10码" }
+      ],
+      "wipeTriggers": ["中根须+天堂之怒未秒驱直接在人群炸死一片", "近战贪刀被荆棘反死", "Boss甩头狂野挥砍秒近战"],
+      "hotfixNotes": ["12/11 本体与树人血量-20%、荆棘反伤-15%", "12/16 近战伤害再-30%"],
+      "notableLoot": ["解锁海加尔峰左/中/右三条支路"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-02",
+      "id": "boss_hs_02_gloomlurker",
+      "cnName": "老暮暗潜伏者",
+      "enName": "Old Gloomlurker",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "左路·地下林地湖泊",
+      "unlockRequirement": "击败班达拉尔",
+      "startHpPct": 100,
+      "hpEstimate": "20人支路级 (浓雾潜伏者~1.1M，恐魔初版~60k后-30%)",
+      "enrageRule": "遗忘迷雾恐魔堆积全团自然AOE崩盘软狂暴",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "4-5 (3-4大团+1外场)", "dps": "13-14" },
+      "requiredPrimitives": ["P03", "P05", "P11", "P14"],
+      "phases": [
+        { "id": "p1", "name": "迷雾分场战", "trigger": "100% -> 0%", "summary": "23-30码迷雾视距；大团贴Boss硬吃每15-20s 30码哀嚎；副T单拉无技能大怪不杀，并配1治疗+转火队在Boss 30码外出一只杀一只恐魔(30码内每秒回10%血!)" }
+      ],
+      "entities": [
+        { "id": "ent_gloomlurker", "cnName": "老暮暗潜伏者", "enName": "Old Gloomlurker", "role": "main_boss" },
+        { "id": "ent_foglurker", "cnName": "浓雾潜伏者", "enName": "Foglurker", "role": "add_permanent_tank", "hpEstimate": 1100000, "tags": ["doNotKill", "noActiveSpells"] },
+        { "id": "ent_mist_horror", "cnName": "遗忘迷雾恐魔", "enName": "Mist-Forgotten Horror", "role": "add_priority", "tags": ["heal10PctPerSecWithin30ydOfBoss", "uninterruptibleChannel"] }
+      ],
+      "abilities": [
+        { "id": "unnerving_mist", "cnName": "不安迷雾 & 复苏之雾", "enName": "Unnerving Mist & Renewing Fog", "radiusYd": 30, "school": "nature", "command": "CALL_KITE_CONTROL", "detail": "视野限缩23-30码；Boss 30码内恐魔每秒回10%血，必须拉到>30码外击杀" },
+        { "id": "mournful_blow", "cnName": "悲哀之击", "enName": "Mournful Blow", "intervalSec": 40, "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "每~40s物理重击(热修-40%)+击退15码+清零仇恨；主T背树锚点，副T/主T秒嘲拉回" },
+        { "id": "gruesome_wail", "cnName": "阴森哀嚎", "enName": "Gruesome Wail", "intervalSec": 18, "radiusYd": 30, "school": "physical", "command": "CALL_DEFENSIVE", "detail": "每15-20s瞬发30码内全团物理AOE(热修-25%)；30码外小怪队不受伤害" },
+        { "id": "beseech_mists", "cnName": "祈求迷雾 → 扭曲折磨", "enName": "Beseech the Mists -> Writhing Agony", "firstTriggerSec": 30, "intervalSec": 45, "castSec": 3.0, "school": "nature", "command": "CALL_INTERRUPT_FOCUS", "detail": "30s/75s/120s刷恐魔引导不可打断全团自然AOE(热修由每2s放缓至每3s跳)；报点手秒找，拉出30码外速杀" }
+      ],
+      "wipeTriggers": ["恐魔在Boss 30码内打每秒回10%血越积越多", "悲哀之击清仇恨未及时嘲讽拍死大团", "雾中失散脱离治疗23码视野"],
+      "hotfixNotes": ["12/11 恐魔血量-25%(后续累计约-30%)、哀嚎-10%至-25%、悲哀之击-40%、扭曲折磨跳频2s->3s", "12/16 Boss近战再-30%"],
+      "notableLoot": ["海加尔峰支路紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-03",
+      "id": "boss_hs_03_gharalis",
+      "cnName": "深渊者加拉里斯",
+      "enName": "Gharalis the Abyssal",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "左路·沉没石碑湖中平台",
+      "unlockRequirement": "击败老暮暗潜伏者；潜水采集【艾露恩珍珠】放底座激活",
+      "startHpPct": 100,
+      "hpEstimate": "20人支路级",
+      "enrageRule": "治疗续航与鬼魂爆发检查(通常2轮循环)",
+      "victoryCondition": { "type": "secondary_entity_hp_below_pct", "entityId": "ent_kathris_ghost", "pct": 40 },
+      "recommendedComp": { "tanks": 2, "healers": 5, "dps": 13 },
+      "requiredPrimitives": ["P01", "P04", "P05", "P06"],
+      "phases": [
+        { "id": "p1_body", "name": "躯体战", "trigger": "100% -> 0%", "summary": "8码分散、恶毒之咬20s每秒流血换T、0:09起每15-20s腐烂喷吐紫水绕边拉、卡两次沸腾尖啸间非沸水窗口下水洗瘴气" },
+        { "id": "p2_ghost", "name": "卡斯里斯鬼魂易伤窗", "trigger": "加拉里斯血量归0", "summary": "鬼魂脱离躯体(+5%伤/+20%易伤)，全爆发压至40%即判胜(直接衔接到HS-04开场40%血!)；超时则加拉里斯复活再循环" }
+      ],
+      "entities": [
+        { "id": "ent_gharalis", "cnName": "深渊者加拉里斯", "enName": "Gharalis the Abyssal", "role": "main_boss" },
+        { "id": "ent_kathris_ghost", "cnName": "卡斯里斯的鬼魂", "enName": "Kathris's Ghost", "role": "secondary_boss", "tags": ["takes20PctMoreDmg", "winAt40Pct"] }
+      ],
+      "abilities": [
+        { "id": "vicious_bite", "cnName": "恶毒之咬", "enName": "Vicious Bite", "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "重击+20秒每秒强流血；主T中咬副T立刻嘲讽换坦" },
+        { "id": "boiling_scream", "cnName": "沸腾尖啸 (煮沸湖水)", "enName": "Boiling Scream", "castSec": 2.0, "radiusYd": 60, "school": "physical", "command": "CALL_DEFENSIVE", "detail": "60码物理爆发+30s不可驱散流血(每2s跳)，同时暂时煮沸平台周围湖水(每0.5s致命烫伤)！群抬减伤+禁止沸腾期下水" },
+        { "id": "rotting_spit", "cnName": "腐烂喷吐", "enName": "Rotting Spit", "firstTriggerSec": 9, "intervalSec": 17, "castSec": 3.0, "radiusYd": 10, "school": "shadow", "leavesGroundZone": "acid_pool_40s", "command": "CALL_SPREAD_MARK", "detail": "0:09起每15-20s 3s施法抛物线紫球10码暗伤+40s酸液池；沿平台外缘顺时针绕圈带位" },
+        { "id": "reeking_miasma", "cnName": "恶毒瘴气", "enName": "Reeking Miasma", "targetCount": 3, "radiusYd": 8, "school": "nature", "command": "CALL_SOAK_OR_BAIT", "detail": "3人移速-30%+8码自然脉冲；趁两次沸腾尖啸之间的非沸水安全窗口跳进湖水瞬间洗掉随即上岸" },
+        { "id": "unstable_possession", "cnName": "不稳定附身 (鬼魂阶段)", "enName": "Unstable Possession", "trigger": "躯体0% HP", "school": "shadow", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "鬼魂承受+20%伤害，全大招压至40%血量即通关" }
+      ],
+      "wipeTriggers": ["中恶毒之咬不换T秒主T", "在沸腾尖啸煮沸湖水期间跳水洗瘴气被烫死", "未把爆发留给鬼魂阶段导致循环拖空治疗蓝"],
+      "hotfixNotes": ["12/11 沸腾尖啸直伤-10%/DoT-20%", "12/16 近战-30%"],
+      "notableLoot": ["海加尔峰支路紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-04",
+      "id": "boss_hs_04_kathris",
+      "cnName": "鬼影缠身的卡斯里斯",
+      "enName": "Kathris the Haunted",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "左路关底 (墓室)",
+      "unlockRequirement": "击败深渊者加拉里斯",
+      "startHpPct": 40,
+      "hpEstimate": "20人关底级 (开场直接从约40%血量开始战斗!)",
+      "enrageRule": "30%/20%/10%三轮灵魂束缚30秒清理检查",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": 5, "dps": "13 (强打断+解诅咒+减速AOE)" },
+      "requiredPrimitives": ["P01", "P03", "P04", "P05", "P07", "P08"],
+      "phases": [
+        { "id": "p1", "name": "常规墓室战 (40%起手!)", "trigger": "40% -> 31%", "summary": "承接加拉里斯战果直接从40%血量开打；100%打断尖啸(防6s全团沉默)、秒驱5人受折磨的心智(防12s永久心控)、1.5s笼罩之箭吃1发换T" },
+        { "id": "p2_30", "name": "30% 灵魂束缚 (5魂/30s)", "trigger": "hp_below_pct: 30", "summary": "近战恐惧光环(防恐)+5人5秒跑外墙5码间隔排池出破碎之魂，减速+圣骑神圣愤怒连晕30秒A光" },
+        { "id": "p3_20", "name": "20% 灵魂束缚 (8魂/30s)", "trigger": "hp_below_pct: 20", "summary": "8个破碎之魂，全团减速控杀" },
+        { "id": "p4_10", "name": "10% 灵魂束缚 (10魂/30s)", "trigger": "hp_below_pct: 10", "summary": "10个破碎之魂，A光或高DPS直接嗜血强杀本体" }
+      ],
+      "entities": [
+        { "id": "ent_kathris", "cnName": "鬼影缠身的卡斯里斯", "enName": "Kathris the Haunted", "role": "main_boss", "tags": ["startsAt40PctHp"] },
+        { "id": "ent_phantasm", "cnName": "破碎之魂", "enName": "Phantasm", "role": "add_priority", "tags": ["walksToBoss", "buffsBossAndAoEOnReach"] }
+      ],
+      "abilities": [
+        { "id": "shriek", "cnName": "尖啸", "enName": "Shriek", "intervalSec": 10, "castSec": 2.0, "school": "shadow", "interruptible": true, "command": "CALL_INTERRUPT_FOCUS", "detail": "2秒施法(CD约3-15s)，漏断则全团暗伤+强制沉默6秒直接崩盘！必须排死打断链" },
+        { "id": "tortured_mind", "cnName": "受折磨的心智", "enName": "Tortured Mind", "targetCount": 5, "school": "shadow", "dispel": "curse", "command": "CALL_DISPEL_CLEANSE", "detail": "瞬发诅咒点5人(原7人)持续12秒，到期未驱触发【引发疯狂(Cause Insanity)】永久精神控制！法德秒解" },
+        { "id": "shrouding_bolt", "cnName": "笼罩之箭", "enName": "Shrouding Bolt", "castSec": 1.5, "school": "shadow", "command": "CALL_TAUNT_SWAP", "detail": "1.5s施法高额暗伤+25秒使下发伤害+100%；吃1发立刻换坦" },
+        { "id": "haunt", "cnName": "鬼影缠身", "enName": "Haunt", "castSec": 1.5, "channelSec": 5.0, "school": "shadow", "command": "CALL_DEFENSIVE", "detail": "1.5s施法后5秒引导，每秒脉冲全团暗影AOE" },
+        { "id": "soul_tether_rip", "cnName": "灵魂束缚 / 夺魂", "enName": "Soul Tether / Soul Rip", "trigger": "30%(5)/20%(8)/10%(10)", "school": "shadow", "command": "CALL_KITE_CONTROL", "detail": "近战恐惧光环+5秒跑墙边5码排暗影喷发池刷破碎之魂；碰Boss叠灵魂活力(+2%暗伤)与全团5秒高伤瘟疫" }
+      ],
+      "wipeTriggers": ["漏断一次尖啸全团沉默6秒灭团", "未驱受折磨心智导致队友永久心控反杀", "破碎之魂走入Boss引发瘟疫炸团", "笼罩之箭未换T吃双倍秒坦"],
+      "hotfixNotes": ["12/16 破碎之魂血量-20%、受折磨的心智7->5人"],
+      "notableLoot": ["T1 肩甲代币 (需斯坦索姆净化)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-05",
+      "id": "boss_hs_05_ancient_of_decay",
+      "cnName": "腐朽古树",
+      "enName": "Ancient of Decay",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "中路·翠绿迷宫",
+      "unlockRequirement": "击败班达拉尔",
+      "startHpPct": 100,
+      "hpEstimate": "20人支路级 (12/11 -20%, 12/16 再-35%)",
+      "enrageRule": "永久蘑菇填满场地软狂暴 (成熟团2-3分钟击杀)",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": 5, "dps": 13 },
+      "requiredPrimitives": ["P05", "P06", "P07"],
+      "phases": [
+        { "id": "p1", "name": "孢子场地争夺战", "trigger": "100% -> 0%", "summary": "15m腐烂吐息2层换T、每~12s 3人真菌病必须先跑外缘再驱散(驱散长永久红蘑菇)、8s腐败引导全团顺时针同步平移" }
+      ],
+      "entities": [
+        { "id": "ent_ancient_decay", "cnName": "腐朽古树", "enName": "Ancient of Decay", "role": "main_boss" }
+      ],
+      "abilities": [
+        { "id": "decay_strike", "cnName": "腐朽打击", "enName": "Putrid Strike / Decay Strike", "intervalSec": 13, "school": "physical", "command": "CALL_DEFENSIVE", "detail": "每~13秒主T物理尖刺" },
+        { "id": "rotting_breath", "cnName": "腐烂吐息", "enName": "Rotting Breath", "radiusYd": 15, "school": "nature", "command": "CALL_TAUNT_SWAP", "detail": "15m正面锥形自然吐息，叠-25%受治疗效果(30s)；背对人群，2层换坦" },
+        { "id": "mycosis", "cnName": "真菌病 & 孢子伤痕", "enName": "Mycosis & Spore-Scarred", "intervalSec": 12, "targetCount": 3, "baseDamageEstimate": 400, "school": "nature", "dispel": "disease", "leavesGroundZone": "permanent_red_fungus", "command": "CALL_DISPEL_CLEANSE", "detail": "每~12s点3人(~400自然伤/s，不驱持续5分)；驱散瞬间脚下长永久红蘑菇，踩之重染病且叠永久+20%自然易伤！须先向左/逆时针跑边再驱散" },
+        { "id": "putrefaction", "cnName": "腐败 (孢子爆炸)", "enName": "Putrefaction", "channelSec": 8.0, "school": "nature", "leavesGroundZone": "exploding_mushroom", "command": "CALL_SPREAD_MARK", "detail": "8秒引导在全团20人脚下连续生成5波爆炸蘑菇；听指挥全团(含坦克与Boss)顺时针同步平移" }
+      ],
+      "wipeTriggers": ["人群中原地秒驱真菌病导致蘑菇连环传染炸团", "腐败未集体同步平移把全场铺满蘑菇无处落脚", "吐息超2层减疗倒T"],
+      "hotfixNotes": ["12/11 血量-20%、真菌伤害-20%", "12/16 血量再-35%、真菌周期伤再-33%"],
+      "notableLoot": ["暗牧/法系极品命中散件"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-06",
+      "id": "boss_hs_06_timelost_battalion",
+      "cnName": "迷时军团",
+      "enName": "Time-Lost Battalion",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "中路·翠绿迷宫 (三指挥官车轮战)",
+      "unlockRequirement": "击败腐朽古树",
+      "startHpPct": 100,
+      "hpEstimate": "三王各自独立血条 (12/16 三王血量统降40%)",
+      "enrageRule": "多目标与小怪重叠失控",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": "2-3 (强推3T)", "healers": "4-5", "dps": "12-13" },
+      "requiredPrimitives": ["P01", "P02", "P03", "P05", "P06", "P07"],
+      "phases": [
+        { "id": "p1_relay", "name": "第一轮接力 (50%入场 / 35%暂退)", "trigger": "100% -> 全员35%", "summary": "先打瓦洛里安至50%召巴萨图斯、35%暂退；巴萨图斯50%召阿斯特莱亚、35%暂退；阿斯特莱亚35%暂退(每轮带低血量部队顺劈清)" },
+        { "id": "p2_return", "name": "第二轮逐个单独返场斩杀", "trigger": "首轮结束", "summary": "三指挥官保留血量与原仇恨【逐个单独返场(one by one)】而非3只叠出；副T秒嘲，开爆发逐一斩杀" }
+      ],
+      "entities": [
+        { "id": "ent_vaelorian", "cnName": "瓦洛里安", "enName": "Vaelorian", "role": "commander_1" },
+        { "id": "ent_basaltus", "cnName": "巴萨图斯", "enName": "Basaltus", "role": "commander_2" },
+        { "id": "ent_astraea", "cnName": "阿斯特莱亚", "enName": "Astraea", "role": "commander_3" },
+        { "id": "ent_troops", "cnName": "军团小怪部队", "enName": "Battalion Troops", "role": "add_mob" }
+      ],
+      "abilities": [
+        { "id": "chaos_brand", "cnName": "混沌烙印", "enName": "Chaos Brand", "sourceEntityId": "ent_vaelorian", "school": "fire", "leavesGroundZone": "fel_fire", "command": "CALL_TAUNT_SWAP", "detail": "主T 8秒每秒脚下滴邪能火；沿外缘顺时针匀速风筝排火" },
+        { "id": "fel_kindling", "cnName": "邪能薪火", "enName": "Fel Kindling", "sourceEntityId": "ent_vaelorian", "targetCount": 6, "school": "fire", "dispel": "magic", "command": "CALL_DISPEL_CLEANSE", "detail": "6人20秒魔法灼烧，治疗秒驱" },
+        { "id": "meta_chaotic", "cnName": "恶魔变身 & 混沌攻击", "enName": "Metamorphosis & Chaotic Attack", "sourceEntityId": "ent_vaelorian", "radiusYd": 10, "school": "fire", "command": "CALL_SPREAD_MARK", "detail": "升空轰炸10码溅射(10码分散)，落地瞬间清仇恨须空闲T秒嘲" },
+        { "id": "boulder_toss", "cnName": "投掷巨石", "enName": "Boulder Toss", "sourceEntityId": "ent_basaltus", "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "正面直线滚石秒杀；坦克必须拉至面朝墙壁，严禁任何人站正面" },
+        { "id": "avalanche_wave", "cnName": "山岭诅咒 / 雪崩之浪", "enName": "Curse of the Mountain / Avalanche Wave", "sourceEntityId": "ent_basaltus", "castSec": 4.0, "school": "physical", "dispel": "curse", "command": "CALL_DEFENSIVE", "detail": "4秒施法全团击飞+AOE+定身诅咒；读条前刷满血、落地秒解诅咒" },
+        { "id": "phasic_rend", "cnName": "相位撕裂", "enName": "Phasic Rend", "sourceEntityId": "ent_astraea", "school": "arcane", "command": "CALL_TAUNT_SWAP", "detail": "坦克10秒叠层，到期按层数引爆全团(约13%血/层)；严格2层换坦" },
+        { "id": "arcane_bloom", "cnName": "奥术绽放", "enName": "Arcane Bloom", "sourceEntityId": "ent_astraea", "school": "arcane", "dispel": "magic", "leavesGroundZone": "arcane_pool", "command": "CALL_DISPEL_CLEANSE", "detail": "到期震飞并留奥术池；跑至空位边缘再驱散" },
+        { "id": "prismatic_aegis", "cnName": "棱彩神盾", "enName": "Prismatic Aegis", "sourceEntityId": "ent_astraea", "school": "arcane", "command": "CALL_INTERRUPT_FOCUS", "detail": "高额吸收盾同时狂炸全团奥术AOE；全团所有DPS瞬间硬转破盾" }
+      ],
+      "wipeTriggers": ["未留第3空闲坦导致新入场/返场指挥官秒治疗", "巴萨图斯面朝人群滚巨石团灭", "阿斯特莱亚棱彩神盾未秒转破盾炸光全团"],
+      "hotfixNotes": ["12/11 混乱攻击与相位撕裂-10%", "12/16 三王血量-40%、近战-20%"],
+      "notableLoot": ["海加尔峰支路紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-07",
+      "id": "boss_hs_07_sylvestris",
+      "cnName": "希尔维斯翠丝·暮歌",
+      "enName": "Sylvestris Dusksong & Stormwraith",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "中路关底 (翠绿迷宫)",
+      "unlockRequirement": "击败迷时军团",
+      "startHpPct": 100,
+      "hpEstimate": "20人关底级 (人兽共享单条血量)",
+      "enrageRule": "10-11码分散+35次以上10s即死解诅咒执行战",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "4-5 (强解诅咒配置)", "dps": "13-14" },
+      "requiredPrimitives": ["P01", "P02", "P05", "P07"],
+      "phases": [
+        { "id": "p1", "name": "P1 女猎手单独作战 (100% -> 75%)", "trigger": "100% -> 75%", "summary": "全场10-11码分散防弹射箭；充能射击4s读条期间提前换嘲；躲箭雨" },
+        { "id": "p2", "name": "P2 艾露恩的恩赐 + 风暴怨灵单独作战 (75% -> 60%)", "trigger": "hp_below_pct: 75", "summary": "本体99%减伤休眠，全团100%转火角鹰兽风暴怨灵；保持10-11码防风暴跃击；秒驱10s即死毁灭诅咒" },
+        { "id": "p3", "name": "P3 双王齐上终局 (60% -> 0%)", "trigger": "hp_below_pct: 60", "summary": "2坦各拉1只同时激活，叠加常驻闪电光环AOE与充能射击换嘲，嗜血强杀" }
+      ],
+      "entities": [
+        { "id": "ent_sylvestris", "cnName": "希尔维斯翠丝·暮歌", "enName": "Sylvestris Dusksong", "role": "main_boss", "tags": ["sharedHp"] },
+        { "id": "ent_stormwraith", "cnName": "风暴怨灵", "enName": "Stormwraith", "role": "main_boss", "tags": ["sharedHp"] }
+      ],
+      "abilities": [
+        { "id": "charged_shot", "cnName": "充能射击", "enName": "Charged Shot", "sourceEntityId": "ent_sylvestris", "castSec": 4.0, "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "4秒施法巨额物理狙击+击退；必须在4秒读条结束前由副T提前嘲讽换坦吃下此击并开减伤" },
+        { "id": "ricochet", "cnName": "弹射箭", "enName": "Ricochet", "sourceEntityId": "ent_sylvestris", "radiusYd": 11, "school": "physical", "command": "CALL_SPREAD_MARK", "detail": "扎堆最多连跳20人；全程10-11码分散彻底克制" },
+        { "id": "rain_of_arrows", "cnName": "箭雨", "enName": "Rain of Arrows", "sourceEntityId": "ent_sylvestris", "school": "physical", "command": "CALL_SPREAD_MARK", "detail": "地面箭雨圈立刻移出" },
+        { "id": "elunes_grace", "cnName": "艾露恩的恩赐", "enName": "Elune's Grace", "sourceEntityId": "ent_sylvestris", "trigger": "75%-60% HP", "school": "arcane", "command": "CALL_INTERRUPT_FOCUS", "detail": "本体获99%减伤休眠，立即转火风暴怨灵" },
+        { "id": "storm_leap", "cnName": "风暴跃击 & 割裂", "enName": "Storm Leap & Rupture", "sourceEntityId": "ent_stormwraith", "radiusYd": 10, "school": "nature", "command": "CALL_SPREAD_MARK", "detail": "10码自然扑击+30%减速+坦克高流血；维持10-11码分散，跳完拉回" },
+        { "id": "ruination", "cnName": "毁灭诅咒", "enName": "Ruination", "sourceEntityId": "ent_stormwraith", "targetCount": 6, "school": "shadow", "dispel": "curse", "command": "CALL_DISPEL_CLEANSE", "detail": "点5-8人持续10秒(全战35+次)，到期未解即死！法德1秒内秒驱" },
+        { "id": "lightning_aura", "cnName": "闪电光环", "enName": "Lightning Aura", "sourceEntityId": "ent_stormwraith", "trigger": "P3 (60%起)", "school": "nature", "command": "CALL_DEFENSIVE", "detail": "P3常驻近战/全团周期自然脉冲，治疗硬刷" }
+      ],
+      "wipeTriggers": ["未保持10-11码分散被弹射箭一箭穿20人", "毁灭诅咒超10秒漏驱连环暴毙", "充能射击读条中未提前换嘲倒坦"],
+      "hotfixNotes": ["随12月全局热修降低基础近战与小怪压力"],
+      "notableLoot": ["海加尔峰关底紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-08",
+      "id": "boss_hs_08_anara",
+      "cnName": "阿娜拉·寒风",
+      "enName": "Anara Chillwind",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "右路·南麓峰雪区",
+      "unlockRequirement": "击败班达拉尔",
+      "startHpPct": 100,
+      "hpEstimate": "20人支路级 (12/11 血量-20%)",
+      "enrageRule": "硬时间轴：2分15秒–2分25秒触发中场致命【奇点】黑洞吸人",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": 5, "dps": 13 },
+      "requiredPrimitives": ["P01", "P05", "P06", "P07", "P10"],
+      "phases": [
+        { "id": "p1_lunar", "name": "月光阶段 (奥术)", "trigger": "0:00", "summary": "3-5码分散躲星落、月之印记(热修6->5->4->3人，CD+7s)跑外缘再驱留坍缩星、抗月之轰击、坦克月火跑10-20码防月火喷发" },
+        { "id": "p2_umbral", "name": "月蚀阶段 (暗影)", "trigger": "血量与循环切换", "summary": "幽影印记跑更远角落再驱(留幽影坍缩黑洞池)" },
+        { "id": "p3_singularity", "name": "奇点黑洞 (硬时间轴)", "trigger": "timer_sec: 135-145", "summary": "中场巨大黑洞强吸即死；起手嗜血全爆发力争2:15前压死" }
+      ],
+      "entities": [
+        { "id": "ent_anara", "cnName": "阿娜拉·寒风", "enName": "Anara Chillwind", "role": "main_boss" }
+      ],
+      "abilities": [
+        { "id": "lunar_umbral_mark", "cnName": "月之印记 / 幽影印记", "enName": "Lunar Mark / Umbral Mark", "targetCount": 3, "school": "mixed", "dispel": "magic", "leavesGroundZone": "collapsing_star_or_umbral_collapse", "command": "CALL_DISPEL_CLEANSE", "detail": "点3-4人(热修6->5->4->3，CD+7s)高伤魔法DoT，驱散瞬间原地生成坍缩星/幽影坍缩黑洞！严禁人群秒驱，须先跑边站定喊驱后速撤" },
+        { "id": "lunar_bombardment", "cnName": "月之轰击", "enName": "Lunar Bombardment", "school": "arcane", "command": "CALL_DEFENSIVE", "detail": "月光阶段周期性全团奥术轰炸(多轮热修累计-15%至-25%)" },
+        { "id": "lunar_fire_tank", "cnName": "坦克月火 / 幽影之火 (喷发)", "enName": "Lunar Fire / Umbral Fire (Expulsion)", "radiusYd": 20, "school": "arcane", "command": "CALL_TAUNT_SWAP", "detail": "坦克到期/驱散触发10-20码毁灭喷发AOE；中技坦立刻跑离人群10-20码，副T秒嘲" },
+        { "id": "starfall", "cnName": "星落", "enName": "Starfall", "school": "arcane", "command": "CALL_SPREAD_MARK", "detail": "流星落点几乎即死(12/11热修+0.5s并加明显特效)；3-5码分散全团同步平移躲落点" },
+        { "id": "lunar_cascade", "cnName": "月华瀑流", "enName": "Lunar Cascade", "school": "arcane", "command": "CALL_DEFENSIVE", "detail": "全团高伤冲击波+击退；击退前刷满团血且调整背向防飞进黑洞/星落" },
+        { "id": "singularity", "cnName": "奇点", "enName": "Singularity", "firstTriggerSec": 135, "school": "shadow", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "2:15-2:25硬时间轴中场黑洞强吸即死；核心DPS竞速线" }
+      ],
+      "wipeTriggers": ["人群中原地秒驱印记满地坍缩星/黑洞", "贪输出吃星落直接减员", "DPS不足拖进2:15奇点被吸光"],
+      "hotfixNotes": ["12/11 血量-20%、月华瀑流-20%、星落延迟+0.5s加特效、奇点DoT-20%", "12/16 月之印记6->5->4->3人(CD+7s)、月之轰击-15%至-25%", "12/18 修复脱战重置"],
+      "notableLoot": ["海加尔峰支路紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-09",
+      "id": "boss_hs_09_minderel",
+      "cnName": "长者敏德雷尔",
+      "enName": "Elder Minderel (Restoration of Ala'ro)",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "右路·南麓峰",
+      "unlockRequirement": "击败阿娜拉·寒风",
+      "startHpPct": 100,
+      "hpEstimate": "20人支路级 (12月中旬阿拉罗与敏德雷尔血量下调达20%)",
+      "enrageRule": "P1小怪潮与白熊失血崩溃",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": "2-3", "healers": "5 (必配毒/病/咒/魔四系全驱)", "dps": "12-13" },
+      "requiredPrimitives": ["P01", "P03", "P05", "P07", "P08", "P12"],
+      "phases": [
+        { "id": "p1_heal_alaro", "name": "P1 治疗白熊阿拉罗 + 双女猎手小怪战", "trigger": "阿拉罗未满血", "summary": "长者99%反伤免伤禁打！治疗狂奶白熊至100%(常控95%清完怪再奶满)；优先打断猛禽衰弱、晕杀熊、30码分拉双女猎手错开50%月神之怒" },
+        { "id": "p2_minderel", "name": "P2 敏德雷尔参战 + 阿拉罗晶化助战", "trigger": "ally_hp_full: ent_alaro", "summary": "阿拉罗满血解除Boss99%护盾并周期【晶化】冰封Boss 10s(+25%火伤爆发窗)；25s精灵之火换T、躲折返旋风(中晕6s减疗75%)、四系全驱绽放/枯萎/虚弱" }
+      ],
+      "entities": [
+        { "id": "ent_minderel", "cnName": "长者敏德雷尔", "enName": "Elder Minderel", "role": "main_boss" },
+        { "id": "ent_alaro", "cnName": "白熊阿拉罗", "enName": "Ala'ro", "role": "ally_npc", "tags": ["healTo100PctForP2", "castsCrystallizeInP2"] },
+        { "id": "ent_huntress_pair", "cnName": "双女猎手 (阿兰德拉 & 希兰德里斯)", "enName": "Huntress Aelandra & Sylandris", "role": "add_miniboss", "tags": ["keep30ydApart", "lunarRageAt50Pct"] },
+        { "id": "ent_talon_claw_sentinel", "cnName": "猛禽/利爪德鲁伊 & 黑棘哨兵", "enName": "Druids of Talon/Claw & Sentinels", "role": "add_mob" }
+      ],
+      "abilities": [
+        { "id": "heal_alaro", "cnName": "复苏阿拉罗 (P1核心)", "enName": "Restoration of Ala'ro", "school": "nature", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "P1奶满白熊解除长者99%反伤盾；1号优先打断猛禽德鲁伊【衰弱】防扣白熊血" },
+        { "id": "huntress_lunar_rage", "cnName": "双女猎手 · 月神之怒 & 辉光射线", "enName": "Lunar Rage & Lucent Beam", "trigger": "单女猎手50% HP", "channelSec": 5.0, "radiusYd": 12, "school": "arcane", "command": "CALL_SPREAD_MARK", "detail": "30码分拉躲轨道光束，逐一压进50%(近战与T撤12码)绝不双开月神之怒" },
+        { "id": "crystallize", "cnName": "阿拉罗 · 晶化 (友方助战)", "enName": "Crystallize", "sourceEntityId": "ent_alaro", "school": "frost", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "P2白熊周期冰封敏德雷尔10秒使其火伤承伤+25%，全团火法/术士/爆发对齐倾泻" },
+        { "id": "cyclonic_winds", "cnName": "折返旋风", "enName": "Cyclonic Winds / Cyclone", "school": "nature", "command": "CALL_SPREAD_MARK", "detail": "直线飞出并沿原路折返；命中晕6秒+受治疗-75%！躲去程更要躲回程" },
+        { "id": "faerie_fire", "cnName": "精灵之火", "enName": "Faerie Fire", "school": "nature", "command": "CALL_TAUNT_SWAP", "detail": "25秒巨额破甲，双坦立刻换嘲" },
+        { "id": "prismatic_affliction", "cnName": "棱彩苦痛 (绽放/枯萎/虚弱) & 月火术", "enName": "Prismatic Affliction (Bloom/Wither/Enfeeble) & Moonfire", "school": "mixed", "dispel": "magic", "command": "CALL_DISPEL_CLEANSE", "detail": "同时点名Bloom(毒)、Wither(病)、Enfeeble(咒)三子系(10s到期巨爆+降伤)及12s魔法月火，四线秒驱" }
+      ],
+      "wipeTriggers": ["P1漏断猛禽衰弱导致白熊奶不满", "双女猎手同时压进50%双月神之怒团灭", "未带齐毒/病/咒/魔四系驱散导致P2棱彩苦痛炸团"],
+      "hotfixNotes": ["12/11及12月中旬阿拉罗与敏德雷尔血量下调达20%、月火伤-10%", "12/18 修复治疗阿拉罗正确开启战斗"],
+      "notableLoot": ["海加尔峰支路紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-10",
+      "id": "boss_hs_10_stillwind",
+      "cnName": "追踪者静风",
+      "enName": "Tracker Stillwind",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "右路关底 (南麓峰无墙悬崖)",
+      "unlockRequirement": "击败长者敏德雷尔",
+      "startHpPct": 100,
+      "hpEstimate": "20人关底级 (12/16 血量与攻强约-30%)",
+      "enrageRule": "15%血量狂暴 + 永久冰冻陷阱压缩高台 + 掉崖即死",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": 5, "dps": 13 },
+      "requiredPrimitives": ["P01", "P05", "P06", "P10"],
+      "phases": [
+        { "id": "p1", "name": "悬崖风雪游侠战", "trigger": "100% -> 16%", "summary": "Boss拉中侧对人群、-75%破甲秒换T、冰箭3秒跑开防永久陷阱、3s读条呼嚎之风迎风跑防坠崖、横躲4s多重射击" },
+        { "id": "p2_enrage", "name": "15% 狂暴斩杀", "trigger": "hp_below_pct: 15", "summary": "物理伤害与攻速飙升，开全部大减伤与嗜血一波RUSH" }
+      ],
+      "entities": [
+        { "id": "ent_stillwind", "cnName": "追踪者静风", "enName": "Tracker Stillwind", "role": "main_boss" }
+      ],
+      "abilities": [
+        { "id": "pierce_armor", "cnName": "刺穿护甲", "enName": "Pierce Armor", "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "降主T护甲75%持续15秒，立刻换嘲" },
+        { "id": "serrated_barbs", "cnName": "锯齿钩刺", "enName": "Serrated Barbs", "targetCount": 5, "school": "physical", "command": "CALL_DEFENSIVE", "detail": "点5人(热修前6人)物理直伤+12-15秒强流血，5治疗分工稳抬" },
+        { "id": "freezing_arrow", "cnName": "冰冻之箭 & 永久冰冻陷阱", "enName": "Freezing Arrow & Frost Traps", "castSec": 3.0, "school": "frost", "leavesGroundZone": "permanent_frost_trap", "command": "CALL_SPREAD_MARK", "detail": "脚下刷陷阱3秒激活永久存在；踩中晕6秒+永久35%减速冰池！3秒内跑开尽量排边角" },
+        { "id": "howling_wind", "cnName": "呼嚎之风", "enName": "Howling Wind", "castSec": 3.0, "school": "nature", "command": "CALL_SPREAD_MARK", "detail": "3秒施法后由弱变强把全团推向无墙悬崖+终段大击退；预留30码背身并持续迎风奔跑防坠崖即死" },
+        { "id": "multi_shot", "cnName": "多重射击", "enName": "Multi-Shot", "castSec": 0.5, "channelSec": 4.0, "school": "physical", "command": "CALL_SPREAD_MARK", "detail": "0.5s施法+4s正面锥形扫射随机玩家方向；近战紧贴Boss方便瞬间侧步躲开" },
+        { "id": "burning_chilling_blade", "cnName": "燃烧之刃 / 寒冰之刃", "enName": "Burning Blade / Chilling Blade", "radiusYd": 20, "school": "mixed", "command": "CALL_DEFENSIVE", "detail": "燃烧之刃20码内高额火溅射(调面向)；寒冰之刃被动普攻叠坦克冰霜DoT与减速" }
+      ],
+      "wipeTriggers": ["呼嚎之风被吹下悬崖大面积减员", "刺穿护甲-75%未换坦秒T", "踩永久冰冻陷阱昏迷6秒连吃多重射击/吹落悬崖"],
+      "hotfixNotes": ["12/16 血量与攻强-30%、锯齿钩刺6->5人并降伤、正式彻底移除【痛击(Thrash)】与全团光环【酷寒(Biting Chill)】"],
+      "notableLoot": ["T1 战靴代币 (需通灵学院净化)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-11",
+      "id": "boss_hs_11_council_of_thorns",
+      "cnName": "荆棘议会",
+      "enName": "Council of Thorns",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "终局翼·翡翠前厅 (11号首领)",
+      "unlockRequirement": "全清海加尔峰左/中/右三条支路9王",
+      "startHpPct": 100,
+      "hpEstimate": "~2.5M-2.6M (4德鲁伊共享单条总血量)",
+      "enrageRule": "任意2名德鲁伊间距<20码互享光环/强化导致崩盘",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": "4-5 (必带4名稳坦)", "healers": 5, "dps": "10-11 (宁神猎+进攻驱散+强打断)" },
+      "requiredPrimitives": ["P02", "P03", "P07", "P08", "P12", "P13"],
+      "phases": [
+        { "id": "p1", "name": "四德鲁伊20码分拉战", "trigger": "100% -> 0%", "summary": "4T各拉1王保持>20码；森达里尔放底离40码飓风；0:10起每20s谁开树皮(-75%)立刻切目标；贝林30s猫↔30s熊结束自身晕10s易伤25%集火；必断梅芙宁静+宁神贝林猛虎+净化回春" }
+      ],
+      "entities": [
+        { "id": "ent_baelin", "cnName": "贝林·灰叶", "enName": "Baelin Ashleaf", "role": "council_feral", "tags": ["sharedHp", "minSep20yd", "catBearCycle30s"] },
+        { "id": "ent_sendariel", "cnName": "长者森达里尔", "enName": "Elder Sendariel", "role": "council_nature", "tags": ["sharedHp", "minSep20yd"] },
+        { "id": "ent_mave", "cnName": "梅芙·语风", "enName": "Mave Whisperwind", "role": "council_healer", "tags": ["sharedHp", "minSep20yd"] },
+        { "id": "ent_starsong", "cnName": "星歌夫人", "enName": "Lady Starsong", "role": "council_caster", "tags": ["sharedHp", "minSep20yd"] },
+        { "id": "ent_council_treants", "cnName": "树人小怪潮", "enName": "Treants", "role": "add_mob" }
+      ],
+      "abilities": [
+        { "id": "baelin_feral", "cnName": "贝林·灰叶：30s猫/熊精确循环 & 自身晕10s易伤", "enName": "Dire Cat/Bear Form, Tiger's Fury, Maul, Empowering Roar", "sourceEntityId": "ent_baelin", "intervalSec": 30, "school": "physical", "dispel": "enrage", "command": "CALL_UTILITY_COUNTER", "detail": "30s猫(斜掠x2/撕咬x3/割裂x1/猛虎之怒+30%伤x1必宁神!) ↔ 30s熊(重殴x5/强化怒吼+5%伤x1卡视野!) → 熊结束贝林自身昏迷10秒且承伤+25%为最佳爆发窗" },
+        { "id": "sendariel_hurricane", "cnName": "森达里尔：树皮术 & 40码飓风 & 自然之力", "enName": "Barkskin (-75%), Hurricane, Force of Nature", "sourceEntityId": "ent_sendariel", "firstTriggerSec": 10, "intervalSec": 20, "castSec": 3.0, "radiusYd": 40, "school": "nature", "command": "CALL_SPREAD_MARK", "detail": "0:10起每20s树皮-75%伤30s立刻切王；40码超远30s飓风(热修CD+15s，拉底部隔离)；绿圈5s后每0.5s刷树人(热修CD+10s)法猎风筝A掉" },
+        { "id": "mave_tranquility", "cnName": "梅芙：宁静 & 回春术 & 群体虫群", "enName": "Tranquility, Rejuvenation, Mass Insect Swarm", "sourceEntityId": "ent_mave", "intervalSec": 20, "interruptible": true, "school": "nature", "dispel": "offensive_magic", "command": "CALL_INTERRUPT_FOCUS", "detail": "每20s宁静必排打断链秒断；萨牧进攻驱散秒扒回春术；治疗秒驱群体虫群中毒(防-25%命中)" },
+        { "id": "starsong_arcane", "cnName": "星歌夫人：星界影响 / 星涌 / 奥术愤怒 / 月火 / 阳炎", "enName": "Astral Influence, Starsurge, Arcane Wrath, Moonfire, Sunfire", "sourceEntityId": "ent_starsong", "school": "arcane", "dispel": "magic", "command": "CALL_DISPEL_CLEANSE", "detail": "被动奥术虚弱+25%奥伤，专门坦单拉20码外并秒驱魔法DoT" }
+      ],
+      "wipeTriggers": ["四王靠近<20码叠加光环/吼声", "梅芙宁静漏断或回春未进攻驱散回满血", "贝林猛虎之怒未宁神秒坦", "飓风/树人未控住淹没治疗"],
+      "hotfixNotes": ["热修：飓风CD+15s、自然之力CD+10s、强化怒吼增伤10%->5%", "12/18 修复离开翡翠前厅正确脱战重置"],
+      "notableLoot": ["海加尔峰终局紫装"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-12",
+      "id": "boss_hs_12_nythus",
+      "cnName": "缚梦者尼苏斯",
+      "enName": "Nythus the Dreambound",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "终局翼·世界之树树巅 (12号首领)",
+      "unlockRequirement": "击败荆棘议会",
+      "startHpPct": 100,
+      "hpEstimate": "~3.3M (站桩不可移动)",
+      "enrageRule": "全程高频自然AOE治疗续航考验",
+      "victoryCondition": { "type": "boss_hp_below_pct", "pct": 10, "endQuote": "Hold! Hold, mortals. I... I am myself. (10%血量清醒转友善即判胜利!)" },
+      "recommendedComp": { "tanks": 2, "healers": "5-6", "dps": "12-13" },
+      "requiredPrimitives": ["P01", "P03", "P04", "P05", "P11", "P12", "P14"],
+      "phases": [
+        { "id": "p1_mana_build", "name": "常态蓄蓝期", "trigger": "Mana 0% -> 99%", "summary": "每2s根缚之痛硬刷、2层凋零吐息(+60%自然伤/层)换T、12码分散/沙包吃翡翠闪电、暴力秒转免疫昏迷的碾压荆棘救人" },
+        { "id": "p2_unstable_dream", "name": "不稳定之梦 (30s)", "trigger": "mana_full", "summary": "5秒施法击退全团，全团获30秒+1000%回蓝 & +15%急速；治疗回满蓝抬满团血，DPS留大招" },
+        { "id": "p3_dreamless_waking", "name": "无梦之醒 (10s 双倍爆发窗)", "trigger": "不稳定之梦结束瞬间", "summary": "尼苏斯昏迷10秒且承伤+100%！全团嗜血/药水/饰品倾泻压进10%胜利线" }
+      ],
+      "entities": [
+        { "id": "ent_nythus", "cnName": "缚梦者尼苏斯", "enName": "Nythus the Dreambound", "role": "main_boss", "hpEstimate": 3300000, "tags": ["stationary", "manaDrivenCycle", "winAt10Pct"] },
+        { "id": "ent_brambles", "cnName": "碾压荆棘", "enName": "Crushing Brambles", "role": "add_prison", "hpEstimate": 25000, "tags": ["stunImmunePostHotfix", "instantKillAt20s"] }
+      ],
+      "abilities": [
+        { "id": "rootbound_agony", "cnName": "根缚之痛 (常驻光环)", "enName": "Rootbound Agony", "intervalSec": 2, "school": "nature", "command": "CALL_DEFENSIVE", "detail": "每2秒全团持续自然AOE，5-6治疗全程硬刷" },
+        { "id": "breath_of_decay", "cnName": "凋零吐息", "enName": "Breath of Decay", "school": "nature", "command": "CALL_TAUNT_SWAP", "detail": "正面锥形自然吐息，每层自然承伤+60%；头朝左前外侧，严格2层换坦" },
+        { "id": "emerald_lightning", "cnName": "翡翠闪电", "enName": "Emerald Lightning", "radiusYd": 12, "school": "nature", "command": "CALL_SPREAD_MARK", "detail": "点名距Boss最远玩家，12码内最多连跳20人！全团12码分散或最远沙包单吃" },
+        { "id": "crushing_brambles", "cnName": "碾压荆棘 (碾压拥抱)", "enName": "Crushing Brambles (Crushing Embrace)", "targetCount": 6, "castSec": 20.0, "school": "nature", "command": "CALL_INTERRUPT_FOCUS", "detail": "困住5-6人(~25k血荆棘)读条20秒超时即死；热修后已免疫昏迷！须纯暴力转火秒救(猎人可假死规避)" },
+        { "id": "unstable_dream_waking", "cnName": "不稳定之梦 → 无梦之醒", "enName": "Unstable Dream -> Dreamless Waking", "trigger": "100%蓝量", "castSec": 5.0, "school": "nature", "command": "CALL_BURST_OR_HEAL_ALLY", "detail": "30秒回蓝+1000%/急速+15% → 紧接Boss昏迷10秒承伤+100%终极爆发窗" }
+      ],
+      "wipeTriggers": ["碾压荆棘转火慢超过20秒连死5-6人", "翡翠闪电站堆弹满20人灭团", "未把大招留给10秒无梦之醒导致蓝耗枯竭"],
+      "hotfixNotes": ["12/17-18 回调碾压荆棘伤害异常并锁定免疫昏迷"],
+      "notableLoot": ["【扭曲的世界之树枝干】(传说治疗橙杖塔德拉米尔唯一掉落胚子!)"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "HS-13",
+      "id": "boss_hs_13_wild_king",
+      "cnName": "荒野之王",
+      "enName": "The Wild King (Valdrus Blackthorne)",
+      "raidId": "raid_hyjal_summit",
+      "raidSize": 20,
+      "wing": "终局翼·世界之巅 (13号最终尾王)",
+      "unlockRequirement": "击败缚梦者尼苏斯",
+      "startHpPct": 100,
+      "hpEstimate": "初版~4M → 12/16热修血量-40%(约2.4M)",
+      "enrageRule": "85%永久梦境陨落 + 65%每8秒自爆荒野之灵 + 45%每10秒3滩回血绿池同化多重软狂暴",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": 2, "healers": "4-5", "dps": "13-14 (萨满绝对MVP: 战栗/根基/清毒/自然抗)" },
+      "requiredPrimitives": ["P01", "P03", "P05", "P06", "P07", "P11", "P13"],
+      "phases": [
+        { "id": "p1_shapeshift", "name": "P1 三形态30秒轮换", "trigger": "100% -> 45%", "summary": "每30秒在渡鸦(恐惧+重度撕裂-50%受疗换T)、雷霆蜥蜴(主T起跳闪电链孤岛+根基+冲锋15码晕)、蜘蛛(集中A茧+清毒)间切换" },
+        { "id": "p1_85_dreamfall", "name": "85% 梦境陨落激活", "trigger": "hp_below_pct: 85", "summary": "永久激活每2秒全团不可驱散自然AOE" },
+        { "id": "p1_65_spirits", "name": "65% 万灵之召激活", "trigger": "hp_below_pct: 65 (日志偶见63%)", "summary": "每8秒从外符文刷1只荒野之灵凝视随机人，入10码即毁灭自爆！最高优先级零触身点杀/过Boss顺劈" },
+        { "id": "p2_wild_form", "name": "P2 45% 野性形态终局", "trigger": "hp_below_pct: 45 (15s转阶段读条)", "summary": "集合恶毒+重度撕裂+惊惧尖啸+主T起跳闪电链+梦境陨落+荒野之灵，并新增每10秒3滩【同化】绿池(踩之掉血且等量奶Boss!)，嗜血全爆发RUSH" }
+      ],
+      "entities": [
+        { "id": "ent_wild_king", "cnName": "荒野之王 瓦德鲁斯·黑棘", "enName": "The Wild King", "role": "main_boss", "hpEstimate": 2400000 },
+        { "id": "ent_silken_tomb", "cnName": "丝质坟墓 (x5)", "enName": "Silken Tomb", "role": "add_prison", "tags": ["freePlayerOnDeath"] },
+        { "id": "ent_wild_spirit", "cnName": "荒野之灵", "enName": "Wild Spirit", "role": "add_priority", "tags": ["fixate", "lethalDetonateAt10yd"] }
+      ],
+      "abilities": [
+        { "id": "dire_laceration", "cnName": "重度撕裂", "enName": "Dire Laceration", "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "每2秒~1,250物理流血 + 受治疗-50%持续30秒！中者立刻换坦" },
+        { "id": "dreadful_screech", "cnName": "惊惧尖啸 (渡鸦/P2)", "enName": "Dreadful Screech", "targetCount": 5, "radiusYd": 30, "school": "shadow", "dispel": "magic", "command": "CALL_DISPEL_CLEANSE", "detail": "恐惧5人10秒；萨满战栗图腾+牧骑秒驱魔法" },
+        { "id": "chain_lightning_wk", "cnName": "闪电链 (雷霆蜥蜴/P2)", "enName": "Chain Lightning", "school": "nature", "command": "CALL_UTILITY_COUNTER", "detail": "永远从主T起跳最多跳15人且递增！主T必须单独站孤岛位，萨满轮插【根基图腾】吸收" },
+        { "id": "savage_slam", "cnName": "野蛮猛击 (雷霆蜥蜴)", "enName": "Savage Slam", "castSec": 3.0, "radiusYd": 15, "school": "physical", "command": "CALL_SPREAD_MARK", "detail": "冲锋随机目标后3秒砸地15码巨伤+晕4秒；立刻撤出15码" },
+        { "id": "silken_tomb_malignancy", "cnName": "丝质坟墓 & 恶毒 (蜘蛛/P2)", "enName": "Silken Tomb & Malignancy", "targetCount": 5, "school": "nature", "dispel": "poison", "command": "CALL_INTERRUPT_FOCUS", "detail": "蜘蛛形态集中AOE破5茧救人 + 清毒图腾解5人30秒恶毒毒DoT(每3s跳)" },
+        { "id": "dreamfall", "cnName": "梦境陨落", "enName": "Dreamfall", "trigger": "85% HP永久", "castSec": 3.0, "intervalSec": 2, "school": "nature", "command": "CALL_DEFENSIVE", "detail": "每2秒全团不可驱散自然AOE直到结束" },
+        { "id": "convoke_spirits", "cnName": "万灵之召 (荒野之灵)", "enName": "Convoke the Spirits (Wild Spirit)", "trigger": "65% HP起每8秒", "intervalSec": 8, "radiusYd": 10, "school": "nature", "command": "CALL_KITE_CONTROL", "detail": "每8秒刷自爆灵体凝视玩家，近身10码全团毁灭！最高优先级远程秒杀或引过Boss顺劈" },
+        { "id": "assimilation", "cnName": "同化 (P2绿水池)", "enName": "Assimilation", "trigger": "45% P2起每10秒3滩", "intervalSec": 10, "school": "nature", "leavesGroundZone": "assimilation_heal_pool", "command": "CALL_SPREAD_MARK", "detail": "50码内刷3滩绿池，玩家踩入掉血且等量回复Boss血量！坦克立刻拉离、全团秒出绿水" }
+      ],
+      "wipeTriggers": ["荒野之灵触身10码自爆团灭", "主T未站孤岛导致闪电链从主T弹穿15人全灭", "重度撕裂-50%受疗未换坦倒T", "P2踩同化绿池疯狂给Boss回血拖崩"],
+      "hotfixNotes": ["12/16 血量-40%(曾笔误写成60%)、荒野之灵血量-25%、梦境陨落周期伤-15%"],
+      "notableLoot": ["T1 胸甲代币 (需塑造者之台净化)", "22格毕业大饰物袋任务完成", "橙杖终极灌注"],
+      "confidence": "multi_source_verified"
+    },
+    {
+      "code": "ONY-01",
+      "id": "boss_ony_01_onyxia",
+      "cnName": "奥妮克希亚",
+      "enName": "Onyxia",
+      "raidId": "raid_onyxias_lair",
+      "raidSize": 40,
+      "wing": "尘泥沼泽·奥妮克希亚的巢穴",
+      "unlockRequirement": "全团40人背包携带【龙火护符】；进本清除全部世界Buff",
+      "startHpPct": 100,
+      "hpEstimate": "本体~4M (初版~6M, 12/16 -33%); 龙人守卫~470k (12/16 -30%)",
+      "enrageRule": "P3熔岩裂缝+每20-30s全团恐惧压力",
+      "victoryCondition": { "type": "boss_hp_zero" },
+      "recommendedComp": { "tanks": "2-3", "healers": "7-10", "dps": "27-30" },
+      "requiredPrimitives": ["P01", "P03", "P05", "P06", "P10", "P13"],
+      "phases": [
+        { "id": "p1_ground", "name": "P1 地面战 (100% -> 65%)", "trigger": "100% -> 65%", "summary": "主T拉12点背靠北墙(无限服全程可嘲讽!)；每10-15s击飞-25%仇恨；近战站龙腹两侧防扫尾进蛋洞；法系控蓝" },
+        { "id": "p2_air", "name": "P2 空中战 (65% -> 40%)", "trigger": "hp_below_pct: 65", "summary": "起飞清P1仇恨；新增2-3只~470k血精英龙人守卫(每23s点燃武器/每41s 5s读条冲击新星，优先点杀+缴械)；A清雏龙；8码分散躲清仇恨火球；垂直横躲直线穿场深呼吸" },
+        { "id": "p3_final", "name": "P3 最终地面战 (40% -> 0%)", "trigger": "hp_below_pct: 40", "summary": "落地起每20-30s 1.5s读条35码全团恐惧(战栗/防恐结界/狂暴之怒)+嘲讽拉回12点+躲发光熔岩裂缝RUSH至0%" }
+      ],
+      "entities": [
+        { "id": "ent_onyxia", "cnName": "奥妮克希亚", "enName": "Onyxia", "role": "main_boss", "hpEstimate": 4000000, "tags": ["tauntableInWoWForever"] },
+        { "id": "ent_lair_guard", "cnName": "奥妮克希亚巢穴守卫 (新增中龙)", "enName": "Onyxian Lair Guard", "role": "add_elite", "hpEstimate": 470000, "tags": ["disarmable", "blastNova12yd"] },
+        { "id": "ent_whelps", "cnName": "奥妮克希亚雏龙", "enName": "Onyxian Whelps", "role": "add_mob" }
+      ],
+      "abilities": [
+        { "id": "flame_breath_cleave", "cnName": "烈焰吐息 & 顺劈斩", "enName": "Flame Breath & Cleave", "school": "fire", "command": "CALL_TAUNT_SWAP", "detail": "正面秒杀喷火，龙头固定12点朝墙" },
+        { "id": "knock_away", "cnName": "龙翼打击 (击飞降仇恨)", "enName": "Knock Away", "intervalSec": 12, "school": "physical", "command": "CALL_TAUNT_SWAP", "detail": "每10-15s击飞主T并降低25%仇恨；背靠北墙+副T保二仇恨/可嘲讽救场" },
+        { "id": "tail_sweep", "cnName": "扫尾", "enName": "Tail Sweep", "school": "physical", "command": "CALL_SPREAD_MARK", "detail": "龙尾击飞昏迷3秒，扫进两侧蛋洞直接孵满屏雏龙团灭" },
+        { "id": "lair_guard_blast_nova", "cnName": "巢穴守卫 · 冲击新星 & 点燃武器 (无限服新增)", "enName": "Onyxian Lair Guard (Blast Nova & Ignite Weapon)", "sourceEntityId": "ent_lair_guard", "intervalSec": 41, "castSec": 5.0, "radiusYd": 12, "school": "fire", "command": "CALL_INTERRUPT_FOCUS", "detail": "P2新增~470k血中龙：每23s点燃武器、每41s 5s读条12码冲击新星；优先点杀+缴械+躲12码" },
+        { "id": "fireball_threat_reset", "cnName": "火球术 (8码清仇恨)", "enName": "Fireball & Engulfing Flames", "radiusYd": 8, "school": "fire", "command": "CALL_SPREAD_MARK", "detail": "P2红圈8码溅射且命中重置目标仇恨；全团8码分散" },
+        { "id": "deep_breath", "cnName": "深呼吸 (直线穿场)", "enName": "Deep Breath", "school": "fire", "command": "CALL_SPREAD_MARK", "detail": "从当前钟点直线冲锋穿场至对面墙；垂直于龙身轴线横向跑去两侧墙边" },
+        { "id": "bellowing_roar_lava", "cnName": "低沉咆哮 & 熔岩裂缝", "enName": "Bellowing Roar & Lava Eruptions", "trigger": "P3 (<40% HP)", "intervalSec": 25, "castSec": 1.5, "radiusYd": 35, "school": "fire", "command": "CALL_DEFENSIVE", "detail": "每20-30s(均~20s) 1.5s施法35码全团4-5s恐惧后地板发光喷发熔岩；战栗+防恐+狂暴之怒+嘲讽回位+躲火线" }
+      ],
+      "wipeTriggers": ["P1扫尾把人扫进蛋洞孵雏龙", "P2中龙未拉稳/冲击新星炸近战", "P2站中场未横躲深呼吸被烧光", "P3落地主T被恐未防恐导致龙头喷大团"],
+      "hotfixNotes": ["12/16 本体血量-33%(~6M->~4M)、小怪/守卫血量-30%(守卫约~470k)"],
+      "notableLoot": ["T1 头盔代币 (需黑石塔上层击杀达基萨斯将军净化)", "315剥皮产出奥妮克希亚鳞片"],
+      "confidence": "multi_source_verified"
+    }
+  ]
+}

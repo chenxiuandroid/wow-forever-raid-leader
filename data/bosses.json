@@ -1,0 +1,2367 @@
+[
+  {
+    "id": "boss_barrow_chillhowl",
+    "name": "寒嚎",
+    "subtitle": "深穴 1 号首领 · 白霜叠层 / 雪球 / 寒冷风暴",
+    "raidName": "深穴（10人）",
+    "raidSize": 10,
+    "arenaStyle": "frost_cave",
+    "recommendedWeek": 1,
+    "tacticsTip": "主T边缘背对人群，白霜猛击高层或寒冷风暴吸人落地瞬间立刻换T并压减伤；远程保持8码分散躲石笋和横向躲雪球。",
+    "maxHp": 480000,
+    "enrageSec": 150,
+    "lootTableId": "loot_barrow_chillhowl",
+    "mechanics": [
+      {
+        "id": "mech_frostbite_stack",
+        "name": "白霜猛击（叠层易伤）",
+        "intervalSec": 11,
+        "castSec": 2.4,
+        "warnText": "主T白霜易伤叠高且不可驱散！狗团快喊副T换嘲！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 2450,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "寒嚎每 ~10 秒对主坦施放 1 秒读条「白霜猛击」，造成高额冰霜重击并叠加永久性「严寒」（每层使后续白霜猛击伤害 +2%，不可驱散、不可无敌/冰箱清除）。",
+          "tankTask": "主坦开怪贴入口外墙背对人群；严寒叠至 8–10 层（极限 15 层）立刻喊副坦嘲讽换 T，吸人落地瞬间副坦必须抢嘲接白霜。",
+          "healerTask": "盯紧主坦严寒层数与读条，高层白霜前预读大治疗与真言术：盾，防止「双冰刺 + 白霜猛击」连招瞬秒坦克。",
+          "dpsTask": "近战严禁站在寒嚎正面吃顺劈，换坦交接瞬间稍微收手 1 秒防 OT 甩头。",
+          "wipeTrap": "野团常以为「严寒」能靠驱散或无敌清掉导致主坦硬扛到 20 层暴毙；另外吸人落地后若副坦没及时嘲讽，主坦常被直接拍死！"
+        }
+      },
+      {
+        "id": "mech_twin_ice_spikes",
+        "name": "石笋隆起 & 雪球投掷",
+        "intervalSec": 15,
+        "castSec": 3.5,
+        "warnText": "远程脚下刷双冰刺并锁定雪球弹道！标光柱快横向分散！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "石笋隆起会在随机玩家脚下爆发 5 码冰刺；雪球投掷锁定一名非近战目标丢出巨型雪球，落点 5 码溅射近乎秒杀脆皮。",
+          "tankTask": "稳住 Boss 朝向与位置，切忌随意大幅左右晃动打乱远程的 5–8 码分散站位。",
+          "healerTask": "保持与远程同样 5–8 码分散，雪球飞向自己时先横向躲落点再补血，不要站桩读条硬吃。",
+          "dpsTask": "全团（含近战）全程保持 5–8 码松散站位；远程站远留反应时间，看雪球阴影立刻「横向左右平移」，绝不要顺着弹道前后跑！",
+          "wipeTrap": "远程扎堆站桩吃一发雪球直接一死死仨；或者只顾前后退却依然沿着雪球飞行直线吃满溅射！"
+        }
+      },
+      {
+        "id": "mech_glacial_execution",
+        "name": "寒冷风暴（吸人+冰面死刑）",
+        "intervalSec": 22,
+        "castSec": 4,
+        "warnText": "寒嚎开始全团拉拽并留冰面！立刻喊交大减伤保团血！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3450,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "寒冷风暴引导 10 秒，持续将全团强拉至 Boss 脚下并伴随全场暴风雪掉血；引导结束第 11 秒立刻砸出「暴怒打击」，20 码内（含坦克）毁灭性冰伤！",
+          "tankTask": "引导第 8–9 秒同样必须撤出 20 码范围防被暴怒打击秒杀，砸完落地瞬间立刻交盾墙/破釜冲回接仇恨。",
+          "healerTask": "吸人暴风雪期间全团预铺 HoT、刷盾与群抬，确保所有人满血跑出 20 码外并在砸地前后交团队大减伤。",
+          "dpsTask": "引导一开始立刻背对 Boss 反向持续按 W 奔跑对抗吸力（可交疾跑/闪现），第 10 秒前务必确保自己站在 20 码黄圈之外！",
+          "wipeTrap": "近战贪输出或主坦舍不得拉走导致留在 20 码内，第 11 秒一锤砸下去直接半团躺尸！"
+        }
+      },
+      {
+        "id": "mech_permafrost_drag",
+        "name": "永冻冰面（沿墙带位）",
+        "intervalSec": 26,
+        "castSec": 3.2,
+        "warnText": "寒嚎脚下留出大片永久冰面！快标光柱喊主T沿墙拉开 30 码换位！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "每次暴怒打击砸地后会在原地留下永久减速且持续掉血的「积雪冰面」，整场不消失，构成场地空间压缩软狂暴。",
+          "tankTask": "每次砸地生成冰面后，主坦立刻沿外墙顺/逆时针把寒嚎拖走 30–50 码到干净空地，最大化节约房间边缘空间。",
+          "healerTask": "跟紧坦克与大团一起沿外圈平移，避免被旧冰面隔断视野卡到治疗距离。",
+          "dpsTask": "严禁踩在老冰面上贪读条，提前沿外圈提前落位，确保下一轮吸人时背后留有干净跑道。",
+          "wipeTrap": "坦克把寒嚎一直拉在房间正中央，三轮后中场全被永久冰面铺满，全团减速根本跑不出 20 码！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_tangleclaw",
+    "name": "长者纠爪",
+    "subtitle": "深穴 2 号首领 · 熊怪萨满 / 四系双图腾",
+    "raidName": "深穴（10人）",
+    "raidSize": 10,
+    "arenaStyle": "totem_grove",
+    "recommendedWeek": 3,
+    "tacticsTip": "单坦不换嘲但极考验转火口诀：先火图腾（防烈焰新星团灭）→ 后水图腾（破水牢救人）/ 风图腾（压攻速）→ 最后清土元素，全程分散防闪电链！",
+    "maxHp": 610000,
+    "enrageSec": 170,
+    "lootTableId": "loot_barrow_tangleclaw",
+    "mechanics": [
+      {
+        "id": "mech_chain_lightning",
+        "name": "熊怪闪电链",
+        "intervalSec": 12,
+        "castSec": 2.8,
+        "warnText": "长者纠爪读条闪电链！全团保持分散别打连连看！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "长者纠爪读条 3 秒「闪电链」，随机点名一名玩家造成约半血自然伤害，并向近距离队友连续弹跳最多 5 人。",
+          "tankTask": "本王可单坦（开荒保守 2 坦），主坦稳拉 Boss 背对大团，远离远程治疗堆防止连跳。",
+          "healerTask": "远程治疗全程保持 5 码以上分散，有人中水牢时立刻单抬防叠加闪电链猝死。",
+          "dpsTask": "近战站背输出，远程严格 5 码分散绝不贴贴，有反制/脚踢按团长节奏辅助压制。",
+          "wipeTrap": "治疗扎堆站在一起被一发闪电链弹穿 5 个人，刚好撞上火图腾脉冲瞬间全团血崩！"
+        }
+      },
+      {
+        "id": "mech_fire_water_totem",
+        "name": "火+水双图腾（先火后水牢）",
+        "intervalSec": 17,
+        "castSec": 3.5,
+        "warnText": "场上刷出火图腾+碾压水牢！快喊全团第一时间转火秒火图腾救人！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 3150,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "周期召唤四系图腾中的 2 根（30% 血量「图腾复苏」四根齐出并回满旧图腾血！）。所有图腾免疫 AOE 与顺劈，必须单体切目标硬打！火图腾每跳叠加 +20% 易伤；水图腾将玩家关进水牢气泡昏迷掉血。",
+          "tankTask": "拉稳本体位置方便近战第一时间转火身旁的火图腾，30% 血前务必提醒全团先清完旧图腾再压入 P2！",
+          "healerTask": "有人进水牢立刻给盾和持续治疗；若自己被关且没法解，第一时间在麦里喊 DPS 打碎水牢救人。",
+          "dpsTask": "绝对口诀：先单点秒杀🔥火图腾 → 立刻单点打破💧水牢气泡救人 → 再拆水图腾！严禁用顺劈/AOE 偷懒，图腾吃不到 AOE！",
+          "wipeTrap": "无限服头号坑点：打掉水图腾不会自动释放已被关进水牢的队友！必须先打碎水牢气泡救人！且 30% 前留残血图腾会瞬间满血！"
+        }
+      },
+      {
+        "id": "mech_wind_frenzy",
+        "name": "风图腾·狂暴突袭",
+        "intervalSec": 22,
+        "castSec": 3.5,
+        "warnText": "风图腾叠起攻速狂暴！主T血线电梯，立刻喊压坦克大减伤！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "tank_cone",
+        "baseDamage": 3650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "风图腾在场期间，长者纠爪每次近战平砍都会为自己叠加一层「狂暴突袭」，每层提高 +10% 攻击速度，主坦血线瞬间过山车！",
+          "tankTask": "一旦刷出「火+风」双图腾，趁 DPS 先杀火图腾的几秒内主坦必须直接交盾墙/破釜/饰品硬扛高攻速平砍！",
+          "healerTask": "风图腾未清掉前切忌断主坦刷血，卡读条连续大治疗顶住连砍电梯血。",
+          "dpsTask": "秒掉火图腾与水牢后，全团立刻单体转火拆掉风图腾，绝不放任 Boss 攻速叠上天。",
+          "wipeTrap": "「火+风」同时出时大家全盯着火图腾，主坦省大减伤舍不得开，3 秒内直接被叠满攻速的熊怪两爪拍死！"
+        }
+      },
+      {
+        "id": "mech_earth_rumbler",
+        "name": "大地拉姆布勒图腾（小怪潮）",
+        "intervalSec": 28,
+        "castSec": 3.2,
+        "warnText": "大地土元素群刷出并直扑治疗！喊副T嘲讽接怪并控杀！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "add_spawn",
+        "baseDamage": 2300,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "土图腾初始召唤 4 只土元素小怪并持续刷怪，仇恨倾向扑向治疗；但只要拆掉土图腾，场上所有土元素会瞬间自动消失！",
+          "tankTask": "副坦（或风筝位）拉住土元素仇恨控在人群外，千万别让它们摸到治疗，引导 DPS 直接拆图腾。",
+          "healerTask": "看到土元素刷出向副坦方向靠拢，不要反向跑远导致坦克接不到怪。",
+          "dpsTask": "优先级排在火/水牢/风之后；不要傻傻逐只单杀土元素，直接单体集火把土图腾打爆，小怪会自动清零！",
+          "wipeTrap": "野团 DPS 追着 4 只土元素一只只慢慢打，结果土图腾源源不断刷怪直接把蓝耗干！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_sonia",
+    "name": "索尼娅·暗影之谷",
+    "subtitle": "深穴牢狱 8 号尾王 · 暗影化身 / 冰箱挡箭逃课",
+    "raidName": "深穴·牢狱（10人）",
+    "raidSize": 10,
+    "arenaStyle": "shadow_prison",
+    "recommendedWeek": 4,
+    "tacticsTip": "需守望者胸针开门！暗影打击及时换T；黑夜阶段外圈顺时针躲紫圈激光；P3化身开法反须物理集火、法师冰箱与骑士无敌站前排帮挡暗影箭！",
+    "maxHp": 720000,
+    "enrageSec": 180,
+    "lootTableId": "loot_barrow_sonia",
+    "mechanics": [
+      {
+        "id": "mech_shadow_strike",
+        "name": "暗影打击（高层破甲）",
+        "intervalSec": 12,
+        "castSec": 2.4,
+        "warnText": "索尼娅暗影打击劈向主T！立刻喊副T换嘲接稳！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 2700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "白天阶段索尼娅先「强力踢击」击退主坦，紧接投掷「暗影飞刀（暗影打击）」：高额暗伤 + 减速 + 护甲降低 95% 持续 14 秒！",
+          "tankTask": "主坦全程背贴外墙防被踢飞！标准打法：飞刀落地副坦秒嘲换 T；国服高阶逃课法：主 T+萨满同站「根基图腾」直接吞掉飞刀！",
+          "healerTask": "若主坦失误裸吃 -95% 护甲且没换走，圣骑士立刻秒给「保护祝福」或压全大减伤强保！",
+          "dpsTask": "白天阶段远程治疗严格保持 10 码分散防「刀扇」连带多人吃 15 秒流血。",
+          "wipeTrap": "主坦背没靠墙被踢飞，又顶着 -95% 护甲连吃两记平砍直接暴毙！"
+        }
+      },
+      {
+        "id": "mech_night_raven_laser",
+        "name": "天黑捉迷藏 & 渡鸦激光",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "场地陷入黑夜！快标光柱喊全团顺时针躲紫陷阱把激光拉外圈！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "75% / 50% / 25% 触发 22 秒黑夜「暗影帷幕」：地面出现隐蔽紫陷阱（踩中定身 6 秒），同时场边渡鸦雕像发射追踪激光（第 1 次黑夜 1 道，第 2/3 次 2 道）！",
+          "tankTask": "黑夜来临立刻大喊全团抱紧主坦集合，沿预设方向（顺/逆时针）集体平缓沿外圈移动躲紫陷阱与暗影池！",
+          "healerTask": "紧跟大团步伐移动施法，被渡鸦激光点名时优先自保并单抬激光目标。",
+          "dpsTask": "绝不乱踩黑夜紫圈；被渡鸦激光点名立刻拉离大团，利用房间柱子卡视野（LoS）或外圈风筝，严禁把激光横扫过人群！",
+          "wipeTrap": "黑夜一来全团四散乱跑踩满定身陷阱，加上两道渡鸦激光直接横扫大团瞬间减员过半！"
+        }
+      },
+      {
+        "id": "mech_vengeance_avatar",
+        "name": "复仇化身（法术反射护盾）",
+        "intervalSec": 21,
+        "castSec": 3.2,
+        "warnText": "复仇化身开启法术反射！喊法系停手、盗贼战士立刻转火秒掉化身！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 2400,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "~20% 血量召唤精英大怪「复仇化身」，期间索尼娅本体获得 99% 减伤；且复仇化身会开启「法术反射护盾」！击杀化身后索尼娅昏迷易伤 10 秒！",
+          "tankTask": "副坦第一时间稳接复仇化身，主坦继续拉好 99% 减伤的索尼娅防乱跑。",
+          "healerTask": "严防法系吃法反残血猝死，并备好全团大抬衔接化身死后的 10 秒嗜血 RUSH！",
+          "dpsTask": "全团立刻停打 99% 盾本体转火化身！化身开法反时「法系立刻停手防自秒」，盗贼/战士/猎人开爆发秒掉化身，随后 10 秒易伤开嗜血一波带走索尼娅！",
+          "wipeTrap": "法系没看「法术反射」一发大火球把自己反死；另外打死索尼娅后千万别离本——复活她尸体可开隐藏老九！"
+        }
+      },
+      {
+        "id": "mech_soul_barrage",
+        "name": "复仇之魂暗影箭雨",
+        "intervalSec": 26,
+        "castSec": 3.6,
+        "warnText": "漫天暗影箭来袭！喊法师冰箱、骑士无敌排排站开团减挡箭！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3450,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "P3 复仇化身存活期间会刷出不可击杀的「复仇之魂」，持续朝距离最近的玩家发射高额暗影法球（暗影箭雨）。",
+          "tankTask": "配合高暗抗位控制近点站位，掩护物理组全速击杀复仇化身（化身一死小影全部消失）。",
+          "healerTask": "全团暗影箭压力极大，提前吃暗影防护药水并交出全团盾墙/宁静/减伤链。",
+          "dpsTask": "国服逃课神技：法师开「冰箱」、圣骑士开「无敌」站最前排帮全团吸收暗影法球，物理组争分夺秒秒掉化身！",
+          "wipeTrap": "没人帮挡暗影法球且化身打得太慢，脆皮治疗连吃三发暗影箭倒下直接崩盘！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_thorns_council",
+    "name": "荆棘议会",
+    "subtitle": "海加尔峰 20 人终局翼 · 四德鲁伊共享血量",
+    "raidName": "海加尔峰（20人）",
+    "raidSize": 20,
+    "arenaStyle": "hyjal_council",
+    "recommendedWeek": 5,
+    "tacticsTip": "四位德鲁伊共用血量且须隔开20码：贝林·灰叶（野德猫/熊切态+猛虎之怒）须副T接怪；森达里尔刮40码大飓风+召树人；梅芙引导宁静必须第一时间打断链摁死！",
+    "maxHp": 1150000,
+    "enrageSec": 180,
+    "lootTableId": "loot_hyjal_thorns",
+    "mechanics": [
+      {
+        "id": "mech_baelin_bear_fury",
+        "name": "贝林·灰叶 猛虎之怒/熊形态",
+        "intervalSec": 12,
+        "castSec": 2.6,
+        "warnText": "贝林·灰叶切换野性形态并开猛虎之怒！快喊副T换嘲接怪+猎人宁神！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "四德鲁伊共享 250 万血量且必须彼此隔开 20 码！野德「贝林·灰叶」每 30 秒切换猫/熊形态：猫开「猛虎之怒 +30% 物理伤」、熊开「强化怒吼」给视线内盟友全伤 +10%！但熊形态结束瞬间会自我昏迷 10 秒且易伤 +25%！",
+          "tankTask": "全团需 4 坦各自单拉一王严守 20 码隔离！抗贝林的坦克将其卡柱子/卡视野单拉防强化怒吼加成另外三王！",
+          "healerTask": "熊形态「重殴」单下破万，死盯贝林坦克血线直到其进入 10 秒昏迷喘息窗。",
+          "dpsTask": "猎人第一时间秒打「宁神射击」驱散猛虎之怒！熊形态结束的 10 秒 +25% 易伤窗全团集火猛灌伤害！",
+          "wipeTrap": "猎人漏打宁神驱散猛虎之怒导致贝林坦克 3 秒暴毙；或者两王拉进 20 码互享光环瞬间团灭！"
+        }
+      },
+      {
+        "id": "mech_sendaril_cyclone",
+        "name": "长者森达里尔 40码大飓风",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "长者森达里尔刮起40码大飓风！狗团标光柱喊远程治疗立刻撤出风圈！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "cyclone_zone",
+        "baseDamage": 3250,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "自然德「长者森达里尔」每 20 秒给盟友套 -75% 承伤「树皮术」，并施放 40 码超远射程「飓风」（每 3 秒自然伤 + 强减速）！",
+          "tankTask": "专坦将森达里尔拉在场地斜坡底部/远角隔离 40 码飓风，远离大团与其余三王。",
+          "healerTask": "远离森达里尔 20 码防受其被动「翡翠影响」受治疗 -15%，出飓风瞬间移出。",
+          "dpsTask": "看见谁套了 -75%「树皮术」立刻切打其他无盾王；出 40 码飓风秒撤，绝不硬吃减速！",
+          "wipeTrap": "DPS 傻傻死打套着 -75% 树皮术的目标，同时远程吃满 40 码飓风被减速困死在圈里！"
+        }
+      },
+      {
+        "id": "mech_maeve_tranquility",
+        "name": "梅芙·群体宁静引导",
+        "intervalSec": 20,
+        "castSec": 3.2,
+        "warnText": "梅芙开始读条「宁静」给四王回血！快喊盗贼法师打断链摁死！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "heal_channel",
+        "baseDamage": 1850,
+        "healsBossPercent": 10,
+        "guide": {
+          "mechanicDetail": "恢复德「梅芙·语风」每 20 秒引导一次全团强力「宁静」狂抬四王共享血条！还会套「回春术」与减 25% 命中的「群体虫群」！",
+          "tankTask": "专坦死死贴住梅芙卡住打断位置，保持 20 码外独立区域。",
+          "healerTask": "萨满/牧师进攻驱散秒扒梅芙套的「回春术」；奶德/萨满/骑士秒驱「群体虫群」中毒防物理狂 Miss！",
+          "dpsTask": "专人排死近战打断链 100% 秒断每一轮「宁静」！漏断 3 秒四王血量直接回满前功尽弃！",
+          "wipeTrap": "打断组贪转火跑去打贝林易伤窗，没人看梅芙读出满额宁静直接奶回 25 万血！"
+        }
+      },
+      {
+        "id": "mech_treant_stampede",
+        "name": "树人狂潮冲撞人群",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "大片树人小怪扑向斜坡人群！快喊团减保命并让法猎风筝！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3400,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "森达里尔播下种子 5 秒后炸出一大波「树人狂潮」冲向斜坡人群，同时星歌夫人远程狂轰星涌/月火叠加奥术易伤 +25%！",
+          "tankTask": "确保第 4 名坦/法坦单拉星歌夫人隔开 20 码，副坦协助拦截冲向治疗的树人潮。",
+          "healerTask": "秒驱星歌夫人挂的月火/阳炎魔法 DoT，树人冲撞期开启团队大减伤稳血！",
+          "dpsTask": "法师冰环暴风雪 + 猎人冰霜陷阱第一时间减速风筝并 A 光树人，绝不让树人拍到治疗！",
+          "wipeTrap": "树人刷出后没人控减速直接扑倒斜坡上的治疗组，4 名坦克瞬间全部断奶崩盘！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_wild_king",
+    "name": "荒野之王",
+    "subtitle": "海加尔峰 20 人最终尾王 · 世界之巅终极硬件大考",
+    "raidName": "海加尔峰·峰顶（20人）",
+    "raidSize": 20,
+    "arenaStyle": "wild_summit",
+    "recommendedWeek": 7,
+    "tacticsTip": "20人终极决战！高频全团AOE需严密减伤链，野性践踏换坦与狂暴打断绝不能漏，全员吃满自然侵攻合剂在狂暴前极限压死！",
+    "maxHp": 1360000,
+    "enrageSec": 190,
+    "lootTableId": "loot_hyjal_wild_king",
+    "mechanics": [
+      {
+        "id": "mech_wild_trample",
+        "name": "荒野践踏（破甲换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "荒野之王蓄力重踏破甲！主副T立刻换嘲防瞬秒！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "海加尔峰 20 人最终尾王（掉 T1 胸甲代币）！P1 每 30 秒轮换渡鸦/雷霆蜥蜴/蜘蛛形态；渡鸦「重度撕裂」挂 30 秒强流血 + 受到治疗 -50%！",
+          "tankTask": "主坦一中重度撕裂（-50% 减疗）副坦秒嘲！雷霆蜥蜴形态主坦必须单独站孤岛远离所有近战/远程防主坦起跳 15 跳闪电链！",
+          "healerTask": "双坦流血压力大，萨满为本战绝对 MVP：战栗（防惊惧尖啸恐惧）、根基（吞闪电链）、清毒（驱恶毒）、自然抗全插满！",
+          "dpsTask": "蜥蜴冲锋「野蛮猛击」3 秒读条立刻撤出 15 码防昏迷秒杀；蜘蛛「丝质坟墓」提前居中一波 A 爆救人！",
+          "wipeTrap": "雷霆蜥蜴形态近战还贴着主坦站，闪电链从主坦起跳连弹 15 次且每跳递增瞬间电光全团！"
+        }
+      },
+      {
+        "id": "mech_primal_storm",
+        "name": "世界树风暴裂隙",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "峰顶裂开风暴圈！狗团标光柱喊20人全员散开别吃连环风！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "cyclone_zone",
+        "baseDamage": 3500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "45% 血量 15 秒转阶段进入终极「野性形态」集合全部技能，并每 10 秒刷新 3 滩巨型绿池「同化」——踩入每造成 1 点伤害都会给荒野之王回等量血！",
+          "tankTask": "15 秒变身期带回孤岛位，P2 绿池一出立刻拖动 Boss 远离绿水，绝不让近战踩池给 Boss 奶血！",
+          "healerTask": "趁 15 秒转阶段回蓝刷满全团，P2 严防惊惧尖啸恐惧把队友吓进回血绿池！",
+          "dpsTask": "脚下出绿池 0.5 秒内秒撤！切记每踩一秒都在帮荒野之王回血，45% 留好嗜血全爆发 RUSH！",
+          "wipeTrap": "P2 全团被恐惧或贪输出站绿池里，5 秒钟把荒野之王从 20% 血硬生生奶回 38%！"
+        }
+      },
+      {
+        "id": "mech_ancient_regrowth",
+        "name": "远古复苏（回血咆哮）",
+        "intervalSec": 21,
+        "castSec": 3,
+        "warnText": "荒野之王汲取世界树能量回血！快喊盗贼法师秒交打断链！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "heal_channel",
+        "baseDamage": 2100,
+        "healsBossPercent": 10,
+        "guide": {
+          "mechanicDetail": "65% 永久激活「万灵之召」：此后每 8 秒从外围符文刷 1 只「荒野之灵」随机凝视追人——进入目标 10 码内立刻自爆造成 10–20 码毁灭秒杀！",
+          "tankTask": "稳住中场位置，大喊远程第一时间秒杀每一只荒野之灵，绝不允许它贴近大团 10 码！",
+          "healerTask": "盯紧被凝视风筝的队友，给盾与加速辅助其远离自爆半径。",
+          "dpsTask": "全场绝对第 1 转火优先级！远程「出一只点死一只」，被凝视者保持 >10 码切线风筝切忌停步被追上！",
+          "wipeTrap": "漏打一只荒野之灵冲进远程治疗堆 10 码自爆，一炸瞬间带走 7 个人直接 GG！"
+        }
+      },
+      {
+        "id": "mech_cataclysm_roar",
+        "name": "峰顶怒号（全团灭世AOE）",
+        "intervalSec": 25,
+        "castSec": 3.8,
+        "warnText": "峰顶怒号即将席卷全场！全团大减伤、宁静、保护全部拉满！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3850,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "85% 永久激活「梦境陨落」每 2 秒全团不可驱散自然 AOE，叠加 P2 恶毒毒伤、恐惧与绿池，构成史诗级终局生存硬件大考！",
+          "tankTask": "P2 轮流覆盖盾墙/破釜与自然抗，保住主副坦不倒为全团争取 RUSH 时间。",
+          "healerTask": "85% 起规划好严谨团队减伤链、奶德回春与萨满治疗链循环，P2 全力倾泻压住全团血线！",
+          "dpsTask": "吃满自然侵攻合剂、清毒与糖红，P2 45% 开启 `[6] 嗜血爆发` 赶在场地被绿池吞没前轰杀荒野之王！",
+          "wipeTrap": "团队减伤链没排顺序第一波全交光，打到 20% 空蓝无减伤被梦境陨落活活跳死！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_umbrinoth",
+    "name": "翁布里诺斯",
+    "subtitle": "深穴隐藏 9 号首领 · 唯一未削弱深渊魔神",
+    "raidName": "深穴·隐藏深渊（10人）",
+    "raidSize": 10,
+    "arenaStyle": "abyss_vault",
+    "recommendedWeek": 5,
+    "tacticsTip": "复活索尼娅尸体触发的深穴隐藏终极首领！地狱火斩须轮流换嘲分摊、厄运标记出人群、自爆小鬼与吸血卫士第一时间打骷髅标秒杀，20% 塌方开嗜血 RUSH！",
+    "maxHp": 780000,
+    "enrageSec": 175,
+    "lootTableId": "loot_barrow_umbrinoth",
+    "mechanics": [
+      {
+        "id": "mech_hellfire_cleave",
+        "name": "地狱火斩（分摊换T）",
+        "intervalSec": 12,
+        "castSec": 2.6,
+        "warnText": "翁布里诺斯举起邪能巨剑劈下地狱火斩！副T立刻接怪分摊易伤！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "深穴唯一从未削弱的硬核隐藏首领（复活索尼娅尸体开门）！「地狱火斩」为巨额正面顺劈，需 25 码内分摊组共同分摊，且每次吃刀叠 Debuff 使下次承伤 +50%！",
+          "tankTask": "严禁单吃！按团长分配将近战与双坦分为 A / B 两组严格轮流上前分摊地狱火斩，绝不连吃两刀！",
+          "healerTask": "每次地狱火斩落地瞬间群抬分摊组血量，防叠加混乱之雨秒人。",
+          "dpsTask": "按 A/B 组轮流站正面分摊，身上带承伤 +50% Debuff 时立刻退回背面输出！",
+          "wipeTrap": "A 组贪伤害忘了退，连吃两刀 +50% 地狱火斩直接整组瞬间暴毙！"
+        }
+      },
+      {
+        "id": "mech_mark_of_doom",
+        "name": "厄运标记 & 邪能火雨",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "远程中了厄运标记！快插光柱出人群单驱，别炸大团！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3100,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「厄运标记」为 10 秒诅咒/魔法：到期未驱散直接即死！但若在人群中直接驱散，会对 3–5 码内友军引发毁灭性暗影爆炸！同时「混乱印记」滴火 10 秒后刷地狱火。",
+          "tankTask": "看到地上军团烈焰火迹立刻把翁布里诺斯拖离旧火区，为大团腾出干净分摊位。",
+          "healerTask": "严禁原地秒驱厄运标记！确认中标者已单人跑至墙边空地、身边 5 码无队友后再秒驱！",
+          "dpsTask": "中厄运标记立刻停手跑向空墙喊驱散；中混乱印记向外缘跑位排火，绝不把地狱火留在人群里！",
+          "wipeTrap": "一键驱散插件在人群里直接把厄运标记驱掉，一炸炸飞周围 5 名队友直接散伙！"
+        }
+      },
+      {
+        "id": "mech_fel_imps_wave",
+        "name": "自爆小鬼 & 吸血卫士",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "深渊刷出自爆小鬼与吸血卫士！点骷髅标立刻打断转火摁死！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 2700,
+        "healsBossPercent": 5,
+        "guide": {
+          "mechanicDetail": "80% 刷邪能小鬼群（每只死时「相位爆炸」全团自爆，同时 A 死必连锁团灭！）；60% 3 点钟刷吸血「狂怒恶魔卫士」；40% 刷地狱猎犬。",
+          "tankTask": "副坦拉住小鬼群，60% 提前去 3 点钟接恶魔卫士，配合连续晕眩链不让它吸血。",
+          "healerTask": "80% 小鬼波为全场最高治疗高压！配合每只小鬼错峰死亡的节奏稳抬团血。",
+          "dpsTask": "80% 先适度 AOE 把小鬼统一压到 ~35% 血，随后「停大 AOE 错峰点杀」防连爆！60% 冰霜陷阱+双制裁/肾击晕杀吸血卫士！",
+          "wipeTrap": "80% 法师术士一通无脑大 AOE 同时炸死 8 只小鬼，8 发相位爆炸同帧引爆全团瞬间灰屏！"
+        }
+      },
+      {
+        "id": "mech_abyss_collapse",
+        "name": "深渊塌方（全团重击）",
+        "intervalSec": 26,
+        "castSec": 3.8,
+        "warnText": "深渊穹顶塌陷！快交全团盾墙大减伤，准备开 [6] 嗜血一波 RUSH！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "20% 血量激活「军团之力」增伤并频繁读条「塌方」造成全团 2 秒强制昏迷，同时伴随混乱之雨与 8 分 30 秒硬狂暴，进入最后 30 秒生死 RUSH！",
+          "tankTask": "20% 忽略残余大怪（交给风筝手拉开防全团昏迷 2 秒时追死人），主坦开盾墙死扛本体！",
+          "healerTask": "每次塌方昏迷前提前把全团铺满 HoT 与护盾，顶过 2 秒硬控立刻大抬。",
+          "dpsTask": "嗑屠魔药剂、地精工兵炸药、饰品与 `[6] 嗜血爆发` 全开，在 8 分 30 秒硬狂暴前极限 RUSH 斩杀！",
+          "wipeTrap": "20% 没拉开小怪，全团被塌方集体昏迷 2 秒期间小怪把治疗全拍死了！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_nythus",
+    "name": "缚梦者尼苏斯",
+    "subtitle": "海加尔峰 12 号首领 · 压至 10% 清醒转友善即胜（掉橙杖前置）",
+    "raidName": "海加尔峰·梦境厅（20人）",
+    "raidSize": 20,
+    "arenaStyle": "hyjal_council",
+    "recommendedWeek": 6,
+    "tacticsTip": "无限服最爽机制：血量压至 10% 即自动清醒获胜！碾压荆棘第一时间秒转火救人，无梦之醒爆发窗全团猛打，配合 [6] 嗜血直接冲垮血线！",
+    "victoryHpPct": 10,
+    "victoryQuote": "“住手！住手，凡人们……梦魇消散了，我终于清醒过来了！”",
+    "maxHp": 1240000,
+    "enrageSec": 185,
+    "lootTableId": "loot_hyjal_nythus",
+    "mechanics": [
+      {
+        "id": "mech_wither_breath",
+        "name": "凋零吐息（1-2层换T）",
+        "intervalSec": 12,
+        "castSec": 2.6,
+        "warnText": "尼苏斯喷吐凋零吐息！主副T及时换嘲避免吃满减甲！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "掉落橙杖前置胚子！特殊胜利：压至 10% 血量自动清醒转友善直接获胜！「凋零吐息」正面锥形自然吐息 + 自然易伤叠层！",
+          "tankTask": "尼苏斯不可移动只可调面向！主坦把龙头拉向平台左前外侧背对大团，1–2 层强制双坦互嘲换 T！",
+          "healerTask": "本王常驻「根缚之痛」每 2 秒全团脉冲高额自然 AOE，强烈建议 5–6 治疗全程稳刷团血与坦克！",
+          "dpsTask": "严格站在龙腹与龙侧后方，严禁踩进左前外侧吐息区。",
+          "wipeTrap": "为了贪输出只带 3 个治疗，结果被常驻「根缚之痛」+ 凋零吐息活活磨死！"
+        }
+      },
+      {
+        "id": "mech_emerald_lightning",
+        "name": "翡翠闪电（12码链跳）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "最远端触发翡翠闪电弹跳！狗团标光柱喊远程保持 12 码分散！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3200,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「翡翠闪电」精准锁定距离尼苏斯最远的玩家发射自然闪电链，向 12 码内弹跳最多 20 人！",
+          "tankTask": "稳住龙头朝向，给后排大团留出清晰 12 码站位扇区。",
+          "healerTask": "全团 12 码以上松散分散，或指派 1 名高自然抗沙包专门卡最远距离单吃隔离闪电！",
+          "dpsTask": "严守 12 码间距！沙包位注意自保与自然抗，绝不把闪电链带回人群连弹 20 人！",
+          "wipeTrap": "最远端两名远程站一起吃闪电链直接连锁弹穿整个远程治疗堆瞬间减员 6 人！"
+        }
+      },
+      {
+        "id": "mech_crushing_briars",
+        "name": "碾压荆棘（缠绕救人）",
+        "intervalSec": 20,
+        "castSec": 3.2,
+        "warnText": "碾压荆棘捆住了治疗！立刻点骷髅标秒转火砍碎荆棘救人！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2900,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「碾压荆棘」点名 5–6 人长出 2.5 万血荆棘定身并 20 秒读条「碾压拥抱」——读条结束被困者即死！注意：12 月热修后荆棘免疫昏迷！",
+          "tankTask": "稳住本体仇恨，给所有近战与远程大喊立刻停打本体暴力拆荆棘！",
+          "healerTask": "被捆治疗第一时间报位置求救，外围治疗刷满被捆者血线防吃根缚之痛暴毙。",
+          "dpsTask": "全团 DPS 第一优先级纯暴力单点/顺劈砍碎所有荆棘救人！切记热修后晕技已失效，必须硬打打爆！",
+          "wipeTrap": "还停留在老攻略想靠晕技逃课结果发现免疫昏迷，或者 DPS 贪本体放任 2 名治疗被 20 秒活活捏死！"
+        }
+      },
+      {
+        "id": "mech_unstable_dream",
+        "name": "不稳定之梦（全团自然脉冲）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "根缚之痛爆发脉冲！交大减伤顶过这波，紧接着全团打爆发压到 10%！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "dream_window",
+        "baseDamage": 3300,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "蓝条满 100% 释放「不稳定之梦」（全团 30 秒回蓝 +1000% & 急速 +15%），紧接 30 秒后触发「无梦之醒」：尼苏斯自我昏迷 10 秒且承受双倍 +100% 伤害！",
+          "tankTask": "趁 30 秒不稳定之梦稳住接怪位置，进入 10 秒双倍易伤窗大喊全团开大招轰进 10%！",
+          "healerTask": "趁 30 秒 +1000% 回蓝疯狂泄蓝把全团 20 人抬到 100% 满血同时回满自己蓝条！",
+          "dpsTask": "把所有爆发药水、饰品与 `[6] 嗜血爆发` 严格锁死在紧随其后的「10 秒无梦之醒双倍易伤窗」，直接一波打到 10% 清醒获胜！",
+          "wipeTrap": "不稳定之梦刚开就把大招和嗜血全交光了，等到 10 秒双倍易伤黄金窗全团技能都在冷却！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_onyxia_revamp",
+    "name": "奥妮克希亚",
+    "subtitle": "黑龙公主（无限服改版）· 精英龙人守卫 + 深呼吸直线烈焰穿场",
+    "raidName": "奥妮克希亚的巢穴（20人精锐）",
+    "raidSize": 20,
+    "arenaStyle": "onyxia_lair",
+    "recommendedWeek": 8,
+    "tacticsTip": "无限服改版黑龙全程可嘲讽！P1 龙腹站位防扫尾踢进蛋坑；P2 精英龙人守卫秒转火 + 看见“奥妮克希亚深深吸了一口气”立刻插光柱横躲深呼吸火廊！",
+    "maxHp": 1280000,
+    "enrageSec": 185,
+    "lootTableId": "loot_onyxia_revamp",
+    "mechanics": [
+      {
+        "id": "mech_onyxia_fireball_swap",
+        "name": "龙息火球（清仇恨换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "黑龙火球清空主T仇恨！无限服全程可嘲讽，副T立刻接稳龙头！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "无限服黑龙重大改动：全程可被嘲讽！进本须每人背包带【龙火护符】且禁用世界 Buff！P1 龙翼击飞扣 25% 仇恨，P2 火球术 8 码红圈溅射且命中直接清空目标仇恨！",
+          "tankTask": "P1 主坦拉至最北侧 12 点钟「背贴后墙」让龙头朝北壁；吃击飞或火球清仇恨时，无限服副坦可直接嘲讽接稳龙头！",
+          "healerTask": "站在龙腹中后两侧远离左右龙蛋洞口，严防主坦吃烈焰吐息 + 顺劈二连秒杀。",
+          "dpsTask": "近战严格站前爪与后爪之间的龙腹最远近战位，绝不站龙头（烈焰吐息）和龙尾（扫尾踢进蛋坑！）！远程 8 码分散躲火球！",
+          "wipeTrap": "近战站偏龙尾被一记神龙摆尾踢进左侧龙蛋坑，瞬间孵出三十只雏龙复刻经典“50 DKP MINUS!”！"
+        }
+      },
+      {
+        "id": "mech_onyxia_deep_breath",
+        "name": "深呼吸（直线烈焰穿场！）",
+        "intervalSec": 17,
+        "castSec": 3.6,
+        "warnText": "奥妮克希亚深深地吸了一口气……快插光柱全团横向贴边躲深呼吸火浪！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "deep_breath",
+        "baseDamage": 4300,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "P2（65%→40% 升空）无限服彻底告别玄学！当屏幕提示「奥妮克希亚深深地吸了一口气……」时，她会从当前钟点沿头至尾直线冲锋横穿场地喷出秒杀烈焰！",
+          "tankTask": "观察黑龙空中悬停钟点与龙头朝向，第一时间在麦里大喊全团向垂直于龙身轴线的两侧墙边横跑！",
+          "healerTask": "立刻停读条垂直横跑至左右安全墙边，躲完火廊再抬起吃火球残血的队友。",
+          "dpsTask": "看见深呼吸喊话瞬间别犹豫——垂直于黑龙直线路径「横向贴边撤离」即可 100% 规避！",
+          "wipeTrap": "站中场继续贪打天上的黑龙不横向躲直线火廊，一道深呼吸直接烤熟 15 个人！"
+        }
+      },
+      {
+        "id": "mech_onyxia_warder_whelps",
+        "name": "精英龙人守卫 & 雏龙群",
+        "intervalSec": 22,
+        "castSec": 3.2,
+        "warnText": "无限服新增精英龙人守卫与龙蛋坑雏龙齐出！快打骷髅标集火秒掉！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 3100,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "无限服 P2 全新机制！除两侧龙蛋洞雏龙潮外，新增 2–3 只高血量精英「奥妮克希亚巢穴守卫」：会 5 秒施法「冲击新星（12 码 AOE）」与「点燃武器」（可缴械）！",
+          "tankTask": "P2 必须配 2–3 名坦克！精英龙人守卫一刷出，副坦立刻接稳拉往外墙背对人群，另 1 坦聚拢两侧雏龙群！",
+          "healerTask": "盯紧抗精英龙人守卫的副坦血线，远离守卫 12 码避开冲击新星爆炸。",
+          "dpsTask": "绝对第 1 优先级：全团（含近战）立刻集火秒杀精英龙人守卫，盗贼/战士交缴械并打断/躲开 5 秒冲击新星，再由法术 A 光雏龙！",
+          "wipeTrap": "沿用 2004 老版本思维只带 1 个坦克，结果 P2 刷出两只大血量精英龙人守卫没人拉，满场放冲击新星直接团灭！"
+        }
+      },
+      {
+        "id": "mech_onyxia_bellowing_roar",
+        "name": "低沉咆哮（恐惧+熔岩裂缝）",
+        "intervalSec": 26,
+        "castSec": 3.5,
+        "warnText": "黑龙落地释放恐惧咆哮与熔岩裂缝！战栗图腾、防恐结界和大减伤全交！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "P3（40%→0% 落地）落地瞬间立刻施放「低沉咆哮」35 码全团 4–5 秒恐惧，随后周期施放！每次恐惧后地面裂缝高亮并喷发「熔岩裂缝」火柱！",
+          "tankTask": "防恐链铁律：坦克队常驻萨满战栗图腾 + 矮人牧师全程补防恐结界 + 战士狂暴之怒解恐！落地与每次恐惧后秒嘲拉回 12 点北墙！",
+          "healerTask": "全团稳住熔岩裂缝掉血与火抗覆盖，落地瞬间立刻抬满主坦防恐惧期间被拍死。",
+          "dpsTask": "落地前先停手 2 秒让主坦嘲讽拉回 12 点背对大团！躲开脚下发光熔岩火线，开 `[6] 嗜血` 一波 RUSH 至 0%！",
+          "wipeTrap": "P3 落地坦克没防恐被吓跑，黑龙掉头对着 20 人大团一口烈焰吐息加熔岩裂缝瞬间清场！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_spiders",
+    "name": "蜘蛛双子·卡利斯",
+    "subtitle": "深穴 3 号首领 · 独立血条同步击杀 / 凝视风筝 / 毒雨",
+    "raidName": "深穴·孢子洞（10人）",
+    "raidSize": 10,
+    "arenaStyle": "hyjal_council",
+    "recommendedWeek": 2,
+    "tacticsTip": "大蜘蛛阿拉克斯穿刺换T，小蜘蛛卡利斯无仇恨凝视必须减速绕圈风筝，两只蜘蛛需尽量同步压血防 10 秒狂暴！",
+    "maxHp": 640000,
+    "enrageSec": 165,
+    "lootTableId": "loot_barrow_spiders",
+    "mechanics": [
+      {
+        "id": "mech_spider_pierce",
+        "name": "阿拉克斯·剧毒穿刺（换T）",
+        "intervalSec": 12,
+        "castSec": 2.6,
+        "warnText": "大蜘蛛剧毒穿刺叠加流血！主副T立刻换嘲接怪！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 2700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "大蜘蛛阿拉克斯固定拉在场地正中央，约每 15 秒施放「恐怖穿刺」造成巨额物理死刑（满甲熊 T 仍吃 3,500+，可招架闪避）。且双蜘蛛独立血条，一只死后另一只 10 秒即狂暴灭团！",
+          "tankTask": "主坦把大蜘蛛拉在中场不动，紧盯 15 秒穿刺计时条覆盖主动减伤，血线危急时副坦协助嘲讽缓冲。",
+          "healerTask": "恐怖穿刺与毒雨重叠时极易秒坦，每次穿刺前务必保证主坦满血挂盾。",
+          "dpsTask": "大蜘蛛血量远高于小蜘蛛，单体默认主打大蜘蛛，快死前严格修血让两只蜘蛛在 10 秒窗口内同步击杀！",
+          "wipeTrap": "近战狂 A 把血少的小蜘蛛先打死，10 秒后剩 30% 血的大蜘蛛进入狂暴一口一个瞬间团灭！"
+        }
+      },
+      {
+        "id": "mech_spider_fixate",
+        "name": "卡利斯·凝视追猎（绕圈风筝）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "小蜘蛛卡利斯锁定远程凝视！快插光柱喊被点名的人绕外圈风筝！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "小蜘蛛卡利斯无常规仇恨且不可嘲讽，每 ~20 秒随机「凝视」一名玩家追杀；免疫昏迷/致盲等硬控，但 100% 吃减速！场地边缘布满强减速蛛网。",
+          "tankTask": "不要浪费嘲讽在卡利斯身上，专注稳住中央大蜘蛛让风筝手能围绕你画圈。",
+          "healerTask": "给被凝视风筝的队友套盾/给自由祝福/瞬发恢复，自己被点时立刻边绕圈边移动施法。",
+          "dpsTask": "指定专人 100% 全程挂减速（断筋/致残毒/冰震/地缚/震荡射击）；被点名者围绕中央大蜘蛛匀速画圈风筝，绝不踩边网、不撞主坦！",
+          "wipeTrap": "没人给小蜘蛛挂减速导致追上秒人，或被点名者慌张往墙边跑一脚踩进边缘蛛网被定死！"
+        }
+      },
+      {
+        "id": "mech_spider_web_cocoon",
+        "name": "致命蛛网束缚（救人转火）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "治疗被蛛网裹成了茧！点骷髅标立刻全团集火打破蛛网救人！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2400,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "一旦小蜘蛛卡利斯追上凝视目标，会立刻释放「束缚之网」将其完全定身困死在茧中持续掉血。",
+          "tankTask": "保持大蜘蛛稳居中场，切勿把大蜘蛛拉向被网住的队友身边防顺劈。",
+          "healerTask": "立刻单抬被裹进蛛网的队友血线，防止在破网前吃毒雨暴毙。",
+          "dpsTask": "场上出现蛛网瞬间附近所有 DPS 立刻切目标点爆蛛网救人，救出后再继续修双王血量！",
+          "wipeTrap": "全团只顾盯着大蜘蛛毛伤害不救被网住的治疗，导致主坦断奶连环崩盘！"
+        }
+      },
+      {
+        "id": "mech_spider_acid_rain",
+        "name": "孢子洞全团剧毒酸雨",
+        "intervalSec": 25,
+        "castSec": 3.5,
+        "warnText": "漫天毒雨洒下！萨满插清毒图腾、全团交大减伤保血线！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "大蜘蛛释放「毁灭凋零（毒雨）」，全团爆发自然伤害并附带 15 秒强力中毒 DoT，全团血线持续下坠。",
+          "tankTask": "毒雨瞬间立刻开自保减伤，避免「毒雨爆发 + 恐怖穿刺」二连击猝死。",
+          "healerTask": "先群抬初始爆发伤害，萨满插清毒图腾、小德/圣骑秒驱关键中毒目标；猎人可切自然守护。",
+          "dpsTask": "自带解毒药剂或糖红辅助保命，不要在毒雨期间离开治疗范围跑到墙角吃蛛网。",
+          "wipeTrap": "治疗不驱毒也不插清毒图腾，15 秒毒雨叠加下一次穿刺直接把治疗蓝抽干！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_well",
+    "name": "悲伤之井",
+    "subtitle": "深穴 4 号首领 · 力量过载无限蓝 / 腐化之泪绿水消层",
+    "raidName": "深穴·真菌林（10人）",
+    "raidSize": 10,
+    "arenaStyle": "frost_cave",
+    "recommendedWeek": 3,
+    "tacticsTip": "无限服最爽法系狂欢王！力量过载赋予无限蓝+急速但会持续掉血，第一时间秒掉腐化之泪踩绿水消层，近战位绝不能断人！",
+    "maxHp": 690000,
+    "enrageSec": 165,
+    "lootTableId": "loot_barrow_well",
+    "mechanics": [
+      {
+        "id": "mech_well_surge",
+        "name": "深井涌浪（坦克重压）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "悲伤之井爆发近战涌浪！主副T紧贴近战位轮流换嘲抗住！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 2900,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "悲伤之井是站桩水元素，5 分钟硬狂暴极限 DPS 竞速战！除周期「水压重击」砸主坦外，若 Boss 近战范围内无任何玩家，会立刻触发「狂暴涌浪」全团秒杀冰伤！",
+          "tankTask": "单坦即可，全程死死贴紧悲伤之井近战位，开主动减伤/吃冰抗扛水压重击，绝对不能放空近战范围！",
+          "healerTask": "保证主坦血线稳健，中「力量过载」的治疗可趁 0 蓝耗疯狂刷大治疗抬全团！",
+          "dpsTask": "坦克短暂跑位消层时必须至少有一名近战留在贴身位顶住，绝不能让近战位真空触发狂暴涌浪！",
+          "wipeTrap": "坦克跑去踩绿水消层时全团近战也跟着跑开，瞬间触发「狂暴涌浪」全团冰爆秒灭！"
+        }
+      },
+      {
+        "id": "mech_well_overload",
+        "name": "力量过载（8码脉冲分散）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "全团力量过载叠高！快插光柱分散避免 8 码冰伤互相炸死！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2750,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "每 ~30 秒随机点名 3 人获得「力量过载」：法力/怒气/能量消耗归 0 且每 3 秒自动 +1 层（+3% 急速/层）！但每层会对自己及 8 码内队友脉冲递增冰伤！",
+          "tankTask": "若坦克中层数同样注意 8 码距近战，叠至承受上限前让近战垫脚再去踩绿水消层。",
+          "healerTask": "重点照顾叠到 15–25 层的输出大佬——这是全团压死 5 分钟狂暴的核心 DPS 来源！",
+          "dpsTask": "中者立刻与人群保持 8 码分散，趁无限资源 + 超高急速疯狂倾泻爆发！叠到 18–25 层感觉扛不住时主动去踩绿水清零！",
+          "wipeTrap": "贪 DPS 死扛到 35 层不踩绿水把自己炸死，或者贴着队友站 8 码内活活脉冲炸死旁边治疗！"
+        }
+      },
+      {
+        "id": "mech_well_tears",
+        "name": "腐化之泪（秒杀出消层绿水）",
+        "intervalSec": 20,
+        "castSec": 3.1,
+        "warnText": "场上刷出腐化之泪！快点骷髅标秒杀它踩绿水清掉过载层数！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 2500,
+        "healsBossPercent": 4,
+        "guide": {
+          "mechanicDetail": "每 30–40 秒刷出 3 只「腐化之泪」精英小软扑向治疗；每只小软死后原地留一滩「邪能绿池」，踩入可清零自身力量过载层数并消耗掉这滩绿水！",
+          "tankTask": "拉住 3 只小软并「略微错开位置」让 DPS 击杀，切忌 3 只叠死在完全同一点！",
+          "healerTask": "小软刷出立刻靠向坦克方便聚怪，切勿把小软风筝到天边导致没人踩得到绿水。",
+          "dpsTask": "第一时间转火击杀腐化之泪产出消层绿水，击杀时稍微错开 3–5 码，确保 3 滩绿水分开供 3 名高叠层队友使用！",
+          "wipeTrap": "经典惨案：3 只小软叠死在同一个坐标点，第一个人一脚踩上去瞬间把 3 滩绿水全吃光，剩下两名 25 层队友绝望炸死！"
+        }
+      },
+      {
+        "id": "mech_well_grief_wave",
+        "name": "悲伤潮汐（全团冰霜重击）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "悲伤潮汐席卷真菌林！全团开大减伤硬顶，准备开 [6] 嗜血抢狂暴线！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "dream_window",
+        "baseDamage": 3150,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "周期 2 秒读条「无情洪流」全团中高额冰霜 AOE，叠加高层的力量过载脉冲极易导致减员；5 分钟硬狂暴一到直接秒杀全团。",
+          "tankTask": "开冰抗与减伤顶住洪流与水压重击重叠，稳住近战位给全团创造无干扰输出环境。",
+          "healerTask": "利用过载治疗的无限蓝狂刷群抬，洪流前后卡大减伤链稳住高叠层 DPS。",
+          "dpsTask": "留好嗜血、饰品与爆发药水在过载高层期疯狂轰炸，确保在 5 分钟硬狂暴线前轰碎悲伤之井！",
+          "wipeTrap": "一中力量过载 3 层就吓得立刻去踩绿水清零，全团秒伤暴跌直接打到 5 分钟狂暴团灭！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_amethrax",
+    "name": "阿梅斯拉克斯",
+    "subtitle": "深穴 5 号首领 · 水晶破坏者 1-2-1 换T / 永久紫水晶沿墙带位",
+    "raidName": "深穴·水晶洞（10人）",
+    "raidSize": 10,
+    "arenaStyle": "frost_cave",
+    "recommendedWeek": 3,
+    "tacticsTip": "主副T背紧贴外墙严格 1-2-1 换坦接水晶破坏者三连击！每次生成永久紫水晶立刻沿墙顺时针带位，治疗盯紧晶簇双连脉冲稳团血。",
+    "maxHp": 695000,
+    "enrageSec": 165,
+    "lootTableId": "loot_barrow_amethrax",
+    "mechanics": [
+      {
+        "id": "mech_amethrax_crystal_breaker",
+        "name": "水晶破坏者（1-2-1 换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "阿梅斯拉克斯蓄力水晶破坏者清仇恨！主副T背贴外墙立刻 1-2-1 换嘲！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "阿梅斯拉克斯正面锥形连打 3 下「水晶破坏者」：每次击飞并清空当前坦克仇恨，同时叠加「锯齿创伤」（下次破坏者伤害 +50%/层）！",
+          "tankTask": "双坦全程背紧贴外墙防击飞甩头！严格执行「1-2-1 换坦」：主 T 吃第 1 下 → 副 T 秒嘲吃第 2 下 → 主 T 再嘲开盾墙吃第 3 下！",
+          "healerTask": "三连击节奏紧凑，每一击间隔立刻把当前承伤坦克血量抬满并补盾。",
+          "dpsTask": "严禁任何 DPS 越过 Boss 正面吃锥形重拳；每次换坦清仇恨瞬间稍微收手 0.5 秒防止 OT 挨一拳秒躺！",
+          "wipeTrap": "坦克不背贴墙被一拳击飞 20 码，Boss 失去仇恨扭头一记水晶破坏者直接横扫近战全灭！"
+        }
+      },
+      {
+        "id": "mech_amethrax_amethyst_wall",
+        "name": "紫水晶调谐（沿墙避晶）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "脚下生成永久不稳定的紫水晶！快插光柱喊全团顺时针平移让开紫晶！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「紫水晶调谐 / 紫水晶喷发」每轮循环在 Boss 脚下生成 2 颗永久不消失的「不稳定的紫水晶」，持续脉冲奥术伤害，房间越打越小。",
+          "tankTask": "每落一颗紫水晶，主坦立刻沿外墙顺时针小步平移 10–15 码，把水晶紧贴墙边排成一串最省场地！",
+          "healerTask": "随大团同步内圈顺时针平移，远离旧紫水晶的脉冲范围。",
+          "dpsTask": "绝不站在旧紫水晶旁边硬吃脉冲掉血，听团长标光柱集体有序转移。",
+          "wipeTrap": "坦克在房间乱拉导致紫水晶散落满地，打到 30% 血量全团被紫水晶封死无处落脚！"
+        }
+      },
+      {
+        "id": "mech_amethrax_crystal_shard",
+        "name": "不稳定紫晶簇（点杀稳场）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "房间角落共鸣出不稳定紫晶簇！点骷髅标立刻转火压掉防全屏脉冲！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2450,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "场地角落共鸣出不稳定紫晶簇，若放任充能会持续叠加全团奥术压力并压缩走位通道。",
+          "tankTask": "稳住 Boss 外墙带位节奏，切勿把大团带进共鸣晶簇的爆炸半径内。",
+          "healerTask": "保持全团血线健康，防止晶簇共振叠加晶簇脉冲造成瞬秒减员。",
+          "dpsTask": "远程第一时间盯骷髅标点杀压制不稳定紫晶簇，迅速清理后再回归本体压血！",
+          "wipeTrap": "放任晶簇持续共振又撞上双连晶簇脉冲，治疗根本来不及在两轮之间抬满团血！"
+        }
+      },
+      {
+        "id": "mech_amethrax_geode_pulse",
+        "name": "晶簇双连脉冲（全团奥术）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "阿梅斯拉克斯连发两轮晶簇脉冲！快喊全团大减伤与群抬保血线！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3150,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "每 ~60 秒大循环起手连续施放 2 次「晶簇脉冲」：造成约 50% 血量级的全团奥术爆发 + 5 秒奥术持续 DoT，占整场过半掉血量！",
+          "tankTask": "提前留自保减伤迎接双连脉冲，避免刚吃脉冲残血就被接下来三连破坏者带走。",
+          "healerTask": "全场头号治疗大考！第 1 发脉冲落地立刻交瞬发群抬，第 2 发前必须把全团抬过 75% 血线！",
+          "dpsTask": "双连脉冲期间主动嗑大红/治疗石/开个人减伤（如斗篷、冰箱、树皮）减轻治疗压力。",
+          "wipeTrap": "第 1 发脉冲后治疗慢半拍没抬满团血，紧接着第 2 发脉冲直接把脆皮远程齐刷刷送走！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_songwood",
+    "name": "德利纳尔·歌木",
+    "subtitle": "深穴牢狱 6 号首领 · 奥术宝珠分组挡球 / 10% 时间静止直接溜走即胜！",
+    "raidName": "深穴·沃达纳尔牢狱（10人）",
+    "raidSize": 10,
+    "arenaStyle": "shadow_prison",
+    "recommendedWeek": 4,
+    "tacticsTip": "需守望者胸针开门！压至 10% 触发「时间停止」后歌木直接开门逃跑判定胜利！左右分组轮流吃 4 层奥术宝珠并换T转向，见无情推进立刻全团横穿跑对面墙！",
+    "victoryHpPct": 10,
+    "victoryQuote": "“时间静止！凡人们，今天先记下这笔账——” 歌木撕开奥术传送门溜走了，直接判定过关！",
+    "maxHp": 735000,
+    "enrageSec": 170,
+    "lootTableId": "loot_barrow_songwood",
+    "mechanics": [
+      {
+        "id": "mech_songwood_arcane_orb",
+        "name": "奥术宝珠（4层分组换T挡球）",
+        "intervalSec": 12,
+        "castSec": 2.6,
+        "warnText": "歌木朝主T射出 4 层奥术宝珠！分组吃光后副T立刻换嘲转向另一侧！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "核心技！3.5 秒施法朝主坦直线射出 4 层充能「奥术宝珠」：每穿透 1 人消 1 层并施加 30 秒「奥术易伤」（再吃球伤害 +500% 秒杀！）；到达终点每剩 1 层全团灭团级爆炸！",
+          "tankTask": "全团分左右两组！当前坦后退至本组后方 10 码让本组 3–4 人站直线吃光 4 层；吃完后副坦立刻嘲讽转向对面组轮换！",
+          "healerTask": "盯紧挡球组血线立刻刷满，千万别让身上还带着 30 秒易伤的队友连吃两轮宝珠！",
+          "dpsTask": "听狗团分组！轮到自己组立刻排成直线吃光 4 层宝珠，带 30 秒奥术易伤后立刻侧移避开下一轮直线！",
+          "wipeTrap": "漏挡哪怕 1 层宝珠直接炸穿全团；或者同一人没看易伤 Debuff 连吃两颗当场 +500% 蒸发！"
+        }
+      },
+      {
+        "id": "mech_songwood_inexorable",
+        "name": "无情推进（全团对角躲横扫）",
+        "intervalSec": 17,
+        "castSec": 3.5,
+        "warnText": "歌木携镜像闪现至墙边准备横扫全场！快插光柱全团立刻跑到对面远墙！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "deep_breath",
+        "baseDamage": 3300,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "每 ~60 秒（每 2 颗宝珠后）歌木携镜像瞬间闪现至房间一侧墙边，随后横扫全场地，路径 10 码内致命爆炸并留 6 秒法力池！",
+          "tankTask": "见歌木闪现先中场看清其落点墙面，立刻带全团集体冲向正对面的远墙躲避横扫！",
+          "healerTask": "边跑位边交瞬发盾和恢复，绝不踩横扫后地面的溢出法力池。",
+          "dpsTask": "第一时间停手跟着光柱全速横穿至对面远墙，等横扫结束归位再继续压进 10% 血量！",
+          "wipeTrap": "没观察歌木闪现到哪面墙就乱跑，一头撞进横扫路径直接十人变墓碑！"
+        }
+      },
+      {
+        "id": "mech_songwood_mirage",
+        "name": "奥术镜像共鸣（压制防脉冲）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "无敌奥术镜像闪现至人群脚下！点骷髅标立刻打断本体引导稳住站位！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2550,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "开场即存在 4 个锁血无敌「奥术镜像」，不可击杀！周期闪现至玩家脚下对 8 码内持续脉冲奥术伤害。",
+          "tankTask": "开怪妙招：全团先紧贴入口大门抱团，把 4 个镜像全引到门口后再带入中场散开！",
+          "healerTask": "远离闪现过来的无敌镜像 8 码以上，切忌在镜像脚下站桩读大治疗。",
+          "dpsTask": "全程严禁浪费任何伤害转火无敌镜像，始终与镜像保持 >8 码距离专注本体！",
+          "wipeTrap": "开怪不先引镜像导致中场到处都是无敌幻影脉冲，更有萌新对着无敌镜像打了一整场 0 伤害！"
+        }
+      },
+      {
+        "id": "mech_songwood_runic_storm",
+        "name": "符文风暴（全团奥术重压）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "符文风暴席卷牢狱！交大减伤顶住并把血量压进 10% 触发时间停止胜利！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "dream_window",
+        "baseDamage": 3100,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "随机点名 1 人持续 12 秒每秒对 5 码内造成高额奥术伤；另外本王有特殊胜利机制：血量压至 10% 触发「时间停止」昏迷全团 12 秒，随后歌木开传送门逃跑直接判胜！",
+          "tankTask": "10% 血量压线前稳住全团节奏，通知治疗在 12% 左右就把全团血线提前刷满！",
+          "healerTask": "重点保住中符文风暴单站空地的队友；最关键：进入 10% 触发 12 秒全团昏迷前务必把所有人刷满，防昏迷期间被残余 DoT 跳死！",
+          "dpsTask": "中符文风暴立刻出人群 5 码单站开自保；临近 10% 全团开嗜血直接轰进时间停止即可躺赢！",
+          "wipeTrap": "把歌木压进 10% 触发时间停止时全团只有半血，12 秒不能动弹被场上的符文风暴活活跳死错失胜利！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_barrow_ravus_darlissa",
+    "name": "拉弗斯与达莉莎",
+    "subtitle": "深穴牢狱 7 号双子 · 30 码铁律隔离 / 原始吸引救魅惑（掉 T1 护手）",
+    "raidName": "深穴·沃达纳尔牢狱（10人）",
+    "raidSize": 10,
+    "arenaStyle": "abyss_vault",
+    "recommendedWeek": 4,
+    "tacticsTip": "双王共享血量但必须全程拉开 30 码防「为爱痴狂」+300% 灭团！华丽退场贴外圈排紫水；原始吸引魅惑沙包时立刻交控并直伤打到 50% 血解控救人！",
+    "maxHp": 745000,
+    "enrageSec": 175,
+    "lootTableId": "loot_barrow_ravus_darlissa",
+    "mechanics": [
+      {
+        "id": "mech_twins_ravish",
+        "name": "双子蹂躏（30码隔离双T稳接）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "拉弗斯与达莉莎同步读条蹂躏！双T稳拉左右对角 30 码隔离并开减伤！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3050,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "双王共享单条总血量！但铁律是彼此必须全程拉开 30–40 码——一旦靠近 <30 码立刻触发「为爱痴狂」（攻速 +50%、物理伤害 +300% 瞬间团灭）！且双王每 13 秒各施放 2 秒读条「蹂躏」重击坦克。",
+          "tankTask": "双坦将拉弗斯与达莉莎分别死拉在房间深处左右对角外墙（严守 >30 码！），紧盯 2 秒蹂躏读条交主动减伤！",
+          "healerTask": "左右两名坦克都需要专人盯血，2 秒蹂躏读条结束瞬间抬满防秒坦。",
+          "dpsTask": "任意打哪只都扣共享血量，严禁 OT 把一侧 Boss 拉向另一侧导致两王距离 <30 码！",
+          "wipeTrap": "一名坦克倒下或 OT 导致另一只 Boss 跑过去贴贴，瞬间触发「为爱痴狂 +300%」三秒清场！"
+        }
+      },
+      {
+        "id": "mech_twins_out_with_bang",
+        "name": "华丽退场（外圈贴边排紫水）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "远程中了华丽退场炸弹！快插光柱跑去外圈边缘排永久暗影池！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 2850,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "0:15 首次、之后每 30 秒随机点名 6 秒 Debuff「华丽退场」；到期在 15 码半径引发暗影大爆炸并留下永久暗影紫水池！",
+          "tankTask": "确保双王稳居后角外墙，给中场与外圈排紫水留出清晰安全走道。",
+          "healerTask": "给外跑排水的队友补盾与恢复，自己中点名时提前喊替补奶看坦再跑边排放。",
+          "dpsTask": "中点名立刻跑向场地外圈紧挨旧紫水贴边排放，严禁把 15 码大紫水排在房间正中央！",
+          "wipeTrap": "贪两秒输出把永久紫水直接炸在房间正中央，还连炸 15 码内三名队友！"
+        }
+      },
+      {
+        "id": "mech_twins_primal_attraction",
+        "name": "原始吸引（控杀魅惑救沙包！）",
+        "intervalSec": 20,
+        "castSec": 3.1,
+        "warnText": "最远端沙包被双子魅惑走向 Boss！点骷髅标立刻控制直伤压半血解控防心碎！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 2650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "0:25 首次、之后每 40 秒双王同时魅惑「各自距离最远的玩家」缓慢走向 Boss；一旦走入 Boss 15 码内触发「心碎」：目标即死 + 给 Boss 叠「为爱痴狂 +300%」直接灭团！",
+          "tankTask": "继续稳拉双王在角落不动，切勿把 Boss 往前带缩短被魅惑队友的 15 码死亡线！",
+          "healerTask": "可安排第 3 治疗/远程专职当「最远沙包」吃魅惑；队友一解控立刻秒抬满血！",
+          "dpsTask": "被魅惑瞬间立刻交减速/定身/冰霜陷阱/制裁控制，用「单体直接伤害」将其压至 50% 血以下即解控！严禁给队友上 DoT！",
+          "wipeTrap": "两大经典灭团：一是没人控导致沙包走进 15 码触发全团 +300% 心碎；二是术士/暗牧给被魅惑队友挂满 DoT，刚解控就把自己人跳死了！"
+        }
+      },
+      {
+        "id": "mech_twins_passion_nova",
+        "name": "热情新星（双王暗影爆发）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "双王同时释放 30 码热情新星！避开中线重叠区，全团开大减伤硬顶！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3250,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "双王每 ~20 秒各自读条 2 秒释放「热情新星」，以各自为中心对 30 码内脉冲高额暗影 AOE。",
+          "tankTask": "拉满 35–40 码对角距离，确保中场两侧有安全区不让远程同时吃两份新星。",
+          "healerTask": "站位偏向一侧安全区，绝不站在双王正中间的 30 码重叠区吃双倍暗影伤害，提前预读群抬。",
+          "dpsTask": "避开双王正中重叠区输出，热情新星期间配合团减与暗抗药稳住血线。",
+          "wipeTrap": "远程和治疗偷懒全站在房间正中心，两只 Boss 同步放热情新星瞬间双倍核爆全员蒸发！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_bandalar",
+    "name": "班达拉尔·巅峰守卫",
+    "subtitle": "海加尔峰 1 号门神 · 荆棘反伤 / 根须+天堂之怒连招 / 树人潮",
+    "raidName": "海加尔峰·山脚（20人）",
+    "raidSize": 20,
+    "arenaStyle": "totem_grove",
+    "recommendedWeek": 5,
+    "tacticsTip": "海加尔峰必打门神！主T严控正面防狂野挥砍秒近战；先秒驱纠缠根须再让天堂之怒点名者分散 >10 码单吃爆炸；树人潮第一时间拉聚 A 掉！",
+    "maxHp": 1150000,
+    "enrageSec": 180,
+    "lootTableId": "loot_hyjal_bandalar",
+    "mechanics": [
+      {
+        "id": "mech_bandalar_wild_slash",
+        "name": "狂野挥砍（15码正面秒杀）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "班达拉尔蓄力正面狂野挥砍！主副T稳住背对人群及时换嘲！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "海加尔峰 1 号门神（进海山强制清除所有世界 Buff！）。「狂野挥砍」为 1 秒施法正面 15 码锥形自然/物理秒杀技，非坦克吃即暴毙！",
+          "tankTask": "主坦拉背对大团严控面向，副坦紧跟仇恨随时准备接手，切忌左右晃动甩龙头。",
+          "healerTask": "紧盯主坦血线与近战荆棘反伤血线，严禁站入 Boss 正面 15 码半圆。",
+          "dpsTask": "近战严格站正背后输出，绝不踏入正面半步；远程分左右两点 8–10 码分散。",
+          "wipeTrap": "近战为了抢位置稍微偏到 Boss 侧前方，一记狂野挥砍直接扫躺四名盗贼战士！"
+        }
+      },
+      {
+        "id": "mech_bandalar_heavens_wrath",
+        "name": "纠缠根须 & 天堂之怒",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "3人中天堂之怒引爆倒计时！秒驱根须后快插光柱分散 10 码防连环炸团！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "致命连招！先 3 秒施法「纠缠根须」定身 5 人（魔法可驱散），紧接点名 3 人「天堂之怒」5–6 秒后引爆 10 码致命自然 AOE！",
+          "tankTask": "拉稳 Boss 位置，让中天堂之怒的近战能干净撤出 10 码外单吃爆炸。",
+          "healerTask": "牧师/骑士第一最高优先级：先秒驱「同时中了根须 + 天堂之怒」的队友！否则他被定死在人群里爆炸！",
+          "dpsTask": "中天堂之怒立刻跑离大团且 3 名中标者彼此保持 >10 码单吃，绝不互相叠加爆炸！",
+          "wipeTrap": "治疗没第一时间驱散同时中根须和天堂之怒的人，结果他在人群里动弹不得轰然炸翻半个团！"
+        }
+      },
+      {
+        "id": "mech_bandalar_force_of_nature",
+        "name": "自然之力（7只小树人潮）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "场地四周刷出 7 只小树人直扑治疗！点骷髅标副T拉聚全团 A 爆！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "每 ~60 秒引导「自然之力」在场地四周刷出约 7 只小树人，仇恨直扑治疗（吃减速与控制）。",
+          "tankTask": "副坦第一时间嘲讽/群体拉稳全部 7 只小树人聚拢到 Boss 侧后方，别让治疗挨拍。",
+          "healerTask": "树人刷出时向副坦位置微靠，方便聚怪并给副坦挂盾抬血。",
+          "dpsTask": "全团迅速转火 AOE / 顺劈清光 7 只树人，清干净再专打本体。",
+          "wipeTrap": "树人刷在四面八方副坦漏接两只，三秒内把两名前排神牧敲死！"
+        }
+      },
+      {
+        "id": "mech_bandalar_thorns_surge",
+        "name": "荆棘光环共振（近战反伤）",
+        "intervalSec": 25,
+        "castSec": 3.5,
+        "warnText": "班达拉尔荆棘光环反伤飙升！近战收刀稳血，全团开大减伤顶过！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "常驻被动「荆棘光环」：近战每次击中 Boss 都会反弹自然伤害，双持高攻速盗贼/狂暴战持续狂掉血！",
+          "tankTask": "自然抗光环/图腾保持覆盖，高攻速时主坦同样注意自保。",
+          "healerTask": "奶德/萨满持续给近战组铺回春与治疗链，防双持近战把自己活活反死。",
+          "dpsTask": "近战时刻盯紧自己血条，血量跌破 40% 时主动「停刀退一步」等治疗抬满再继续砍！",
+          "wipeTrap": "双持狂暴战开鲁莽死按英勇打击，两秒内自己把自己弹成 10% 血被顺手带走！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_kathris",
+    "name": "鬼影缠身的卡斯里斯",
+    "subtitle": "海加尔峰左路尾王 · 尖啸沉默必断 / 灵魂束缚A魂（掉 T1 肩）",
+    "raidName": "海加尔峰·左路墓室（20人）",
+    "raidSize": 20,
+    "arenaStyle": "shadow_prison",
+    "recommendedWeek": 5,
+    "tacticsTip": "掉 T1 肩部代币！笼罩之箭吃一发立刻换坦；尖啸读条 100% 打断防全团 6 秒沉默；法德秒驱诅咒防永久心控，30/20/10% 灵魂束缚减速 A 光破碎之魂！",
+    "maxHp": 1140000,
+    "enrageSec": 185,
+    "lootTableId": "loot_hyjal_kathris",
+    "mechanics": [
+      {
+        "id": "mech_kathris_shrouding_bolt",
+        "name": "笼罩之箭（暗伤翻倍换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T中笼罩之箭下次伤害翻倍！副T立刻嘲讽换坦接住！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "掉落 T1 肩部代币（斯坦索姆净化）！「笼罩之箭」对主坦造成高额暗伤并施加 25 秒易伤（下次笼罩之箭伤害直接翻倍 +100%）！",
+          "tankTask": "铁律：吃一发笼罩之箭立刻换坦！2 坦互嘲绝不让同一名坦克顶着 +100% 易伤吃第二发！",
+          "healerTask": "笼罩之箭配合鬼影缠身 5 秒引导极易秒坦，换坦前后全程满血挂盾。",
+          "dpsTask": "紧盯换坦节奏，不要在副坦刚嘲讽的瞬间交爆发抢仇恨。",
+          "wipeTrap": "坦克舍不得换嘲硬吃双倍伤害的笼罩之箭，直接一箭 15,000 暗伤满血秒杀！"
+        }
+      },
+      {
+        "id": "mech_kathris_shriek",
+        "name": "灵魂尖啸（全团6秒沉默！）",
+        "intervalSec": 16,
+        "castSec": 3,
+        "warnText": "卡斯里斯读条尖啸！漏断全团沉默 6 秒直接灭团，盗贼法师秒交打断链！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "heal_channel",
+        "baseDamage": 2900,
+        "healsBossPercent": 6,
+        "guide": {
+          "mechanicDetail": "头号灭团点！1.5–2 秒施法「尖啸」：全团暗影爆发 + 全团沉默封施法整整 6 秒！漏断一次直接断奶断解诅咒连锁团灭！",
+          "tankTask": "战士坦克把拳击留作紧急补断保险，同时拉稳 Boss 方便近战打断链贴身。",
+          "healerTask": "一旦听到漏断立刻预判 6 秒不能施法，提前瞬发大招自保（正常情况绝不允许漏断！）。",
+          "dpsTask": "盗贼/战士/萨满排死 1-2-3 棒打断链，100% 必断每一发尖啸！宁可少打一个技能绝不漏断！",
+          "wipeTrap": "盗贼全把能量打空、萨满没留震击导致漏断一次尖啸，6 秒全团沉默期间诅咒到期全员心控灭团！"
+        }
+      },
+      {
+        "id": "mech_kathris_tortured_mind",
+        "name": "受折磨的心智（防心控分散）",
+        "intervalSec": 21,
+        "castSec": 3.4,
+        "warnText": "多名团员中诅咒即将心控！插光柱散开并由法德秒驱诅咒！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3250,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "瞬发诅咒「受折磨的心智」同时点名 5–7 人，持续 12 秒——到期未驱散直接永久精神控制变成 Boss 帮凶！",
+          "tankTask": "万一有人漏驱心控立刻提醒控制，避免心控队友砍死治疗。",
+          "healerTask": "奶德和解诅咒位盯死团队框架，看到紫框诅咒立刻 1 秒内秒驱！",
+          "dpsTask": "所有法师与德鲁伊立刻停手输出先把全团 5–7 个诅咒全部解干净，绝不贪输出放任队友心控！",
+          "wipeTrap": "法师只顾搓寒冰箭不解诅咒，12 秒后 5 个满装 DPS 同时被永久心控反手屠光全团！"
+        }
+      },
+      {
+        "id": "mech_kathris_soul_tether",
+        "name": "灵魂束缚·破碎之魂潮",
+        "intervalSec": 26,
+        "castSec": 3.6,
+        "warnText": "破碎之魂涌向 Boss！圣骑神圣愤怒控魂，全团开大减伤硬顶暗影爆发！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3550,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "30%（5魂）/ 20%（8魂）/ 10%（10魂）触发 30 秒灵魂束缚！近战恐惧光环 + 夺魂 5 秒剥离「破碎之魂」走向 Boss；每进 1 魂叠暗伤 + 全团瘟疫叠层 DoT！",
+          "tankTask": "坦克开防恐结界/插战栗图腾防近战恐惧光环，死拉原位不让 Boss 主动贴近灵魂。",
+          "healerTask": "压血进 30/20/10% 前全团抬满，交大减伤应对夺魂落地喷发与灵魂阶段掉血。",
+          "dpsTask": "中夺魂 5 秒内跑至指定外墙扇区（隔 5 码相对集中），路径铺冰霜陷阱/暴风雪 + 圣骑《神圣愤怒》连晕 30 秒内全清！10% 若 DPS 够直接嗜血强杀本体！",
+          "wipeTrap": "中夺魂者留在 Boss 脚下，灵魂刚刷出来 1 秒就钻进 Boss 肚子，全团瞬间叠 5 层瘟疫秒死！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_anara",
+    "name": "阿娜拉·寒风",
+    "subtitle": "海加尔峰右路女祭司 · 月蚀排黑洞 / 星落流星 / 2:15 奇点竞速",
+    "raidName": "海加尔峰·南麓峰（20人）",
+    "raidSize": 20,
+    "arenaStyle": "frost_cave",
+    "recommendedWeek": 6,
+    "tacticsTip": "致敬月之女祭司的极限竞速战！月火坦立刻跑出 20 码换T；中月之/幽影印记绝不原地驱散，必须跑外场排圈再驱；见星落全团平移躲流星，赶在奇点黑洞前轰死她！",
+    "maxHp": 1180000,
+    "enrageSec": 175,
+    "lootTableId": "loot_hyjal_anara",
+    "mechanics": [
+      {
+        "id": "mech_anara_lunar_fire",
+        "name": "月火 / 幽影之火（坦离20码）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T中幽影之火即将 20 码大爆炸！快喊副T嘲讽接怪主T撤离！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "阿娜拉对当前坦施放「月火 / 幽影之火」魔法 Debuff，到期对周围 10–20 码引爆毁灭级 AOE！",
+          "tankTask": "中月火/幽影之火瞬间主坦立刻跑离大团 >20 码单吃引爆，副坦 1 秒内嘲讽接稳 Boss！",
+          "healerTask": "给外跑单吃爆炸的坦克套盾满血，并立刻切奶接怪的副坦。",
+          "dpsTask": "保持中场输出节奏，切勿跟着中幽影之火跑出去的主坦跑！",
+          "wipeTrap": "主坦中了幽影之火站原地不动也不换坦，到期 20 码核爆直接把全部近战连锅端！"
+        }
+      },
+      {
+        "id": "mech_anara_starfall",
+        "name": "星落流星雨（全团横移躲圈）",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "天空降下致命星落与幽影印记！插光柱全团整齐平移出圈排边再驱！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "deep_breath",
+        "baseDamage": 3600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「星落」在随机玩家脚下坠落流星命中几乎即死（热修后提前高亮特效）；「月之/幽影印记」点名 4 人，被驱散瞬间原地生成高伤「坍缩之星 / 黑洞虚空池」！",
+          "tankTask": "稳住 Boss 路径方便全团看到星落高亮特效时整齐平移躲圈。",
+          "healerTask": "铁律：严禁原地秒驱月之/幽影印记！等中标者跑至最外场边缘角落站定后再驱散！",
+          "dpsTask": "全团保持 3–5 码松散站位，见星落落点立刻整齐平移；中印记跑远角再喊驱散，绝不污染中场！",
+          "wipeTrap": "治疗在中场直接驱散幽影印记造出一排黑洞，随后星落袭来全团被黑洞吸住活活砸死！"
+        }
+      },
+      {
+        "id": "mech_anara_collapsing_star",
+        "name": "坍缩之星共鸣（压制防爆）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "外场坍缩之星剧烈震荡！点骷髅标打断女祭司引导稳住场面！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "外场生成的坍缩之星与月蚀能量共鸣，持续挤压走位空间并加重全团魔法压力。",
+          "tankTask": "保持 Boss 居中偏干净区，远离外圈已排出的坍缩星与黑洞池。",
+          "healerTask": "注意驱散与抬血衔接，严禁任何人靠近外场坍缩之星的减速高伤圈。",
+          "dpsTask": "第一时间按团长标点压制女祭司引导并极限压榨本体 DPS——这是一场 2 分 15 秒竞速战！",
+          "wipeTrap": "打法太保守把黑洞排在靠近中场的走位线上，后期躲星落时连环踩进坍缩之星！"
+        }
+      },
+      {
+        "id": "mech_anara_singularity",
+        "name": "奇点黑洞 & 月华瀑流",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "中场奇点引力与月华瀑流击退同时袭来！全团满血开大减伤抢死她！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "硬时间轴大招！约 2:15–2:25 固定触发中场「奇点」致命黑洞强吸全团（吸入即死），叠加「月华瀑流」全团魔法击退！",
+          "tankTask": "调整全团背向防止被月华瀑流击退直接推进黑洞或星落，起手就要打满极限节奏！",
+          "healerTask": "月华瀑流击退前务必把全团刷满，2:15 进入奇点后全团边远离中心边交大减伤硬扛！",
+          "dpsTask": "起手即交爆发药水与 `[6] 嗜血` 极限压血，力争在 2 分 15 秒奇点出现前直接轰杀阿娜拉！",
+          "wipeTrap": "慢悠悠留着嗜血和爆发不交，拖到 2 分 20 秒奇点吸人叠月华瀑流全团吸进黑洞团灭！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_stillwind",
+    "name": "追踪者静风",
+    "subtitle": "海加尔峰右路悬崖尾王 · 呼嚎之风抗吹崖 / 永久冰陷（掉 T1 脚）",
+    "raidName": "海加尔峰·南麓悬崖（20人）",
+    "raidSize": 20,
+    "arenaStyle": "wild_summit",
+    "recommendedWeek": 6,
+    "tacticsTip": "无墙悬崖高台！掉 T1 战靴代币！刺穿护甲 -75% 必秒换坦；呼嚎之风起风立刻全团迎风跑防吹落悬崖秒死；脚下冰冻之箭 3 秒内排边角，15% 狂暴开嗜血一波带走！",
+    "maxHp": 1190000,
+    "enrageSec": 180,
+    "lootTableId": "loot_hyjal_stillwind",
+    "mechanics": [
+      {
+        "id": "mech_stillwind_pierce",
+        "name": "刺穿护甲（-75%护甲换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T被刺穿护甲破甲 75%！副T 1 秒内立刻换嘲防瞬秒！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3750,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "掉落 T1 战靴代币（通灵学院净化）！高台四周无墙掉下去直接判死！「刺穿护甲」瞬间降低当前坦克 75% 护甲持续 15 秒！",
+          "tankTask": "把静风拉在高台正中央侧对大团！主坦中刺穿护甲 -75% 瞬间副坦 1 秒内必换嘲！",
+          "healerTask": "刺穿护甲瞬间衔接平砍极易暴毙，副坦接怪前后两坦双保满血。",
+          "dpsTask": "15% 血量静风进入狂暴（伤害与攻速飙升），留嗜血与爆发药水在 15% 一波按死！",
+          "wipeTrap": "主坦吃 -75% 护甲慢了 2 秒才换嘲，直接被静风一刀劈出 9,000+ 满血蒸发！"
+        }
+      },
+      {
+        "id": "mech_stillwind_howling_wind",
+        "name": "呼嚎之风（悬崖强风击退！）",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "高台刮起呼嚎狂风！快插光柱全团迎风站位，谁掉下悬崖直接算死！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "cyclone_zone",
+        "baseDamage": 3450,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「呼嚎之风」在无墙悬崖高台刮起由弱变强的狂风，持续把全团 20 人推向悬崖边缘并伴随终段大击退——被吹下悬崖直接秒杀！",
+          "tankTask": "起风前提前确认全团背后至少留有 30 码台面余量，自己迎风死顶绝不被吹落台面！",
+          "healerTask": "提前观察风向，边持续迎风按 W 奔跑对抗推力边交瞬发盾和恢复。",
+          "dpsTask": "立刻辨认来风方向，确保背后是宽阔台面（而非悬崖边或冰冻陷阱！）并全程迎风顶住！",
+          "wipeTrap": "背靠悬崖边贪读条不提前调位，狂风终段大击退直接把半队远程像下饺子一样全吹下山谷！"
+        }
+      },
+      {
+        "id": "mech_stillwind_freezing_trap",
+        "name": "冰冻之箭陷阱 & 多重扫射",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "静风锁定人群读条多重射击并射冰箭！打断压制并侧步避开永久冰陷！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「冰冻之箭」射出冰冻陷阱 3 秒后激活且整场永久存在（踩中昏迷 6 秒 + 巨额冰伤 + 永久 35% 减速池）；「多重射击」4 秒引导正面锥形扫射！",
+          "tankTask": "避开已激活的永久冰冻陷阱，保持高台中场干净留给全团对抗狂风。",
+          "healerTask": "脚下出冰箭 3 秒内立刻移开，千万别把陷阱留在迎风奔跑的主通道上！",
+          "dpsTask": "3 秒内移开把陷阱排边角，近战贴紧 Boss 缩短横移半径躲 4 秒多重射击锥形！",
+          "wipeTrap": "把永久冰冻陷阱全排在高台中心，结果下一波呼嚎之风把 5 个人直接推进陷阱全员定身 6 秒！"
+        }
+      },
+      {
+        "id": "mech_stillwind_barbs_enrage",
+        "name": "锯齿钩刺流血 & 燃烧之刃",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "5 人齐中锯齿钩刺强流血！治疗群抬全团压大减伤，准备 15% 狂暴嗜血 RUSH！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「锯齿钩刺」点名 5 人高额直伤 + 12–15 秒强流血；「燃烧之刃」20 码火焰溅射；15% 血量全攻速/伤害狂暴！",
+          "tankTask": "调好燃烧之刃朝向防溅射近战堆，15% 狂暴期轮流交盾墙/破釜硬顶。",
+          "healerTask": "5 名治疗分工一人盯一个锯齿钩刺流血目标持续单抬，15% 狂暴交光团队大减伤！",
+          "dpsTask": "15% 狂暴准时开 `[6] 嗜血爆发`、饰品与药水强杀（12/16 热修已彻底移除早期恶心的「痛击」与「酷寒」光环）！",
+          "wipeTrap": "5 个流血没人分工各自漏奶，加上 15% 狂暴没留嗜血导致最后 5% 灭在悬崖上！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_gloomlurker",
+    "name": "老暮暗潜伏者",
+    "subtitle": "海加尔峰左路 2 号 · 迷雾视野 / 30 码外秒恐魔防回血 / 悲哀清仇恨",
+    "raidName": "海加尔峰·迷雾湖（20人）",
+    "raidSize": 20,
+    "arenaStyle": "shadow_prison",
+    "recommendedWeek": 5,
+    "tacticsTip": "湖面浓雾限缩视野！悲哀之击清空主T仇恨必须秒换坦；刷出遗忘迷雾恐魔必须拉至 Boss 30 码外秒杀，否则在 Boss 身边每秒回 10% 血！浓雾潜伏者由副T全程单拉不杀！",
+    "maxHp": 1130000,
+    "enrageSec": 180,
+    "lootTableId": "loot_hyjal_gloomlurker",
+    "mechanics": [
+      {
+        "id": "mech_gloom_mournful_blow",
+        "name": "悲哀之击（击退清仇恨换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T吃悲哀之击被击退并清空仇恨！副T立刻嘲讽稳住龙头！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「悲哀之击」对主坦造成极高物理重击 + 击退 15 码 + 清空当前仇恨！且全场另有 1 只 110 万血常驻大怪「浓雾潜伏者」只需副坦单拉绝不要杀！",
+          "tankTask": "主坦背靠锚点大树/岸边防飞远，被击退清仇恨瞬间立刻嘲讽接回；另一副坦拉好浓雾潜伏者不动！",
+          "healerTask": "悲哀之击伤害极高，主坦时刻保持满血护盾，防暴击瞬秒。",
+          "dpsTask": "严禁打 110 万血的「浓雾潜伏者」浪费 DPS！主坦被击退瞬间停手 1 秒防 OT！",
+          "wipeTrap": "主坦被悲哀之击拍飞清仇恨没秒嘲，Boss 转身冲进远程大团大杀特杀！"
+        }
+      },
+      {
+        "id": "mech_gloom_mist_horror",
+        "name": "祈求迷雾·遗忘迷雾恐魔",
+        "intervalSec": 16,
+        "castSec": 3.1,
+        "warnText": "迷雾深处刷出恐魔！点骷髅标拉出 Boss 30 码外秒杀防每秒 10% 回血！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 2950,
+        "healsBossPercent": 6,
+        "guide": {
+          "mechanicDetail": "0:30 起每 45 秒在 50 码内刷 1 只「遗忘迷雾恐魔」（每 2 秒全团自然 AOE）。核心铁律：Boss 30 码内的恐魔受「复苏之雾」影响每秒回 10% 血！",
+          "tankTask": "专职副坦/转火队第一时间把恐魔拉至「距离 Boss 30 码以外」再打！（30 码外还吃不到 Boss 阴森哀嚎！）",
+          "healerTask": "只需派 1 名治疗跟着 30 码外转火队即可，大团 3–4 治疗稳住 Boss 脚下团血。",
+          "dpsTask": "设专职「报点手」在迷雾中秒找恐魔，拉出 30 码外后「出一只秒一只」，绝不在 Boss 脚下硬打回血恐魔！",
+          "wipeTrap": "把恐魔拉在 Boss 身边想顺劈，结果每秒回 10% 血根本打不死，场上叠起 3 只恐魔全团 AOE 崩盘！"
+        }
+      },
+      {
+        "id": "mech_gloom_fog_anchor",
+        "name": "不安迷雾（锚点大树集结）",
+        "intervalSec": 21,
+        "castSec": 3.4,
+        "warnText": "湖面浓雾骤起视野不足 25 码！快插光柱靠锚点大树走位防掉队！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3250,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「不安迷雾」强制限缩全团视野至仅 23–30 码，稍一走散就完全看不见队友与新刷小怪！",
+          "tankTask": "全场以场边标志性大树作锚点拉稳 Boss，给全团提供固定方向坐标。",
+          "healerTask": "紧贴锚点大树视距内抱团站位，绝不走出 25 码迷雾视野丢失目标。",
+          "dpsTask": "听光柱与报点手方向行动，打完 30 码外恐魔立刻顺原路回到锚点大树。",
+          "wipeTrap": "远程和治疗在 25 码浓雾里迷路走散，互相卡出治疗视野逐个被 AOE 跳死！"
+        }
+      },
+      {
+        "id": "mech_gloom_gruesome_wail",
+        "name": "阴森哀嚎（30码全团重击）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "老暮暗潜伏者发出阴森哀嚎！30 码内大团立刻交大减伤保血线！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「阴森哀嚎」对 Boss 30 码内所有玩家造成高额范围物理 AOE，与恐魔的扭曲折磨重叠时团血极脆。",
+          "tankTask": "把 Boss 稳在锚点，让外场转火小队彻底避开 30 码哀嚎圈。",
+          "healerTask": "30 码内大团吃满哀嚎后立刻集体群抬，卡大减伤稳住脆皮血线。",
+          "dpsTask": "外场队尽快秒完恐魔减少双重 AOE 重叠时间，大团成员及时交糖红保命。",
+          "wipeTrap": "场上留着两只恐魔又吃一记阴森哀嚎，大团脆皮瞬间成片倒地！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_gharalis",
+    "name": "深渊者加拉里斯",
+    "subtitle": "海加尔峰左路 3 号 · 跳湖洗瘴气避沸水 / 卡斯里斯鬼魂 40% 压血胜",
+    "raidName": "海加尔峰·沉没石碑（20人）",
+    "raidSize": 20,
+    "arenaStyle": "frost_cave",
+    "recommendedWeek": 5,
+    "tacticsTip": "恶毒之咬 20 秒强流血必秒换坦；中恶毒瘴气立刻跳进未沸腾湖水洗掉 Debuff（绝不跳进刚洗过正冒泡的沸水池！）；鬼魂现身易伤 +20% 开嗜血猛轰！",
+    "maxHp": 1160000,
+    "enrageSec": 185,
+    "lootTableId": "loot_hyjal_gharalis",
+    "mechanics": [
+      {
+        "id": "mech_gharalis_vicious_bite",
+        "name": "恶毒之咬（20秒剧毒流血）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T中恶毒之咬狂跳流血！副T立刻嘲讽接怪等流血结束！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3750,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「恶毒之咬」对主坦造成高额物理重击并附加 20 秒强力流血 DoT（每秒狂跳血）！",
+          "tankTask": "强制换坦！主坦一中恶毒之咬副坦立刻秒嘲接怪，等 20 秒流血完全结束再换回！",
+          "healerTask": "双坦同时掉血（副坦扛平砍 + 主坦跳 20 秒流血），治疗组务必分好主/副坦专盯人！",
+          "dpsTask": "沿平台外缘跟紧坦克走位，避开地面 40 秒酸液紫池，换坦瞬间控仇恨。",
+          "wipeTrap": "主坦中咬不换坦硬扛 20 秒强流血 + 平砍 + 沸腾尖啸，神仙治疗也刷不住！"
+        }
+      },
+      {
+        "id": "mech_gharalis_miasma_water",
+        "name": "恶毒瘴气 & 沸水池（跳湖洗毒）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "3人中恶毒瘴气！插光柱 8 码散开并挑干净未沸腾湖水跳下洗掉！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3350,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "点名 3 人「恶毒瘴气」（移速 -30% 且每 1.5 秒炸 8 码自然伤）。必须跳进周围湖水瞬间洗掉！但刚洗过瘴气的水域会变「沸腾水池」每 0.5 秒极高烫伤！",
+          "tankTask": "沿石碑外缘缓慢绕圈拉 Boss，留出四面干净下水岸线。",
+          "healerTask": "全员 8 码分散，盯紧下水洗毒队友血量防踩到沸水边缘。",
+          "dpsTask": "中瘴气立刻挑「没有冒热气、未沸腾」的干净湖水跳下去秒洗掉再上岸！下水前一定看清别跳进队友刚洗过的沸水锅！",
+          "wipeTrap": "三个人扎堆往同一片岸边跳水，后跳的两个人一头扎进沸水锅当场煮熟！"
+        }
+      },
+      {
+        "id": "mech_gharalis_ghost_phase",
+        "name": "不稳定附身·卡斯里斯鬼魂",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "卡斯里斯鬼魂离体（易伤 +20%）！点骷髅标全团爆发转火压血线！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 3000,
+        "healsBossPercent": 5,
+        "guide": {
+          "mechanicDetail": "特殊双体胜利机制！加拉里斯躯体打至 0% 血后，「卡斯里斯鬼魂」离体现身（承受伤害 +20%）！将鬼魂压至 40% 血即直接判定胜利，否则躯体复活再打一轮！",
+          "tankTask": "鬼魂现身迅速接稳仇恨，提醒全团把大招、药水和嗜血全砸进 +20% 易伤窗！",
+          "healerTask": "鬼魂阶段戒备刺耳哀嚎短暂定身与残余流血，稳住全团血线全力抢伤。",
+          "dpsTask": "爆发药水、饰品与 `[6] 嗜血` 全部留给卡斯里斯鬼魂 +20% 易伤阶段，力争 1–2 轮直接打进 40% 过关！",
+          "wipeTrap": "全团把爆发全交在躯体上，等鬼魂现身全团平砍压不进 40%，反复复活把治疗蓝彻底磨干！"
+        }
+      },
+      {
+        "id": "mech_gharalis_boiling_scream",
+        "name": "沸腾尖啸（60码全团流血）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "深渊者发出 60 码沸腾尖啸！治疗组铺满 HoT、全团开大减伤硬扛！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "2 秒施法「沸腾尖啸」：60 码全团物理爆发 + 30 秒不可驱散强流血 DoT（每 2 秒跳一次），全场最大治疗压力！",
+          "tankTask": "开减伤顶住流血与平砍叠加，避免在尖啸瞬间倒坦。",
+          "healerTask": "全团 30 秒不可驱散流血极其凶猛，奶德/神牧预铺 HoT 与全团减伤链硬刷！",
+          "dpsTask": "远离 10 码腐烂紫池绝不吃额外伤害，流血高危期主动吃大红/糖减轻治疗缺口。",
+          "wipeTrap": "全团既吃着 30 秒全团流血又踩在酸液紫池里不挪步，两跳直接集体暴毙！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_decay_ancient",
+    "name": "腐朽古树",
+    "subtitle": "海加尔峰中路 5 号 · 跑边再驱排永久蘑菇 / 腐败全团贪吃蛇平移",
+    "raidName": "海加尔峰·翠绿迷宫（20人）",
+    "raidSize": 20,
+    "arenaStyle": "totem_grove",
+    "recommendedWeek": 5,
+    "tacticsTip": "严禁人群原地秒驱真菌病（一驱就在脚下长永久红蘑菇！），必须先跑外场再喊驱散；腐烂吐息 2 层换坦；腐败引导全团 20 人如贪吃蛇同步沿外圈平移！",
+    "maxHp": 1150000,
+    "enrageSec": 180,
+    "lootTableId": "loot_hyjal_decay_ancient",
+    "mechanics": [
+      {
+        "id": "mech_decay_rotting_breath",
+        "name": "腐烂吐息（2层减疗换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T腐烂吐息叠满 2 层减疗！副T立刻嘲讽换坦拉稳背对人群！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "「腐烂吐息」为正面锥形自然吐息，高额自然伤并叠加 30 秒 Debuff（每层降低 25% 受治疗效果 + 提高自然易伤）。",
+          "tankTask": "严控 Boss 背对人群，腐烂吐息叠到 2 层准时换坦！同时留意每 13 秒的高伤「腐朽打击」。",
+          "healerTask": "2 层减疗 50% 期间坦克非常脆，换坦瞬间加大刷血防腐朽打击瞬秒。",
+          "dpsTask": "永远站在古树背后输出，提前堆好自然抗光环与图腾。",
+          "wipeTrap": "坦克吃 3 层 -75% 减疗还不换坦，治疗连读大治疗只加出几百血眼睁睁倒坦！"
+        }
+      },
+      {
+        "id": "mech_decay_putrefaction",
+        "name": "腐败引导（20人贪吃蛇平移）",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "腐朽古树连续刷 5 轮红蘑菇！快插光柱全团 20 人同步顺时针贪吃蛇平移！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "deep_breath",
+        "baseDamage": 3500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "8 秒引导「腐败」在全团 20 人脚下连续生成 5 轮永久红蘑菇，随后触发「孢子爆炸」巨额自然 AOE！本质是场地争夺战！",
+          "tankTask": "听狗团标点与倒数，带领近战随全团 20 人像贪吃蛇一样沿外圈顺时针整齐平移！",
+          "healerTask": "跟着大团贪吃蛇节奏边移动边铺瞬发 HoT，迎接紧随其后的孢子大爆炸。",
+          "dpsTask": "全团 20 人同向、同速、紧凑沿预设路线同步平移，切忌个人瞎跑把干净中场全铺满红蘑菇！",
+          "wipeTrap": "20 个人各跑各的像无头苍蝇，一轮腐败把整个空地铺得密密麻麻，第二轮直接无地可站！"
+        }
+      },
+      {
+        "id": "mech_decay_mycosis_spore",
+        "name": "真菌病孢子囊（外场排边控爆）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "绝不原地秒驱！先跑外缘再驱散并压掉暴走孢子囊防全屏染病！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "totem_spawn",
+        "baseDamage": 2950,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "每 10–13 秒点名 3–4 人疾病「真菌病」：被驱散瞬间在玩家当前脚下长出永久红蘑菇，并叠永久 +20% 自然易伤「孢子伤痕」！踩旧蘑菇会二次染病！",
+          "tankTask": "把 Boss 带在干净区域，绝不把大团拖进老红蘑菇堆里。",
+          "healerTask": "绝对禁令：严禁在人群中原地秒驱疾病！必须等中病者跑到外场边缘站定报点后再驱散！",
+          "dpsTask": "中真菌病立刻停手跑去外场边缘空位 → 站定等驱散 → 脚下长蘑菇瞬间立刻走开！",
+          "wipeTrap": "牧师/骑士开着一键驱散在人群里秒驱，瞬间在治疗脚下种出四朵永久红蘑菇连环染病灭团！"
+        }
+      },
+      {
+        "id": "mech_decay_spore_explosion",
+        "name": "孢子连环大爆炸（自然AOE）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "满场红蘑菇共鸣引发孢子爆炸！萨满插自然抗图腾全团开大减伤！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "满场蘑菇共鸣引发全团「孢子爆炸」高额自然 AOE，叠加永久「孢子伤痕」层数后后期伤害极其恐怖，必须控制在 3 分钟内击杀！",
+          "tankTask": "保持自然抗光环/图腾覆盖，压缩走位把场地留足给 DPS 狂打 3 分钟内结束战斗。",
+          "healerTask": "孢子爆炸前交全团大减伤与群抬，重点看护身上「孢子伤痕」叠到 3 层以上的队友。",
+          "dpsTask": "开全爆发在 3 分钟软狂暴封场前轰死腐朽古树，爆炸瞬间自备自然抗/糖红保命！",
+          "wipeTrap": "全团 DPS 拖太久打到 4 分钟，人人身上 4 层孢子伤痕（+80% 自然易伤），一发爆炸全员瞬灭！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_timelost",
+    "name": "迷时军团·三指挥官",
+    "subtitle": "海加尔峰中路 6 号 · 瓦洛里安 / 巴萨图斯 / 阿斯特莱亚三王接力车轮战",
+    "raidName": "海加尔峰·时光隘口（20人）",
+    "raidSize": 20,
+    "arenaStyle": "wild_summit",
+    "recommendedWeek": 6,
+    "tacticsTip": "恶魔猎手瓦洛里安混沌烙印排火、山岭巨人巴萨图斯投掷巨石面墙、精灵龙阿斯特莱亚棱彩神盾全团秒破盾！三王接力考验 3 坦换嘲与瞬间转火！",
+    "maxHp": 1200000,
+    "enrageSec": 185,
+    "lootTableId": "loot_hyjal_timelost",
+    "mechanics": [
+      {
+        "id": "mech_timelost_phasic_rend",
+        "name": "相位撕裂 & 变身落地换T",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "瓦洛里安落地清仇恨且阿斯特莱亚叠起相位撕裂！三坦立刻接力换嘲！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "三指挥官车轮接力战！瓦洛里安（50% 唤巴萨图斯、35% 暂退）→ 巴萨图斯（50% 唤阿斯特莱亚、35% 暂退）→ 阿斯特莱亚（35% 暂退）→ P2 三王保留血量返场逐个斩杀！阿斯特莱亚「相位撕裂」到期炸全团，瓦洛里安变身落地清仇恨！",
+          "tankTask": "强烈推荐 3 坦：1 坦主打当前王 + 1 坦拉每轮小怪部队 + 1 空闲坦随时秒嘲变身清仇恨或接相位撕裂换坦！",
+          "healerTask": "重点保住三名坦克与相位撕裂到期全团爆炸血线，瓦洛里安「邪能薪火」6 人魔法立刻秒驱！",
+          "dpsTask": "每轮随王入场的小怪部队先顺劈清光，瓦洛里安落地清仇恨停手 1 秒防 OT，P2 逐个集火斩杀！",
+          "wipeTrap": "只带 2 坦结果换场重叠期没人接新指挥官或小怪，瓦洛里安落地清仇恨一刀劈翻治疗！"
+        }
+      },
+      {
+        "id": "mech_timelost_prismatic_aegis",
+        "name": "阿斯特莱亚·棱彩神盾（秒破盾！）",
+        "intervalSec": 16,
+        "castSec": 3,
+        "warnText": "精灵龙开启棱彩神盾狂轰奥术 AOE！全团无视一切点骷髅标秒破盾！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "heal_channel",
+        "baseDamage": 3100,
+        "healsBossPercent": 6,
+        "guide": {
+          "mechanicDetail": "3 号指挥官精灵龙阿斯特莱亚开启「棱彩神盾」：为自己套巨额吸收盾，同时每秒持续脉冲全团极高奥术 AOE！",
+          "tankTask": "稳住精灵龙位置，提醒所有近战与远程无视小怪第一时间转火破盾！",
+          "healerTask": "破盾前的几秒全团奥术掉血像瀑布一样，提前预留群抬与大减伤硬撑到盾破！",
+          "dpsTask": "全团所有 DPS 无视一切其他目标，留爆发技能在 3–5 秒内疯狂硬转打破棱彩神盾！",
+          "wipeTrap": "一半 DPS 还在打小怪或慢悠悠挂平砍，神盾多拖了 8 秒直接把 20 人全团 AOE 蒸发！"
+        }
+      },
+      {
+        "id": "mech_timelost_boulder_chaos",
+        "name": "投掷巨石 & 混沌空袭（10码散）",
+        "intervalSec": 21,
+        "castSec": 3.5,
+        "warnText": "巴萨图斯滚出秒杀巨石且天空降下混沌火雨！插光柱 10 码分散躲正面！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "deep_breath",
+        "baseDamage": 3550,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "1 号瓦洛里安混沌烙印每秒脚下留火 + 变身轰炸 10 码溅射；2 号山岭巨人巴萨图斯朝正面滚出「投掷巨石」命中近乎秒杀！",
+          "tankTask": "瓦洛里安沿外缘匀速顺时针排火；巴萨图斯必须死拉「面朝墙壁」，除当前坦外绝不让任何人站正面！",
+          "healerTask": "瓦洛里安升空轰炸时全团 10 码分散，随时单抬吃溅射的队友并秒驱邪能薪火。",
+          "dpsTask": "巴萨图斯战绝对只站屁股后输出！瓦洛里安升空立刻 10 码散开躲红圈，绝不踩火迹！",
+          "wipeTrap": "巴萨图斯龙头没面墙，一发滚石直穿中场像保龄球一样碾死一条直线上的 6 名远程！"
+        }
+      },
+      {
+        "id": "mech_timelost_avalanche",
+        "name": "雪崩之浪（全团击飞+山岭诅咒）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "巴萨图斯读条雪崩之浪击飞全团！读条结束前刷满血并开团队大减伤！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "巴萨图斯 4 秒读条「雪崩之浪 / 山岭诅咒」：将全团 20 人高高击飞至空中造成物理 AOE + 摔落伤害，并附加定身诅咒！",
+          "tankTask": "击飞落地瞬间立刻重整站位拉回面墙，防接滚石秒大团。",
+          "healerTask": "趁 4 秒读条务必把全团 20 人血线刷至 90% 以上！落地后法德立刻秒解山岭诅咒！",
+          "dpsTask": "4 秒读条期间有减伤/无敌/缓落可辅助保命，落地秒解诅咒立刻归位绝不滞留正面！",
+          "wipeTrap": "雪崩击飞前全团残血没刷满，落地吃摔伤直接倒下 7 人，剩下中定身诅咒躲不开滚石团灭！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_sylvestris",
+    "name": "希尔维斯翠丝 & 风暴怨灵",
+    "subtitle": "海加尔峰中路尾王 · 人兽共享血量 / 11 码防弹射 / 35 次秒驱毁灭诅咒",
+    "raidName": "海加尔峰·风暴林冠（20人）",
+    "raidSize": 20,
+    "arenaStyle": "hyjal_council",
+    "recommendedWeek": 6,
+    "tacticsTip": "女猎手与角鹰兽永恒羁绊共享血量！全场死守 11 码分散废掉弹射箭；P2 艾露恩恩赐 99% 减伤立刻全员转火角鹰兽风暴怨灵，法德轮换链秒驱毁灭诅咒防暴毙！",
+    "maxHp": 1210000,
+    "enrageSec": 185,
+    "lootTableId": "loot_hyjal_sylvestris",
+    "mechanics": [
+      {
+        "id": "mech_sylv_charged_shot",
+        "name": "充能狙击 & 角鹰割裂（换T）",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "充能射击降仇恨并叠加角鹰割裂流血！双坦立刻换嘲接稳人兽！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "女猎手与角鹰兽通过「永恒羁绊」共享一条总血量！女猎手 4 秒读条「充能射击」巨额狙击 + 击退 + 降仇恨，角鹰兽则对副坦施放高额流血「割裂」。",
+          "tankTask": "主坦吃充能射击前交主动减伤，副坦保持第二仇恨并随时秒嘲接力；P2 角鹰兽落地副坦立刻接稳！",
+          "healerTask": "卡 4 秒充能射击读条抬满主坦，P2/P3 同时盯紧吃割裂流血的副坦。",
+          "dpsTask": "P3 人兽协同期国服实测仇恨波动大，DPS 注意看仇恨列表别在充能降仇恨后 OT！",
+          "wipeTrap": "主坦吃满充能射击被击退降仇恨，副坦没及时接嘲导致女猎手回头点射秒杀法师！"
+        }
+      },
+      {
+        "id": "mech_sylv_ricochet",
+        "name": "弹射箭 & 风暴跃击（11码分散！）",
+        "intervalSec": 16,
+        "castSec": 3.4,
+        "warnText": "希尔维斯翠丝拉弓弹射箭！快插光柱死守 11 码分散防弹跳 20 人！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "女猎手「弹射箭」会在扎堆人群中连续弹跳多达 20 人！叠加角鹰兽「风暴跃击」10 码爆发砸人——全场铁律：11 码分散！",
+          "tankTask": "拉稳站位居中偏一侧，给大团留足 11 码松散散开的整个林冠空地。",
+          "healerTask": "远程与治疗彼此严格间隔 11 码以上站位，看到脚下箭雨红圈瞬间侧步移出。",
+          "dpsTask": "死守全场 11 码分散纪律！只要没人站进 11 码内，弹射箭只跳 1 个人直接变白给技！",
+          "wipeTrap": "治疗和远程扎堆抱团，一发弹射箭像乒乓球一样弹穿 15 个人全团直接半残！"
+        }
+      },
+      {
+        "id": "mech_sylv_elunes_grace",
+        "name": "艾露恩 99% 减伤（秒转角鹰兽！）",
+        "intervalSec": 21,
+        "castSec": 3.1,
+        "warnText": "女猎手开 99% 免伤盾！立刻停打人、点骷髅标全团猛轰风暴怨灵！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 3100,
+        "healsBossPercent": 4,
+        "guide": {
+          "mechanicDetail": "P2（~75%→50%）希尔维斯翠丝开启「艾露恩的恩赐」获得 99% 减伤免疫态，同时角鹰兽「风暴怨灵」落地参战！",
+          "tankTask": "副坦立刻第一时间嘲讽接稳落地的风暴怨灵，拉在方便近战转火的位置。",
+          "healerTask": "同步切主刷对象至抗角鹰兽的副坦，防角鹰割裂叠高流血秒坦。",
+          "dpsTask": "看见 99% 减伤盾全团立刻 100% 转火风暴怨灵！绝不继续空打 99% 免伤的女猎手！",
+          "wipeTrap": "半数 DPS 没切目标对着 99% 盾砍了半分钟，导致 P2 拖太长被高频毁灭诅咒耗死！"
+        }
+      },
+      {
+        "id": "mech_sylv_ruination_aura",
+        "name": "毁灭诅咒潮 & P3 闪电光环",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "全团疯狂刷出即死毁灭诅咒叠加闪电光环！法德秒驱、大减伤拉满！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "风暴怨灵高频点名多人「毁灭诅咒」（整场需驱散 35 次以上！），到期未驱散直接即死！P3 更叠加常驻「闪电光环」全团脉冲自然伤！",
+          "tankTask": "P3 双坦捏紧嘲讽防仇恨漂移，开自然抗光环与大减伤顶住闪电光环。",
+          "healerTask": "P3 全团闪电光环掉血剧烈，治疗组全力群抬并配合解诅咒组 1 秒内秒驱每一个毁灭诅咒！",
+          "dpsTask": "所有法师/德鲁伊排好解诅咒轮换链，见毁灭诅咒停手秒驱！P3 开嗜血爆发一波压死！",
+          "wipeTrap": "整场要解 35 个即死诅咒，只要法德稍微偷懒漏解 2 个，瞬间莫名暴毙两人直接引发雪崩！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_hyjal_minderel",
+    "name": "长者敏德雷尔",
+    "subtitle": "海加尔峰右路 9 号 · 奶满友善白熊阿拉罗破 99% 盾 / 晶化爆发窗",
+    "raidName": "海加尔峰·雪熊圣坛（20人）",
+    "raidSize": 20,
+    "arenaStyle": "frost_cave",
+    "recommendedWeek": 6,
+    "tacticsTip": "海山版绿龙团战！P1 全团奶满白熊阿拉罗并打断猛禽德鲁伊「衰弱」、30 码分拉双女猎手；P2 阿拉罗破封后每轮「晶化」冰封长者 +25% 易伤，配合毒咒病魔四线秒驱一波带走！",
+    "maxHp": 1220000,
+    "enrageSec": 185,
+    "lootTableId": "loot_hyjal_minderel",
+    "mechanics": [
+      {
+        "id": "mech_mind_faerie_fire",
+        "name": "精灵之火破甲 & 双女猎手分拉",
+        "intervalSec": 12,
+        "castSec": 2.5,
+        "warnText": "主T中 25 秒精灵之火大幅破甲！副T立刻嘲讽换坦拉稳 30 码！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "P1 敏德雷尔拥有 99% 反伤免伤（严禁打 Boss！）且刷双女猎手（须拉开 30 码防互加伤、错开 50% 月神之怒）；P2 敏德雷尔施放「精灵之火」大幅破甲 25 秒！",
+          "tankTask": "P1 双坦把双女猎手拉开 30 码分杀；P2 主坦中精灵之火 25 秒破甲立刻双坦互嘲换 T！",
+          "healerTask": "P1 全力倾泻大治疗把友善白熊「阿拉罗」奶满至 100% 破封（可先控在 95% 清完女猎手再一口奶满转 P2！）",
+          "dpsTask": "P1 严禁碰 99% 反伤的敏德雷尔！单点先杀 1 号女猎手（50% 月神之怒近战撤 12 码）再杀 2 号，绝不同时双开 50% AOE！",
+          "wipeTrap": "P1 有人偷打敏德雷尔被反死，或者双女猎手同时压进 50% 双开月神之怒直接炸穿全团！"
+        }
+      },
+      {
+        "id": "mech_mind_debilitate",
+        "name": "猛禽德鲁伊·衰弱（护白熊必断！）",
+        "intervalSec": 16,
+        "castSec": 3,
+        "warnText": "猛禽德鲁伊读条衰弱狂扣白熊阿拉罗血量！盗贼法师秒断救白熊！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "heal_channel",
+        "baseDamage": 2950,
+        "healsBossPercent": 6,
+        "guide": {
+          "mechanicDetail": "P1 刷出「猛禽德鲁伊」读条「衰弱」狂扣白熊阿拉罗血量（让治疗白奶！），同时刷高伤利爪熊扑杀坦克！",
+          "tankTask": "拉稳利爪熊与哨兵，确保猛禽德鲁伊贴近近战打断位。",
+          "healerTask": "抓紧猛禽德鲁伊被打断的空窗期狂刷白熊阿拉罗血线，同时盯紧抗利爪熊的坦克！",
+          "dpsTask": "绝对第 1 转火与打断目标：猛禽德鲁伊一刷立刻秒断「衰弱」点杀，利爪熊用盗贼/骑士晕控链晕死！",
+          "wipeTrap": "漏断猛禽德鲁伊的「衰弱」，好不容易奶到 90% 的白熊两口掉回 40%，治疗直接空蓝绝望！"
+        }
+      },
+      {
+        "id": "mech_mind_cyclone_return",
+        "name": "折返旋风 & 辉光轨道炮",
+        "intervalSec": 21,
+        "castSec": 3.5,
+        "warnText": "巨型旋风去程还会沿原路折返！快插光柱记住轨迹避开双向风暴！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "cyclone_zone",
+        "baseDamage": 3450,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "P2 敏德雷尔发射巨型「折返旋风」撞伤并昏迷路径玩家——最阴险的是飞到终点后会沿原路折返回起点！",
+          "tankTask": "保持 Boss 站位清晰，给近战和大团留出横向躲双向旋风的视野。",
+          "healerTask": "躲完去程旋风千万别放松站回原轨迹，记住路线再躲一次回程！",
+          "dpsTask": "看到旋风飞过立刻横向避开并默念“它还会回来”，绝不在原路贪读条被回程撞晕！",
+          "wipeTrap": "全团以为躲完第一趟旋风就安全归位，3 秒后折返旋风原路杀个回马枪连串撞晕 8 个人！"
+        }
+      },
+      {
+        "id": "mech_mind_prismatic_affliction",
+        "name": "棱彩苦痛（毒/咒/病/魔四线秒驱）",
+        "intervalSec": 25,
+        "castSec": 3.6,
+        "warnText": "全团齐中棱彩苦痛与月神之怒！全系驱散齐交开大减伤，等阿拉罗晶化爆发！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "dream_window",
+        "baseDamage": 3650,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "P2 施放「棱彩苦痛」同时挂毒/咒/病/魔四系 Debuff（10 秒到期巨额爆炸）；同时满血脱困的白熊阿拉罗每轮「晶化」冰封长者 10 秒使其承受火焰伤 +25%！",
+          "tankTask": "卡好阿拉罗 10 秒晶化冰封窗口稳住站位，提醒全团对齐爆发。",
+          "healerTask": "必须提前排死「毒 / 咒 / 病 / 魔」四系全能驱散分工，10 秒到期前全数清零！",
+          "dpsTask": "火法/毁灭术与全团大招严格对齐白熊阿拉罗的 10 秒「晶化 +25% 易伤」倾泻，一波轰垮长者！",
+          "wipeTrap": "没带齐四系驱散导致疾病/中毒到期 10 秒连环爆炸，同时浪费了白熊宝贵的 10 秒晶化爆发期！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_d5_vc_vancleef",
+    "name": "艾德温·范克里夫",
+    "subtitle": "死亡矿井尾王 · 迪菲亚兄弟会首领（5人新手起步本）",
+    "raidName": "5人经典小本 · 死亡矿井",
+    "raidSize": 5,
+    "storyAct": 1,
+    "arenaStyle": "shadow_prison",
+    "recommendedWeek": 1,
+    "tacticsTip": "5人入门练兵本！范克里夫半血会召唤黑衣刺客偷袭治疗，坦克注意嘲讽接小怪，DPS 第一时间集火秒小弟，给刚入伙的新朋友练手攒信心！",
+    "victoryHpPct": 0,
+    "victoryQuote": "“蠢货们！我们的事业是正义的——呃啊！”",
+    "maxHp": 265000,
+    "enrageSec": 160,
+    "lootTableId": "loot_d5_vc_vancleef",
+    "mechanics": [
+      {
+        "id": "d5_vc_assassins",
+        "name": "黑衣刺客现身（叫小弟偷袭）",
+        "intervalSec": 15,
+        "castSec": 3.4,
+        "warnText": "范克里夫吹响哨子！两名迪菲亚黑衣刺客潜行直扑治疗！快转火！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 3500,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "范克里夫在战斗中定期召唤迪菲亚黑衣刺客，刺客无视常规仇恨直接冲向血量脆皮的治疗与法系，附带高频背刺流血。",
+          "tankTask": "立刻回头嘲讽或群嘲接住刺客，把小怪拉到自己正面，绝不让刺客摸到新手治疗超过两刀。",
+          "healerTask": "被小怪盯上千万别往船尾远处瞎跑！往坦克怀里贴近一步，方便坦克一刀拉回去。",
+          "dpsTask": "听狗团标骷髅第一时间停手转火秒掉黑衣刺客，萌新盗贼/法师趁机练习打断与控制。",
+          "wipeTrap": "新手五人本最经典翻车：奶妈被小怪追着满船跑，坦克追不上、DPS 只顾埋头砍 Boss，最后奶妈一死全队跳船！"
+        }
+      },
+      {
+        "id": "d5_vc_thrash",
+        "name": "致命乱舞连斩",
+        "intervalSec": 14,
+        "castSec": 3.2,
+        "warnText": "范克里夫双剑燃起红光！即将对主T发动连续乱舞暴击，快交减伤！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "tank_cone",
+        "baseDamage": 3900,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "范克里夫进入狂怒乱舞，在极短时间内对当前主坦克连砍多刀，绿装萌新坦克若不开技能极易瞬间见底。",
+          "tankTask": "看到读条马上按盾牌格挡/破釜/盾墙，养成“看 Boss 抬手交减伤”的好习惯。",
+          "healerTask": "提前预读大治疗术，不要等坦克血条见红了再慢吞吞读条。",
+          "dpsTask": "近战绕到 Boss 背后输出防止被正面招架加速，顺便避免吃到多余挥砍。",
+          "wipeTrap": "绿装刚满级战士舍不得交保命大招，被范克里夫三连暴击当场拍死，全队大眼瞪小眼！"
+        }
+      },
+      {
+        "id": "d5_vc_bomb_barrage",
+        "name": "海盗甲板黑火药桶",
+        "intervalSec": 16,
+        "castSec": 3.6,
+        "warnText": "船舷滚来燃烧黑火药桶！远程与治疗立刻分散躲开爆炸红圈！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3600,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "甲板上的地精火药桶被点燃，在远程和治疗脚下形成火焰红圈，爆炸造成高额范围火伤并击飞打断施法。",
+          "tankTask": "保持 Boss 在甲板空旷处不动，不要突然把 Boss 拉进火药桶爆炸区。",
+          "healerTask": "脚下出红圈立刻平移 6 码躲开，安全后再瞬发抬血。",
+          "dpsTask": "贪读最后一根寒冰箭往往会吃满爆炸！养成“先躲红圈再打伤害”的铁律。",
+          "wipeTrap": "萌新盯着动作条只顾按 1 键，脚下红圈亮了三秒一动不动，原地起飞变天使！"
+        }
+      },
+      {
+        "id": "d5_vc_taunt_drop",
+        "name": "致盲烟雾弹（清仇恨乱目标）",
+        "intervalSec": 18,
+        "castSec": 3.4,
+        "warnText": "范克里夫丢出致盲烟雾！主T失明仇恨骤降，立刻嘲讽拉稳 Boss！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "Boss 朝主坦克脸部抛出烟雾弹造成短暂致盲并大幅削减主仇恨，Boss 会瞬间转身追砍仇恨第二的高爆发 DPS。",
+          "tankTask": "致盲结束瞬间立刻嘲讽接回 Boss，防止 Boss 转头一刀砍翻队里的盗贼或法师。",
+          "healerTask": "盯紧仇恨最高的 DPS 血线，随时准备套真言术盾或保护祝福救人一命。",
+          "dpsTask": "看到 Boss 转头看自己立刻停手 2 秒或按假死/消失/冰箱，别顶着 Boss 硬刚！",
+          "wipeTrap": "年轻近战 OT 后非但不停手还狂按爆发，一刀被范克里夫拍死后在队里质问坦克拉不住怪！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_d5_sm_whitemane",
+    "name": "雷诺与大检察官怀特迈恩",
+    "subtitle": "血色修道院大教堂 · 经典圣光情侣双王（5人进阶本）",
+    "raidName": "5人经典小本 · 血色修道院",
+    "raidSize": 5,
+    "storyAct": 1,
+    "arenaStyle": "totem_grove",
+    "recommendedWeek": 1,
+    "tacticsTip": "艾泽拉斯最经典的 5 人本名场面！怀特迈恩登场会全团深度催眠并高喊“复活吧，我的勇士！”，必须死盯打断她的强效治疗术，否则满血复活打到天亮！",
+    "victoryHpPct": 0,
+    "victoryQuote": "“莫格莱尼倒下了……圣光啊，为什么抛弃了我们……”",
+    "maxHp": 285000,
+    "enrageSec": 165,
+    "lootTableId": "loot_d5_sm_whitemane",
+    "mechanics": [
+      {
+        "id": "d5_sm_arise_heal",
+        "name": "“复活吧，我的勇士！”（强效圣光回血）",
+        "intervalSec": 15,
+        "castSec": 3.4,
+        "warnText": "大检察官怀特迈恩正在读条圣光治疗！不打断 Boss 直接回一大截血！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "heal_channel",
+        "baseDamage": 3500,
+        "healsBossPercent": 10,
+        "guide": {
+          "mechanicDetail": "怀特迈恩施放高额读条圣光治疗，若无人打断将瞬间为首领恢复 8% 生命值并拉长整场消耗战，蓝条枯竭即灭团。",
+          "tankTask": "把雷诺和怀特迈恩拉在一起方便近战顺手拳击/盾击打断，别把双王拉得隔着半个大教堂。",
+          "healerTask": "双王同场压力骤增，提前留好法力药水和大技能应对复活阶段。",
+          "dpsTask": "分配 1 号、2 号打断顺序！看到怀特迈恩抬手读圣光立刻脚踢/法术反制/地震术摁死。",
+          "wipeTrap": "五个萌新谁也不带打断技能，眼睁睁看着怀特迈恩一口奶满，奶妈空蓝全队活活耗死在教堂里！"
+        }
+      },
+      {
+        "id": "d5_sm_deep_sleep",
+        "name": "群体深度催眠 + 圣光惩击",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "怀特迈恩吟唱群体催眠并准备爆发圣光惩击！全员稳心态交团队减伤！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "怀特迈恩令小队短暂陷入催眠后接连轰出大范围神圣新星与惩击，若全团血线不满或未交减伤极易减员。",
+          "tankTask": "催眠一醒第一时间嘲讽稳住双王仇恨，开启减伤顶过双王联手爆发期。",
+          "healerTask": "清醒瞬间立刻驱散关键队友并群抬团血，牧师可提前给脆皮挂好真言术盾。",
+          "dpsTask": "备好治疗石/红药，血线跌破一半自己先吃糖保命，别把所有压力都甩给奶妈。",
+          "wipeTrap": "催眠醒来全队半血还在愣神，紧接着吃满一记神圣新星直接倒一片！"
+        }
+      },
+      {
+        "id": "d5_sm_crusader_strike",
+        "name": "血色十字军旋风斩",
+        "intervalSec": 15,
+        "castSec": 3.2,
+        "warnText": "指挥官雷诺蓄力血色旋风斩！近战远程分散站位别吃连劈！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3700,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "雷诺挥舞双手剑卷起范围剑气，并对附近扎堆单位造成重创，同时怀特迈恩会点名脚下圣光柱。",
+          "tankTask": "微调站位让雷诺背对大团，防止旋风顺劈扫到站位靠前的治疗。",
+          "healerTask": "保持 15–20 码分散安全距离，绝不站在近战堆里加血。",
+          "dpsTask": "近战看到雷诺转圈立刻后撤两步，远程远离红圈光柱再输出。",
+          "wipeTrap": "新手近战和治疗站一条直线，雷诺一个转身顺劈把奶妈带走！"
+        }
+      },
+      {
+        "id": "d5_sm_shield_swap",
+        "name": "十字军破甲重击",
+        "intervalSec": 18,
+        "castSec": 3.4,
+        "warnText": "雷诺叠加十字军破甲！主T快调走位稳仇恨或请副手嘲讽缓压！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 4000,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "雷诺对当前坦克施加高层护甲削弱，叠高后普攻如同切豆腐，必须及时嘲讽拉扯或消除层数。",
+          "tankTask": "层数过高时配合控制/保护清除流血，或与队内板甲副手短时间换嘲缓一口气。",
+          "healerTask": "破甲叠到 2 层以上时全程保持热疗不断档，准备随时给圣疗/压制。",
+          "dpsTask": "副手战士/圣骑/小德关键时刻敢切姿态嘲讽 3 秒帮主T消层，就是全场最佳好兄弟！",
+          "wipeTrap": "主T 顶着 4 层破甲硬扛不说一声，突然满血被一刀劈死还怪治疗划水！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_d5_strat_baron",
+    "name": "瑞文戴尔男爵",
+    "subtitle": "斯坦索姆尾王 · 45分钟极速刷马考验（5人高难本）",
+    "raidName": "5人经典小本 · 斯坦索姆",
+    "raidSize": 5,
+    "storyAct": 1,
+    "arenaStyle": "abyss_vault",
+    "recommendedWeek": 2,
+    "tacticsTip": "5人本真正的团队大考！男爵不仅带持续全团暗影光环，还会召唤成群骷髅兵并在最后吃掉骷髅触发「死亡契约」狂回血！狗团必须练出果断喊转火与减伤的节奏！",
+    "victoryHpPct": 0,
+    "victoryQuote": "“不……我的死亡战马和天灾军团绝不会就此覆灭……”",
+    "maxHp": 305000,
+    "enrageSec": 170,
+    "lootTableId": "loot_d5_strat_baron",
+    "mechanics": [
+      {
+        "id": "d5_strat_death_pact",
+        "name": "亡灵骷髅海 & 死亡契约回血",
+        "intervalSec": 15,
+        "castSec": 3.4,
+        "warnText": "成群小骷髅涌出！必须在男爵献祭它们触发「死亡契约」回血前全秒掉！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 3700,
+        "healsBossPercent": 10,
+        "guide": {
+          "mechanicDetail": "瑞文戴尔男爵召唤一群天灾骷髅，数秒后吞噬任意存活骷髅施放「死亡契约」，直接为男爵恢复高达 9% 血量！",
+          "tankTask": "把男爵拉在场地中央，小骷髅一刷立刻踩雷霆/奉献聚怪方便全队 AOE 秒杀。",
+          "healerTask": "骷髅刚刷时容易因治疗仇恨直扑奶妈，第一时间靠向坦克并套盾保命。",
+          "dpsTask": "所有法系/近战留好 AOE 技能，骷髅一露头立刻转火清零，绝不留一只给男爵回血！",
+          "wipeTrap": "DPS 只顾着飙男爵单体数据不 A 小骷髅，男爵一口「死亡契约」血量涨回去，45 分钟刷马梦碎！"
+        }
+      },
+      {
+        "id": "d5_strat_unholy_aura",
+        "name": "邪恶暗影光环脉冲",
+        "intervalSec": 15,
+        "castSec": 3.2,
+        "warnText": "男爵展开邪恶暗影领域！全队持续猛掉血，快喊压大减伤稳团血！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 3900,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "男爵释放周期性全团暗影爆发，叠加持续暗影光环会让所有脆皮成员在 4 秒内血线暴跌。",
+          "tankTask": "暗影光环爆发期开启自身减伤，减少治疗分心照顾主T的压力。",
+          "healerTask": "把群疗大招（祷言/宁静/治疗链）精准对准邪恶光环脉冲窗口，稳住全队 70% 以上血线。",
+          "dpsTask": "暗影抗性光环/糖红及时吃上，血危时不要贪读条。",
+          "wipeTrap": "牧师和奶德一直只刷坦克忘了全团暗影掉血，三个 DPS 齐刷刷在角落里被光环跳死！"
+        }
+      },
+      {
+        "id": "d5_strat_mortal_strike",
+        "name": "致死暗影劈砍",
+        "intervalSec": 17,
+        "castSec": 3.3,
+        "warnText": "男爵举起符文剑劈出致死重击！主T受疗减半，立刻嘲讽拉扯缓解压力！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 4100,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "符文剑重劈附加重度致死重伤效果，降低主坦克受到的治疗量 50%，叠加高层易伤后极易倒 T。",
+          "tankTask": "中致死期间开启闪避/盾墙，必要时喊副手板甲短暂嘲讽分担两刀普攻。",
+          "healerTask": "坦克中致死瞬间用真言术盾/吸收盾顶住，等致死快结束时卡点大加抬满！",
+          "dpsTask": "切忌此刻抢仇恨或把 Boss 带偏方向，保持稳定压血。",
+          "wipeTrap": "治疗顶着致死狂刷浪费半管蓝，坦克血条纹丝不动直接暴毙！"
+        }
+      },
+      {
+        "id": "d5_strat_frost_bolt",
+        "name": "亡灵冰霜冲击波",
+        "intervalSec": 18,
+        "castSec": 3.4,
+        "warnText": "屠宰场地面凝结亡灵寒冰！远程治疗分散走位躲开冰圈！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3800,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "天灾寒冰随机锁定远程区域引爆冰霜冲击，命中会造成高伤与减速，导致后续躲避骷髅失败。",
+          "tankTask": "稳住 Boss 朝向，不要把 Boss 带到远程安全区。",
+          "healerTask": "分散站位并随时驱散队友身上的减速冰冻效果。",
+          "dpsTask": "各自保持 6 码以上间距，看清红圈落点横向撤步。",
+          "wipeTrap": "远程扎堆站在门口台阶上被一发冰霜冲击波全员冻住，紧接着被骷髅追平！"
+        }
+      }
+    ]
+  },
+  {
+    "id": "boss_d5_ubrs_drakkisath",
+    "name": "达基萨斯将军",
+    "subtitle": "黑石塔上层最终门神 · 进军十人深穴的毕业考（5人巅峰本）",
+    "raidName": "5人经典小本 · 黑石塔上层",
+    "raidSize": 5,
+    "storyAct": 1,
+    "arenaStyle": "onyxia_lair",
+    "recommendedWeek": 2,
+    "tacticsTip": "5人本终极毕业试炼！达基萨斯将军最著名的「点燃」会把主T烧得满场乱跑并清空仇恨，完美考验换T、分散与压减伤——打通他，你们就正式具备开荒 10 人深穴的实力！",
+    "victoryHpPct": 0,
+    "victoryQuote": "“奈法利安大人……这群草根冒险者居然真的冲破了黑石塔！”",
+    "maxHp": 330000,
+    "enrageSec": 175,
+    "lootTableId": "loot_d5_ubrs_drakkisath",
+    "mechanics": [
+      {
+        "id": "d5_ubrs_conflag",
+        "name": "黑龙点燃（主T失控强制换嘲）",
+        "intervalSec": 15,
+        "castSec": 3.3,
+        "warnText": "将军对主T施放「点燃」！主T失控乱跑清仇恨，快喊换T接住将军！",
+        "recommendedCommand": "CALL_TAUNT_SWAP",
+        "zoneType": "tank_cone",
+        "baseDamage": 4300,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "黑上头号灭团神技！将军点燃当前主坦克，使其陷入 10 秒混乱狂奔且仇恨清零，若没人第一时间接怪，将军会直接冲进人群一刀一个小朋友。",
+          "tankTask": "主T 被点燃的瞬间，队内副手或主T 解除控制瞬间必须立刻嘲讽接回，绝不让将军摸到治疗。",
+          "healerTask": "被点燃的坦克会持续掉大量火伤且乱跑出视野，立刻提前挂好持续恢复与真言术盾。",
+          "dpsTask": "看到主T 全身着火乱跑立刻停手 2 秒防止 OT，等仇恨接稳再猛灌输出！",
+          "wipeTrap": "打黑上经典喜剧：主T 着火跑出治疗视野，将军转头把狂按输出的盗贼法师治疗三连秒！"
+        }
+      },
+      {
+        "id": "d5_ubrs_flamestrike",
+        "name": "黑石烈焰吐息（全团大减伤）",
+        "intervalSec": 16,
+        "castSec": 3.5,
+        "warnText": "达基萨斯深吸一口烈焰！全团即将吃满火焰冲击，快喊交大减伤！",
+        "recommendedCommand": "CALL_DEFENSIVE",
+        "zoneType": "raid_aoe",
+        "baseDamage": 4100,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "将军释放大范围黑石烈焰吐息，造成高额火焰伤害并点燃地面余烬，是全队治疗续航与减伤链的硬性考核。",
+          "tankTask": "务必把将军龙头背对大团拉在王座一侧，自己开火抗/盾墙硬吃吐息。",
+          "healerTask": "吐息读条结束瞬间群体大抬血，确保全团不被余烬烫死。",
+          "dpsTask": "千万别站龙头正面！交出个人减伤/糖红帮奶妈分担压力。",
+          "wipeTrap": "主T 慌乱转头把烈焰吐息正对着治疗和远程喷出去，一秒全团变烤串！"
+        }
+      },
+      {
+        "id": "d5_ubrs_guards",
+        "name": "双多彩龙人卫兵突袭",
+        "intervalSec": 17,
+        "castSec": 3.6,
+        "warnText": "多彩龙人护卫冲下台阶增援！快标骷髅集火秒杀或打断控制！",
+        "recommendedCommand": "CALL_INTERRUPT_FOCUS",
+        "zoneType": "add_spawn",
+        "baseDamage": 3900,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "将军召唤多彩龙人卫兵加入战局，卫兵拥有高攻冲锋与打断读条能力，拖得越久治疗压力越崩。",
+          "tankTask": "稳住将军或顺手拉住龙人卫兵，避免卫兵一巴掌拍晕治疗。",
+          "healerTask": "紧盯坦克与集火手血线，保持高频率单抬。",
+          "dpsTask": "第一时间按狗团骷髅标秒掉龙人卫兵，练就 10 人深穴“听标即转火”的硬素质！",
+          "wipeTrap": "没人管龙人卫兵，两只卫兵加上将军三面夹击，坦克血条瞬间蒸发！"
+        }
+      },
+      {
+        "id": "d5_ubrs_fire_nova",
+        "name": "王座火焰流星点名",
+        "intervalSec": 18,
+        "castSec": 3.4,
+        "warnText": "王座穹顶坠落火焰流星！远程治疗按光柱分散站位躲避火海！",
+        "recommendedCommand": "CALL_SPREAD_MARK",
+        "zoneType": "ranged_circles",
+        "baseDamage": 3900,
+        "healsBossPercent": 0,
+        "guide": {
+          "mechanicDetail": "多名远程与治疗脚下落下黑石火焰流星，若两人重合站位会吃双倍叠伤瞬间秒杀。",
+          "tankTask": "保持场地外围留给远程腾挪，不要把将军拉满整个房间。",
+          "healerTask": "分散站位并优先抬起不慎蹭到火边的脆皮队友。",
+          "dpsTask": "看到光柱和脚下红圈立刻横向撤离，绝不贪最后一发读条。",
+          "wipeTrap": "两个远程贴在一起站桩输出，两颗火流星重叠落下原地双杀！"
+        }
+      }
+    ]
+  }
+]

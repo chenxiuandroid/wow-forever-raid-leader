@@ -1,0 +1,19 @@
+{
+  "name": "@wow-rl/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@wow-rl/core": "workspace:*",
+    "@wow-rl/shared": "workspace:*",
+    "hono": "^4.7.6",
+    "zod": "^3.24.2"
+  }
+}
