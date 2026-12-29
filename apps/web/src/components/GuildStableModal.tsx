@@ -6,7 +6,7 @@ import {
 } from '@wow-rl/core';
 import type { SaveEnvelope } from '@wow-rl/shared';
 import { CheckCircle2, Crown, Flag, Sparkles, Trophy, X } from 'lucide-react';
-import { ART_BACKDROPS } from '../data/art';
+import { ART_BACKDROPS, resolveArtUrl } from '../data/art';
 
 interface GuildStableModalProps {
   open: boolean;
@@ -59,7 +59,7 @@ export function GuildStableModal({
       >
         <div className="relative h-24 w-full overflow-hidden">
           <img
-            src={item.artUrl}
+            src={resolveArtUrl(item.artUrl)}
             alt={item.name}
             className={`h-full w-full object-cover ${owned || freeEligible ? '' : 'brightness-75'}`}
           />

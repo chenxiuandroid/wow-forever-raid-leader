@@ -25,7 +25,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { ART_BACKDROPS, getMemberPortraitUrl } from '../data/art';
+import { ART_BACKDROPS, getMemberPortraitUrl, resolveArtUrl } from '../data/art';
 
 interface CharacterCreateViewProps {
   pack: ContentPack;
@@ -213,7 +213,7 @@ export function CharacterCreateView({
                     {/* 手绘团长英雄立绘 */}
                     <div className="relative aspect-square w-full overflow-hidden bg-black">
                       <img
-                        src={origin.portraitUrl}
+                        src={resolveArtUrl(origin.portraitUrl)}
                         alt={origin.name}
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />

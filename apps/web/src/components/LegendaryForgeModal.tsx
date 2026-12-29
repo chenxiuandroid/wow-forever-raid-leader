@@ -7,7 +7,7 @@ import {
 } from '@wow-rl/core';
 import type { ContentPack, SaveEnvelope } from '@wow-rl/shared';
 import { CheckCircle2, Crown, Flame, Sparkles, X } from 'lucide-react';
-import { STORY_CG, getMemberPortraitUrl } from '../data/art';
+import { STORY_CG, getMemberPortraitUrl, resolveArtUrl } from '../data/art';
 
 interface LegendaryForgeModalProps {
   open: boolean;
@@ -19,7 +19,7 @@ interface LegendaryForgeModalProps {
 }
 
 const STAGE_ART: Record<number, string> = {
-  1: '/art/arena-thorns.jpg',
+  1: resolveArtUrl('/art/arena-thorns.jpg'),
   2: STORY_CG.bonfireToast,
   3: STORY_CG.goblinSupplies,
   4: STORY_CG.raidVictory,
@@ -74,7 +74,7 @@ export function LegendaryForgeModal({
         {/* 顶部传说橙杖世界树横幅 */}
         <div className="relative shrink-0 overflow-hidden border-b border-orange-400/40">
           <img
-            src="/art/boss-wildking.jpg"
+            src={resolveArtUrl('/art/boss-wildking.jpg')}
             alt="塔德拉米尔·低语之木 橙杖锻造祭坛"
             className="absolute inset-0 h-full w-full object-cover opacity-40"
           />

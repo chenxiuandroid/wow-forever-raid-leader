@@ -42,6 +42,7 @@ import {
   getBossArtUrl,
   getEventArtworkUrl,
   getMemberPortraitUrl,
+  resolveArtUrl,
 } from '../data/art';
 import type { ChatterLine } from '../stores/useGameStore';
 
@@ -635,7 +636,7 @@ export function PrepPhaseView({
         <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
           {chatterFeed.slice(0, 3).map((line) => {
             const matched = memberByName.get(line.speaker);
-            const avatar = matched ? getMemberPortraitUrl(matched) : '/art/cmd-warrior.jpg';
+            const avatar = matched ? getMemberPortraitUrl(matched) : resolveArtUrl('/art/cmd-warrior.jpg');
             return (
               <div
                 key={line.id}

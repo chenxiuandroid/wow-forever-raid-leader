@@ -6,6 +6,7 @@ import {
   STORY_CG,
   getEventArtworkUrl,
   getMemberPortraitUrl,
+  resolveArtUrl,
 } from '../data/art';
 
 interface WeekSummaryViewProps {
@@ -131,8 +132,8 @@ export function WeekSummaryView({
                 const avatar = matchedMember
                   ? getMemberPortraitUrl(matchedMember)
                   : rep.classId
-                    ? (CLASS_ART_BY_ID[rep.classId] ?? '/art/cls-warrior.jpg')
-                    : '/art/cmd-warrior.jpg';
+                    ? (CLASS_ART_BY_ID[rep.classId] ?? resolveArtUrl('/art/cls-warrior.jpg'))
+                    : resolveArtUrl('/art/cmd-warrior.jpg');
                 return (
                   <div
                     key={idx}

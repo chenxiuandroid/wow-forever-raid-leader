@@ -6,7 +6,7 @@ import {
 } from '@wow-rl/core';
 import type { SaveEnvelope } from '@wow-rl/shared';
 import { ArrowDown, RotateCcw, Sparkles, X } from 'lucide-react';
-import { ART_BACKDROPS, TALENT_ICON_BY_KEY } from '../data/art';
+import { ART_BACKDROPS, TALENT_ICON_BY_KEY, resolveArtUrl } from '../data/art';
 
 interface CommanderTalentModalProps {
   open: boolean;
@@ -127,7 +127,7 @@ export function CommanderTalentModal({
                       const maxed = rank >= node.maxRank;
                       const canClick = pts.available > 0 && !maxed;
                       const iconUrl =
-                        TALENT_ICON_BY_KEY[node.iconKey] ?? '/art/cmd-warrior.jpg';
+                        TALENT_ICON_BY_KEY[node.iconKey] ?? resolveArtUrl('/art/cmd-warrior.jpg');
 
                       return (
                         <div key={node.id} className="flex w-full flex-col items-center">

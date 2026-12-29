@@ -7,13 +7,33 @@ import type {
   RaidCommand,
 } from '@wow-rl/shared';
 
-export const ART_BACKDROPS = {
+const BASE_PREFIX = (import.meta.env.BASE_URL ?? '/').replace(/\/?$/, '/');
+
+/**
+ * 兼容根目录本地开发 (/) 与 GitHub Pages 子路径 (/wow-forever-raid-leader/) 的静态资源路径解析器
+ */
+export function resolveArtUrl(rawPath: string): string {
+  if (!rawPath) return rawPath;
+  if (/^(https?:|data:|blob:)/.test(rawPath)) return rawPath;
+  if (BASE_PREFIX !== '/' && rawPath.startsWith(BASE_PREFIX)) return rawPath;
+  return `${BASE_PREFIX}${rawPath.replace(/^\/+/, '')}`;
+}
+
+function mapArtValues<T extends Record<string, string>>(obj: T): T {
+  const out = {} as Record<string, string>;
+  for (const [k, v] of Object.entries(obj)) {
+    out[k] = resolveArtUrl(v);
+  }
+  return out as T;
+}
+
+export const ART_BACKDROPS = mapArtValues({
   title: '/art/bg-title.jpg',
   camp: '/art/bg-camp.jpg',
   lootChest: '/art/loot-chest.jpg',
-} as const;
+});
 
-export const STORY_CG = {
+export const STORY_CG = mapArtValues({
   spiritHealer: '/art/cg-spirit-healer.jpg',
   tent888: '/art/cg-tent-888.jpg',
   meetingStone: '/art/cg-meeting-stone.jpg',
@@ -22,9 +42,9 @@ export const STORY_CG = {
   streamerMic: '/art/cg-streamer-mic.jpg',
   raidVictory: '/art/cg-raid-victory.jpg',
   goblinSupplies: '/art/cg-supplies-goblin.jpg',
-} as const;
+});
 
-export const ARENA_MAP_BY_STYLE: Record<string, string> = {
+export const ARENA_MAP_BY_STYLE: Record<string, string> = mapArtValues({
   frost_cave: '/art/arena-frost.jpg',
   totem_grove: '/art/arena-totem.jpg',
   shadow_prison: '/art/arena-shadow.jpg',
@@ -32,9 +52,9 @@ export const ARENA_MAP_BY_STYLE: Record<string, string> = {
   wild_summit: '/art/arena-wildking.jpg',
   abyss_vault: '/art/arena-shadow.jpg',
   onyxia_lair: '/art/arena-totem.jpg',
-};
+});
 
-export const BOSS_ART_BY_ID: Record<string, string> = {
+export const BOSS_ART_BY_ID: Record<string, string> = mapArtValues({
   boss_barrow_chillhowl: '/art/boss-chillhowl.jpg',
   boss_barrow_tangleclaw: '/art/boss-tangleclaw.jpg',
   boss_barrow_spiders: '/art/boss-thorns.jpg',
@@ -62,9 +82,9 @@ export const BOSS_ART_BY_ID: Record<string, string> = {
   boss_d5_sm_whitemane: '/art/arena-totem.jpg',
   boss_d5_strat_baron: '/art/boss-sonia.jpg',
   boss_d5_ubrs_drakkisath: '/art/boss-wildking.jpg',
-};
+});
 
-export const TALENT_ICON_BY_KEY: Record<string, string> = {
+export const TALENT_ICON_BY_KEY: Record<string, string> = mapArtValues({
   voice: '/art/cmd-warrior.jpg',
   shield: '/art/mem-wudi.jpg',
   alchemist: '/art/cg-supplies-goblin.jpg',
@@ -74,16 +94,16 @@ export const TALENT_ICON_BY_KEY: Record<string, string> = {
   auction: '/art/loot-chest.jpg',
   ale: '/art/cg-bonfire-toast.jpg',
   reputation: '/art/cg-raid-victory.jpg',
-};
+});
 
-export const ORIGIN_ART_BY_ID: Record<CommanderOriginId, string> = {
+export const ORIGIN_ART_BY_ID: Record<CommanderOriginId, string> = mapArtValues({
   iron_warrior: '/art/cmd-warrior.jpg',
   holy_paladin: '/art/cmd-paladin.jpg',
   arcane_mage: '/art/cmd-mage.jpg',
   celestial_leader: '/art/cmd-celestial.jpg',
-};
+});
 
-export const CLASS_ART_BY_ID: Record<string, string> = {
+export const CLASS_ART_BY_ID: Record<string, string> = mapArtValues({
   rogue: '/art/cls-rogue.jpg',
   warrior: '/art/cls-warrior.jpg',
   paladin: '/art/cls-paladin.jpg',
@@ -93,12 +113,12 @@ export const CLASS_ART_BY_ID: Record<string, string> = {
   druid: '/art/cls-druid.jpg',
   mage: '/art/cls-mage.jpg',
   priest: '/art/cls-priest.jpg',
-};
+});
 
 /**
  * 17 位独立专属立绘（9 位魔兽热门主播致敬嘉宾 + 8 位核心明星老战友）
  */
-export const MEMBER_ART_BY_ID: Record<string, string> = {
+export const MEMBER_ART_BY_ID: Record<string, string> = mapArtValues({
   // 9 位魔兽热门主播整活嘉宾
   str_bangbanxian: '/art/str-bangbanxian.jpg',
   str_maofeng: '/art/str-maofeng.jpg',
@@ -118,19 +138,19 @@ export const MEMBER_ART_BY_ID: Record<string, string> = {
   mem_anhuoer: '/art/mem-anhor.jpg',
   mem_bate: '/art/mem-bate.jpg',
   mem_beiduofen: '/art/mem-beiduofen.jpg',
-};
+});
 
 /**
  * 6 大团长指挥宏专属暴雪风手绘图标（含第 6 格终极大招：全团嗜血/英勇）
  */
-export const COMMAND_ICON_BY_CMD: Record<RaidCommand, string> = {
+export const COMMAND_ICON_BY_CMD: Record<RaidCommand, string> = mapArtValues({
   CALL_TAUNT_SWAP: '/art/mem-guituizhi.jpg',
   CALL_SPREAD_MARK: '/art/icon-cmd-beacon.jpg',
   CALL_DEFENSIVE: '/art/mem-wudi.jpg',
   CALL_INTERRUPT_FOCUS: '/art/str-yeluo.jpg',
   CALL_RALLY_CALM: '/art/cg-bonfire-toast.jpg',
   CALL_BLOODLUST: '/art/str-erxi.jpg',
-};
+});
 
 export function getMemberPortraitUrl(
   member: Pick<MemberDef, 'classId' | 'race'> & { id?: string },
@@ -139,9 +159,9 @@ export function getMemberPortraitUrl(
     return MEMBER_ART_BY_ID[member.id]!;
   }
   if (member.race === '天裔' && (member.classId === 'mage' || member.classId === 'hunter')) {
-    return '/art/cmd-celestial.jpg';
+    return resolveArtUrl('/art/cmd-celestial.jpg');
   }
-  return CLASS_ART_BY_ID[member.classId] ?? '/art/cls-warrior.jpg';
+  return CLASS_ART_BY_ID[member.classId] ?? resolveArtUrl('/art/cls-warrior.jpg');
 }
 
 export function getMemberPortraitById(memberId: string, classId?: string): string {
@@ -151,15 +171,15 @@ export function getMemberPortraitById(memberId: string, classId?: string): strin
   if (classId && CLASS_ART_BY_ID[classId]) {
     return CLASS_ART_BY_ID[classId]!;
   }
-  return '/art/cls-warrior.jpg';
+  return resolveArtUrl('/art/cls-warrior.jpg');
 }
 
 export function getBossArtUrl(bossId: string): string {
-  return BOSS_ART_BY_ID[bossId] ?? '/art/boss-chillhowl.jpg';
+  return BOSS_ART_BY_ID[bossId] ?? resolveArtUrl('/art/boss-chillhowl.jpg');
 }
 
 export function getArenaMapUrl(arenaStyle: string): string {
-  return ARENA_MAP_BY_STYLE[arenaStyle] ?? '/art/arena-frost.jpg';
+  return ARENA_MAP_BY_STYLE[arenaStyle] ?? resolveArtUrl('/art/arena-frost.jpg');
 }
 
 /**
@@ -239,6 +259,10 @@ export function getEventArtworkUrl(event: Pick<EventDef, 'id' | 'title' | 'tone'
  * 为 14 件紫装/橙装智能匹配画风一致的装备图标
  */
 export function getLootItemIconUrl(item: Pick<ItemDef, 'id' | 'name' | 'slot' | 'quality'>): string {
+  return resolveArtUrl(getRawLootItemIconUrl(item));
+}
+
+function getRawLootItemIconUrl(item: Pick<ItemDef, 'id' | 'name' | 'slot' | 'quality'>): string {
   const text = `${item.id} ${item.name} ${item.slot}`.toLowerCase();
   if (item.id === 'item_maofeng_fire_boots') return '/art/str-maofeng.jpg';
   if (item.id === 'item_onyxia_head') return '/art/cg-raid-victory.jpg';
@@ -307,6 +331,10 @@ export function getLootItemIconUrl(item: Pick<ItemDef, 'id' | 'name' | 'slot' | 
  * 为 38 条《无限服百态回忆录》图鉴配置全彩手绘封面画，打造实体油画图鉴册体验！
  */
 export function getCodexArtworkUrl(entry: Pick<CodexEntry, 'id' | 'title' | 'volume'>): string {
+  return resolveArtUrl(getRawCodexArtworkUrl(entry));
+}
+
+function getRawCodexArtworkUrl(entry: Pick<CodexEntry, 'id' | 'title' | 'volume'>): string {
   const key = `${entry.id} ${entry.title}`.toLowerCase();
 
   // 专属主播图鉴

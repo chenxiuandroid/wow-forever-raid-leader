@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { raidSfx } from '../audio/sfx';
-import { ORIGIN_ART_BY_ID } from '../data/art';
+import { ORIGIN_ART_BY_ID, resolveArtUrl } from '../data/art';
 
 interface TopHudBarProps {
   save: SaveEnvelope;
@@ -57,7 +57,7 @@ export function TopHudBar({
   const [muted, setMuted] = useState(() => raidSfx.isMuted());
   const [bgmOn, setBgmOn] = useState(() => raidSfx.isBgmEnabled());
   const origin = getCommanderOrigin(campaign.commanderOriginId);
-  const originImg = ORIGIN_ART_BY_ID[campaign.commanderOriginId] ?? origin.portraitUrl;
+  const originImg = ORIGIN_ART_BY_ID[campaign.commanderOriginId] ?? resolveArtUrl(origin.portraitUrl);
   const talentPts = getTalentPointStatus(save);
   const routeSpec = getGuildRouteSpec(campaign.guildRoute);
   const actLabel =
@@ -227,20 +227,20 @@ export function TopHudBar({
             title={
               serverOnline
                 ? `Hono 本地服务在线 (${serverHealth?.narrativeProvider ?? 'template'})`
-                : '离线模式（自动使用浏览器本地存档与离线模板）'
+                : '纯浏览器本地存档模式（无需启动服务端，刷新自动保留进度）'
             }
             className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
               serverOnline
                 ? 'border-emerald-400/40 bg-emerald-950/70 text-emerald-200'
-                : 'border-amber-400/40 bg-amber-950/70 text-amber-200'
+                : 'border-sky-400/45 bg-sky-950/70 text-sky-200'
             }`}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                serverOnline ? 'bg-emerald-400' : 'bg-amber-400'
+                serverOnline ? 'bg-emerald-400' : 'bg-sky-400'
               }`}
             />
-            {serverOnline ? '在线' : '离线'}
+            {serverOnline ? '在线' : '本地存档'}
           </span>
         </div>
       </div>
